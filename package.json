@@ -2,15 +2,15 @@
   "name": "namma-tech-mart-workspace",
   "private": true,
   "scripts": {
-    "dev": "npm --prefix namma-tech-mart run dev",
-    "dev:frontend": "npm --prefix namma-tech-mart run dev",
+    "dev": "npm --prefix frontend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
     "dev:backend": "npm --prefix backend run dev",
-    "build": "npm --prefix namma-tech-mart run build && npm --prefix backend run build",
-    "build:frontend": "npm --prefix namma-tech-mart run build",
+    "build": "npm --prefix frontend run build && npm --prefix backend run build",
+    "build:frontend": "npm --prefix frontend run build",
     "build:backend": "npm --prefix backend run build",
-    "start:frontend": "npm --prefix namma-tech-mart run start",
+    "start:frontend": "npm --prefix frontend run start",
     "start:backend": "npm --prefix backend run start",
-    "lint": "npm --prefix namma-tech-mart run lint",
+    "lint": "npm --prefix frontend run lint",
     "db:init": "npm --prefix backend run db:init",
     "db:seed": "npm --prefix backend run db:seed"
   }

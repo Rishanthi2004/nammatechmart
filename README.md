@@ -1,10 +1,10 @@
 # NAMMA TECH MART — Full-Stack Workspace
 
-The project is cleanly separated into **Frontend** (`namma-tech-mart/`) and **Backend** (`backend/`) with **PostgreSQL** as the database.
+The project is cleanly separated into **Frontend** (`frontend/`) and **Backend** (`backend/`) with **PostgreSQL** as the database.
 
 ## Folder Structure
 
-- `namma-tech-mart/` — Next.js App Router frontend (Customer Storefront + Admin Panel UI)
+- `frontend/` — Next.js App Router frontend (Customer Storefront + Admin Panel UI)
 - `backend/` — Node.js + Express + TypeScript REST API + PostgreSQL (`pg`)
 
 ## PostgreSQL Setup
@@ -49,10 +49,10 @@ The project is cleanly separated into **Frontend** (`namma-tech-mart/`) and **Ba
 2. **Database Initialization:**
    - Run `npm --prefix backend run db:init` then `npm --prefix backend run db:seed`.
    - Change the seeded `Demo@2026` password via `/admin/users` after signing in.
-3. **Frontend (`namma-tech-mart/`) Environment Variables:**
+3. **Frontend (`frontend/`) Environment Variables:**
    - `NEXT_PUBLIC_API_URL=https://your-backend-domain.com/api`
    - `NEXT_PUBLIC_SITE_URL=https://your-frontend-domain.com`
    - `NEXT_PUBLIC_WHATSAPP_NUMBER=91XXXXXXXXXX`
 4. **Update Store Contact Placeholders:**
-   - Update real WhatsApp number in `/admin/whatsapp-settings` and fallback values in `namma-tech-mart/lib/config.ts`.
+   - Update real WhatsApp number in `/admin/whatsapp-settings` and fallback values in `frontend/lib/config.ts`.
    - For ephemeral containers, attach persistent storage to `backend/uploads/` or configure external object storage.
