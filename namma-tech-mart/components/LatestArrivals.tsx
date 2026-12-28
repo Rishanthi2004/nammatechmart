@@ -1,0 +1,146 @@
+"use client";
+
+import { useMemo, useRef } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { ChevronLeft, ChevronRight, ArrowUpRight, Cpu, HardDrive } from "lucide-react";
+import type { Product } from "@/lib/types";
+import { InteractiveCard, RevealOnScroll } from "./MotionPrimitives";
+import { useStorefront } from "./StorefrontProvider";
+
+interface LatestArrivalsProps {
+  products: Product[];
+}
+
+export function LatestArrivals({ products: initialProducts }: LatestArrivalsProps) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const { products: liveProducts } = useStorefront();
+
+  const products = useMemo(() => {
+    const source = liveProducts.length > 0 ? liveProducts : initialProducts;
+    return [...source]
+      .sort(
+        (a, b) =>
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      )
+      .slice(0, 8);
+  }, [liveProducts, initialProducts]);
+
+  const scrollByAmount = (direction: "prev" | "next") => {
+    if (!trackRef.current) return;
+    const offset = direction === "next" ? 320 : -320;
+    trackRef.current.scrollBy({ left: offset, behavior: "smooth" });
+  };
+
+  return (
+    <section className="py-8 sm:py-14 bg-white">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <RevealOnScroll>
+          <div className="flex items-end justify-between gap-4 mb-5 sm:mb-7">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-widest text-[#F29935]">
+                Just Added
+              </span>
+              <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#252525]">
+                Latest Arrivals
+              </h2>
+            </div>
+
+            <div className="flex items-center gap-2 self-start sm:self-auto">
+              <button
+                type="button"
+                onClick={() => scrollByAmount("prev")}
+                aria-label="Scroll latest arrivals left"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-[#252525] hover:border-[#F29935] hover:bg-[#F29935] hover:text-white active:scale-95 transition-all cursor-pointer"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollByAmount("next")}
+                aria-label="Scroll latest arrivals right"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-[#252525] hover:border-[#F29935] hover:bg-[#F29935] hover:text-white active:scale-95 transition-all cursor-pointer"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </div>
+          </div>
+        </RevealOnScroll>
+
+        {/* Horizontal Product Showcase */}
+        <RevealOnScroll>
+          <div
+            ref={trackRef}
+            className="no-scrollbar flex gap-5 overflow-x-auto snap-x snap-mandatory py-2"
+          >
+            {products.map((product, index) => (
+              <RevealOnScroll
+                key={product.id}
+                delayMs={(index % 4) * 30}
+                className="snap-start shrink-0 w-[235px] sm:w-[290px]"
+              >
+                <InteractiveCard className="h-full rounded-2xl" maxTilt={4}>
+              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white transition-all duration-300 hover:border-[#F29935]/70 hover:shadow-[0_14px_30px_rgba(37,37,37,0.09)]">
+                <Link
+                  href={`/product/${product.id}`}
+                  className="relative aspect-[4/3] w-full overflow-hidden bg-[#F8F8F8] block"
+                >
+                  <Image
+                    src={product.images[0]}
+                    alt={product.name}
+                    fill
+                    sizes="290px"
+                    className="object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <span
+                    className={`absolute top-3 left-3 rounded-md px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-sm ${
+                      product.condition === "New"
+                        ? "bg-[#252525]"
+                        : product.condition === "Refurbished"
+                        ? "bg-[#F29935]"
+                        : "bg-neutral-700"
+                    }`}
+                  >
+                    {product.condition}
+                  </span>
+                </Link>
+
+                <div className="flex flex-1 flex-col justify-between p-4">
+                  <div>
+                    <Link href={`/product/${product.id}`} className="block">
+                      <h3 className="text-sm font-bold text-[#252525] line-clamp-2 group-hover:text-[#F29935] transition-colors">
+                        {product.name}
+                      </h3>
+                    </Link>
+                    <div className="mt-2.5 space-y-1 text-xs text-neutral-600">
+                      <p className="flex items-center gap-1.5 truncate">
+                        <Cpu className="h-3.5 w-3.5 text-[#F29935] shrink-0" />
+                        <span className="truncate">{product.processor}</span>
+                      </p>
+                      <p className="flex items-center gap-1.5 truncate">
+                        <HardDrive className="h-3.5 w-3.5 text-[#F29935] shrink-0" />
+                        <span className="truncate">
+                          {product.ram} • {product.storage}
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+
+                  <Link
+                    href={`/product/${product.id}`}
+                    className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-neutral-200 bg-[#F8F8F8] px-3 py-2 text-xs font-bold text-[#252525] group-hover:border-[#F29935] group-hover:bg-[#F29935] group-hover:text-white active:scale-95 transition-all"
+                  >
+                    <span>View Details</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </Link>
+                </div>
+              </article>
+            </InteractiveCard>
+              </RevealOnScroll>
+          ))}
+        </div>
+        </RevealOnScroll>
+      </div>
+    </section>
+  );
+}

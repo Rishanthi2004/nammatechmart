@@ -1,0 +1,283 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import {
+  ArrowRight,
+  MessageCircle,
+  Cpu,
+  Laptop,
+  Monitor,
+  Gamepad2,
+} from "lucide-react";
+import { InteractiveCard } from "./MotionPrimitives";
+import { useStorefront } from "./StorefrontProvider";
+
+const HERO_THEMES = [
+  {
+    eyebrow: "BUY SMART. SAVE MORE.",
+    word: "Technology",
+    subtitle:
+      "New, refurbished & second-hand laptops, desktops and accessories.",
+  },
+  {
+    eyebrow: "40-POINT QUALITY CHECKED.",
+    word: "Laptop",
+    subtitle:
+      "Dell Latitude, HP EliteBook, Lenovo ThinkPad & ASUS ultrabooks.",
+  },
+  {
+    eyebrow: "BUILT FOR PERFORMANCE.",
+    word: "Gaming PC",
+    subtitle:
+      "Custom RTX gaming rigs & reliable commercial workstation towers.",
+  },
+  {
+    eyebrow: "DIRECT WHATSAPP SUPPORT.",
+    word: "Workstation",
+    subtitle:
+      "QHD monitors, NVMe SSD upgrades & multi-device peripherals.",
+  },
+] as const;
+
+const STATIC_WORDS = ["Find", "the", "Right"];
+
+export function HeroSection() {
+  const [themeIndex, setThemeIndex] = useState(0);
+  const { getGeneralWhatsAppHref, recordWhatsAppClick } = useStorefront();
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setThemeIndex((prev) => (prev === HERO_THEMES.length - 1 ? 0 : prev + 1));
+    }, 2400);
+    return () => clearInterval(timer);
+  }, []);
+
+  const currentTheme = HERO_THEMES[themeIndex];
+
+  return (
+    <section className="relative overflow-hidden bg-gradient-to-br from-white via-[#F8F8F8] to-[#FFF2E0] border-b border-neutral-200/80">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[#F29935]/15 blur-3xl animate-float-gentle"
+      />
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-12 lg:py-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+          {/* Left Copy Column */}
+          <div className="lg:col-span-6 space-y-3.5 sm:space-y-5">
+            <p
+              key={`eyebrow-${currentTheme.eyebrow}`}
+              className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.2em] text-[#F29935] animate-card-pop"
+            >
+              {currentTheme.eyebrow}
+            </p>
+
+            <h1 className="text-[28px] sm:text-4xl lg:text-[50px] font-extrabold leading-[1.12] tracking-tight text-[#252525]">
+              {STATIC_WORDS.map((word, idx) => (
+                <span
+                  key={word}
+                  style={{ animationDelay: `${idx * 90}ms` }}
+                  className="inline-block mr-2 sm:mr-2.5 animate-fade-up"
+                >
+                  {word}
+                </span>
+              ))}
+              <span
+                key={`word-${currentTheme.word}`}
+                className="relative inline-block mr-2 sm:mr-2.5 text-[#F29935] animate-card-pop"
+              >
+                {currentTheme.word}
+                <span
+                  aria-hidden="true"
+                  className="absolute left-0 right-0 -bottom-1 h-1 rounded-full bg-[#F29935]/40"
+                />
+              </span>
+              <span
+                style={{ animationDelay: "270ms" }}
+                className="inline-block mr-2 sm:mr-2.5 animate-fade-up"
+              >
+                for
+              </span>
+              <span
+                style={{ animationDelay: "360ms" }}
+                className="inline-block animate-fade-up"
+              >
+                You.
+              </span>
+            </h1>
+
+            <p
+              key={`sub-${currentTheme.word}`}
+              className="max-w-lg text-sm sm:text-lg leading-relaxed text-neutral-600 animate-card-pop"
+            >
+              {currentTheme.subtitle}
+            </p>
+
+            <div className="flex items-center gap-1.5">
+              {HERO_THEMES.map((item, idx) => (
+                <button
+                  key={item.word}
+                  type="button"
+                  onClick={() => setThemeIndex(idx)}
+                  aria-label={`Highlight ${item.word}`}
+                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                    idx === themeIndex
+                      ? "w-7 bg-[#F29935]"
+                      : "w-2 bg-neutral-300 hover:bg-neutral-400"
+                  }`}
+                />
+              ))}
+            </div>
+
+            {/* Primary & Secondary CTAs */}
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-0.5">
+              <Link
+                href="/products"
+                className="group inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl bg-[#F29935] px-4 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-[#F29935]/25 hover:bg-[#df8520] hover:-translate-y-0.5 active:scale-95 transition-all"
+              >
+                <span>Explore Products</span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <a
+                href={getGeneralWhatsAppHref()}
+                onClick={() =>
+                  recordWhatsAppClick({
+                    category: "General",
+                    source: "hero_cta",
+                  })
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl border-2 border-[#252525] bg-white px-3.5 sm:px-6 py-2.5 sm:py-3.5 text-xs sm:text-sm font-bold text-[#252525] hover:bg-[#252525] hover:text-white active:scale-95 transition-all"
+              >
+                <MessageCircle className="h-4 w-4 text-[#F29935] shrink-0" />
+                <span>WhatsApp</span>
+              </a>
+            </div>
+
+            {/* Quick Category Chips (scrollable single row on mobile) */}
+            <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1 pt-0.5">
+              <Link
+                href="/laptops"
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#252525] hover:border-[#F29935] hover:text-[#F29935] transition-all"
+              >
+                <Laptop className="h-3.5 w-3.5 text-[#F29935]" />
+                <span>Laptops</span>
+              </Link>
+              <Link
+                href="/desktops"
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#252525] hover:border-[#F29935] hover:text-[#F29935] transition-all"
+              >
+                <Cpu className="h-3.5 w-3.5 text-[#F29935]" />
+                <span>Desktops</span>
+              </Link>
+              <Link
+                href="/gaming-pcs"
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#252525] hover:border-[#F29935] hover:text-[#F29935] transition-all"
+              >
+                <Gamepad2 className="h-3.5 w-3.5 text-[#F29935]" />
+                <span>Gaming PCs</span>
+              </Link>
+              <Link
+                href="/products?category=Monitors"
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#252525] hover:border-[#F29935] hover:text-[#F29935] transition-all"
+              >
+                <Monitor className="h-3.5 w-3.5 text-[#F29935]" />
+                <span>Monitors</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Right Interactive 3-Tile Studio Showcase (compact 2-col row on mobile) */}
+          <div className="lg:col-span-6 animate-fade-up">
+            <div className="grid grid-cols-12 gap-2.5 sm:gap-4">
+              <InteractiveCard
+                className="col-span-6 sm:col-span-7 rounded-2xl"
+                maxTilt={5}
+              >
+                <Link
+                  href="/laptops"
+                  className="group relative block h-full min-h-[150px] sm:min-h-[260px] overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-md hover:border-[#F29935]/70 transition-all"
+                >
+                  <div className="relative h-full min-h-[150px] sm:min-h-[260px] w-full bg-[#F8F8F8]">
+                    <Image
+                      src="/images/prod-asus-laptop.jpg"
+                      alt="New and certified refurbished laptops"
+                      fill
+                      priority
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 30vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#252525]/95 via-[#252525]/60 to-transparent p-2.5 sm:p-4 text-white">
+                      <span className="inline-block rounded bg-[#F29935] px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider">
+                        Laptops
+                      </span>
+                      <p className="mt-1 text-xs sm:text-sm font-bold flex items-center justify-between">
+                        <span className="truncate">New &amp; Refurbished</span>
+                        <ArrowRight className="hidden sm:block h-4 w-4 text-[#F29935] transition-transform group-hover:translate-x-1" />
+                      </p>
+                    </div>
+                  </div>
+                </Link>
+              </InteractiveCard>
+
+              <div className="col-span-6 sm:col-span-5 grid grid-cols-1 gap-2.5 sm:gap-4">
+                <InteractiveCard className="rounded-2xl" maxTilt={6}>
+                  <Link
+                    href="/gaming-pcs"
+                    className="group relative block overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-md hover:border-[#F29935]/70 transition-all"
+                  >
+                    <div className="relative aspect-[16/9] sm:aspect-[4/3] w-full bg-[#F8F8F8]">
+                      <Image
+                        src="/images/prod-gaming-pc.jpg"
+                        alt="Custom RTX Gaming PCs"
+                        fill
+                        sizes="(max-width: 1024px) 50vw, 20vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-110"
+                      />
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#252525]/95 via-[#252525]/55 to-transparent p-2 sm:p-3 text-white">
+                        <span className="hidden sm:inline text-[10px] font-bold uppercase tracking-wider text-[#F29935]">
+                          Custom Rigs
+                        </span>
+                        <p className="text-xs sm:text-sm font-bold">
+                          Gaming PCs
+                        </p>
+                      </div>
+                    </div>
+                  </Link>
+                </InteractiveCard>
+
+                <InteractiveCard className="rounded-2xl" maxTilt={6}>
+                  <Link
+                    href="/products?category=Monitors"
+                    className="group relative block overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-md hover:border-[#F29935]/70 transition-all"
+                  >
+                    <div className="relative aspect-[16/9] sm:aspect-[4/3] w-full bg-[#F8F8F8]">
+                      <Image
+                        src="/images/prod-monitor.jpg"
+                        alt="QHD Monitors and Accessories"
+                        fill
+                        sizes="(max-width: 1024px) 50vw, 20vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-110"
+                      />
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#252525]/95 via-[#252525]/55 to-transparent p-2 sm:p-3 text-white">
+                        <span className="hidden sm:inline text-[10px] font-bold uppercase tracking-wider text-[#F29935]">
+                          Displays
+                        </span>
+                        <p className="text-xs sm:text-sm font-bold">
+                          Monitors &amp; Gear
+                        </p>
+                      </div>
+                    </div>
+                  </Link>
+                </InteractiveCard>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

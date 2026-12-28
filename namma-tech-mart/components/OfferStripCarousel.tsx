@@ -1,0 +1,214 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import { ChevronLeft, ChevronRight, MessageCircle } from "lucide-react";
+import type { StripOffer } from "@/lib/offers";
+import { useStorefront } from "./StorefrontProvider";
+
+interface OfferStripCarouselProps {
+  offers: StripOffer[];
+}
+
+function getThemeOverlay(theme: StripOffer["colorTheme"]) {
+  switch (theme) {
+    case "blue":
+      return {
+        gradient:
+          "from-[#0f2b6b]/95 via-[#1d4ed8]/88 to-[#0d9488]/90",
+        accentText: "text-amber-300",
+        badgeBg: "bg-white text-[#1d4ed8]",
+        ctaBtn:
+          "bg-amber-300 text-[#1e293b] hover:bg-white hover:text-[#1d4ed8]",
+      };
+    case "purple":
+      return {
+        gradient:
+          "from-[#4c1d95]/95 via-[#7e22ce]/88 to-[#c2410c]/90",
+        accentText: "text-amber-300",
+        badgeBg: "bg-white text-[#6b21a8]",
+        ctaBtn:
+          "bg-amber-300 text-[#252525] hover:bg-white hover:text-[#6b21a8]",
+      };
+    case "amber":
+    default:
+      return {
+        gradient:
+          "from-[#c25e00]/95 via-[#e07a16]/90 to-[#252525]/95",
+        accentText: "text-[#FFE082]",
+        badgeBg: "bg-white text-[#d97706]",
+        ctaBtn:
+          "bg-white text-[#252525] hover:bg-[#252525] hover:text-white",
+      };
+  }
+}
+
+export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
+  const { getGeneralWhatsAppHref, recordWhatsAppClick } = useStorefront();
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const safeIndex =
+    offers.length > 0 && activeIndex < offers.length ? activeIndex : 0;
+  const current = offers[safeIndex];
+
+  useEffect(() => {
+    if (offers.length <= 1 || isPaused) return;
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev >= offers.length - 1 ? 0 : prev + 1));
+    }, 2400);
+    return () => clearInterval(timer);
+  }, [offers.length, isPaused]);
+
+  if (!current) return null;
+
+  const styles = getThemeOverlay(current.colorTheme);
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev <= 0 ? offers.length - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev >= offers.length - 1 ? 0 : prev + 1));
+  };
+
+  return (
+    <div
+      className="space-y-3"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={() => setIsPaused(false)}
+    >
+      <div className="relative overflow-hidden rounded-2xl border-2 border-[#F29935]/70 shadow-[0_14px_32px_rgba(242,153,53,0.18)]">
+        {/* Full-Bleed Background Image */}
+        <Image
+          src={current.bgImage}
+          alt={current.tag}
+          fill
+          sizes="(max-width: 1280px) 100vw, 1280px"
+          className="object-cover object-center transition-transform duration-700 scale-105"
+        />
+
+        {/* Colourful Gradient Overlay */}
+        <div
+          aria-hidden="true"
+          className={`absolute inset-0 bg-gradient-to-r ${styles.gradient} transition-colors duration-500`}
+        />
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-10 -top-12 h-44 w-44 rounded-full bg-white/15 blur-2xl"
+        />
+
+        {/* Foreground Content */}
+        <div className="relative z-10 flex items-center justify-between px-2.5 sm:px-6 py-4 sm:py-7 text-white">
+          <button
+            type="button"
+            onClick={handlePrev}
+            aria-label="Previous partner offer"
+            className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white hover:text-[#252525] active:scale-95 transition-all shrink-0 cursor-pointer"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+
+          <div
+            key={current.id}
+            className="flex-1 flex flex-col md:flex-row items-center justify-center gap-2.5 md:gap-8 px-2 sm:px-3 text-center md:text-left animate-card-pop"
+          >
+            {/* Left Bold Badge Pill */}
+            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+              <span
+                className={`inline-flex h-8 sm:h-12 min-w-10 sm:min-w-14 items-center justify-center rounded-xl px-2.5 sm:px-3.5 text-xs sm:text-base font-black tracking-tight shadow-lg ${styles.badgeBg}`}
+              >
+                {current.badgeCode}
+              </span>
+              <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-white">
+                {current.tag}
+              </span>
+            </div>
+
+            <div
+              aria-hidden="true"
+              className="hidden md:block h-12 w-px bg-white/35"
+            />
+
+            {/* Center Bold Offer Headline */}
+            <div className="space-y-0.5 sm:space-y-1">
+              <p className="text-base sm:text-2xl lg:text-3xl font-black text-white leading-tight drop-shadow-xs">
+                {current.headlinePrefix}
+                <span className={styles.accentText}>
+                  {current.headlineHighlight}
+                </span>
+                {current.headlineSuffix}
+              </p>
+              <p className="hidden sm:block text-xs sm:text-sm font-semibold text-white/95">
+                {current.subtext}
+              </p>
+            </div>
+
+            <div
+              aria-hidden="true"
+              className="hidden md:block h-12 w-px bg-white/35"
+            />
+
+            {/* Right Validity + High-Contrast CTA Pill */}
+            <div className="flex items-center md:flex-col md:items-end gap-2.5 sm:gap-2 shrink-0">
+              <span className="text-[11px] sm:text-sm font-black uppercase tracking-wide text-white">
+                {current.validity}
+              </span>
+              <div className="flex items-center gap-2">
+                <a
+                  href={getGeneralWhatsAppHref(current.whatsappMessage)}
+                  onClick={() =>
+                    recordWhatsAppClick({
+                      category: "Offers",
+                      source: "offer_strip",
+                    })
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-black shadow-md active:scale-95 transition-all ${styles.ctaBtn}`}
+                >
+                  <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                  <span>Claim Offer</span>
+                </a>
+                <span className="hidden sm:inline text-[10px] font-semibold text-white/80">
+                  {current.terms}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleNext}
+            aria-label="Next partner offer"
+            className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white hover:text-[#252525] active:scale-95 transition-all shrink-0 cursor-pointer"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+
+      {/* Pagination Dots */}
+      <div className="flex items-center justify-center gap-2">
+        {offers.map((offer, idx) => {
+          const isCurrent = idx === safeIndex;
+          return (
+            <button
+              key={offer.id}
+              type="button"
+              onClick={() => setActiveIndex(idx)}
+              aria-label={`View offer ${idx + 1}: ${offer.tag}`}
+              className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                isCurrent
+                  ? "w-7 bg-[#F29935]"
+                  : "w-2.5 bg-neutral-300 hover:bg-neutral-400"
+              }`}
+            />
+          );
+        })}
+      </div>
+    </div>
+  );
+}

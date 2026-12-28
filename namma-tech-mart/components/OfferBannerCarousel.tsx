@@ -1,0 +1,189 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import {
+  ChevronLeft,
+  ChevronRight,
+  MessageCircle,
+  ArrowRight,
+  Flame,
+} from "lucide-react";
+import type { HeroOfferBanner } from "@/lib/offers";
+import { useStorefront } from "./StorefrontProvider";
+
+interface OfferBannerCarouselProps {
+  banners: HeroOfferBanner[];
+}
+
+function getBannerOverlay(theme: HeroOfferBanner["theme"]) {
+  switch (theme) {
+    case "warm-light":
+      return "from-[#1d4ed8]/95 via-[#0f2b6b]/88 to-[#0f172a]/75";
+    case "slate":
+      return "from-[#0f766e]/95 via-[#115e59]/88 to-[#18181b]/80";
+    case "charcoal":
+    default:
+      return "from-[#c25e00]/95 via-[#252525]/88 to-[#18181b]/75";
+  }
+}
+
+export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
+  const { getGeneralWhatsAppHref, recordWhatsAppClick } = useStorefront();
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const safeIndex =
+    banners.length > 0 && activeIndex < banners.length ? activeIndex : 0;
+  const active = banners[safeIndex];
+
+  useEffect(() => {
+    if (banners.length <= 1 || isPaused) return;
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev >= banners.length - 1 ? 0 : prev + 1));
+    }, 2800);
+    return () => clearInterval(timer);
+  }, [banners.length, isPaused]);
+
+  if (!active) return null;
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev <= 0 ? banners.length - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev >= banners.length - 1 ? 0 : prev + 1));
+  };
+
+  return (
+    <div
+      className="space-y-4"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={() => setIsPaused(false)}
+    >
+      <div className="relative overflow-hidden rounded-3xl border-2 border-[#F29935] text-white shadow-[0_18px_42px_rgba(242,153,53,0.2)]">
+        {/* Full-Bleed Background Photography */}
+        <Image
+          src={active.image}
+          alt={active.eyebrow}
+          fill
+          priority
+          sizes="(max-width: 1280px) 100vw, 1280px"
+          className="object-cover object-center transition-transform duration-700 scale-105"
+        />
+
+        {/* Colourful Rich Overlay */}
+        <div
+          aria-hidden="true"
+          className={`absolute inset-0 bg-gradient-to-r ${getBannerOverlay(
+            active.theme
+          )} transition-colors duration-500`}
+        />
+
+        {/* Left/Right Slider Arrows */}
+        <button
+          type="button"
+          onClick={handlePrev}
+          aria-label="Previous offer banner"
+          className="absolute left-3 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#252525] shadow-lg hover:bg-[#F29935] hover:text-white active:scale-95 transition-all cursor-pointer"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+        <button
+          type="button"
+          onClick={handleNext}
+          aria-label="Next offer banner"
+          className="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#252525] shadow-lg hover:bg-[#F29935] hover:text-white active:scale-95 transition-all cursor-pointer"
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
+
+        <div
+          key={active.id}
+          className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-4 sm:gap-6 px-11 sm:px-16 py-6 sm:py-12 animate-card-pop"
+        >
+          {/* Left Bold Copy */}
+          <div className="lg:col-span-7 space-y-2 sm:space-y-3.5 text-center sm:text-left">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F29935] px-3 py-0.5 sm:px-3.5 sm:py-1 text-[10px] sm:text-xs font-black uppercase tracking-wider text-white shadow-md">
+              <Flame className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+              <span>{active.eyebrow}</span>
+            </span>
+
+            <h2 className="text-xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.08] text-white uppercase drop-shadow-sm">
+              {active.title}{" "}
+              <span className="text-amber-300 block sm:inline">
+                {active.highlight}
+              </span>
+            </h2>
+
+            <p className="hidden sm:block max-w-xl text-sm sm:text-base font-medium leading-relaxed text-white/95">
+              {active.subtitle}
+            </p>
+          </div>
+
+          {/* Right High-Impact Offer Callout Box */}
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl border-2 border-[#F29935] bg-white p-4 sm:p-6 text-[#252525] shadow-2xl">
+              <p className="text-[11px] sm:text-xs font-black uppercase tracking-widest text-[#252525]">
+                {active.badgeTop}
+              </p>
+              <p className="mt-0.5 sm:mt-1 text-lg sm:text-3xl font-black text-[#F29935] leading-tight uppercase">
+                {active.badgeBottom}
+              </p>
+              <p className="hidden sm:block mt-2 text-xs font-medium text-neutral-500">
+                {active.termsNote}
+              </p>
+
+              <div className="mt-3 sm:mt-5 flex flex-wrap items-center gap-2">
+                <Link
+                  href={active.ctaHref}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#252525] px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-extrabold text-white hover:bg-[#F29935] active:scale-95 transition-all"
+                >
+                  <span>{active.ctaLabel}</span>
+                  <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                </Link>
+                <a
+                  href={getGeneralWhatsAppHref(active.whatsappMessage)}
+                  onClick={() =>
+                    recordWhatsAppClick({
+                      category: "Offers",
+                      source: "offer_banner",
+                    })
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#F29935] px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-md hover:bg-[#df8520] active:scale-95 transition-all"
+                >
+                  <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                  <span>Grab Offer</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Pagination Dots */}
+      <div className="flex items-center justify-center gap-2">
+        {banners.map((banner, idx) => {
+          const isCurrent = idx === safeIndex;
+          return (
+            <button
+              key={banner.id}
+              type="button"
+              onClick={() => setActiveIndex(idx)}
+              aria-label={`View offer banner ${idx + 1}: ${banner.eyebrow}`}
+              className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                isCurrent
+                  ? "w-8 bg-[#F29935]"
+                  : "w-2.5 bg-neutral-300 hover:bg-neutral-400"
+              }`}
+            />
+          );
+        })}
+      </div>
+    </div>
+  );
+}
