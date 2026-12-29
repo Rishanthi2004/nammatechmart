@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Tag } from "lucide-react";
+import { ArrowRight, Flame } from "lucide-react";
 import { useLiveOffers } from "@/hooks/useLiveOffers";
 import { OfferBannerCarousel } from "./OfferBannerCarousel";
 import { OfferStripCarousel } from "./OfferStripCarousel";
@@ -16,27 +16,27 @@ export function LiveHomeOffersBand() {
   }
 
   return (
-    <section className="overflow-x-clip py-8 sm:py-14 bg-gradient-to-br from-[#FFF6EB] via-[#FFF9F2] to-[#FFF2E0] border-y border-[#F5DFC6]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-5 sm:space-y-7">
-        <div className="flex flex-wrap items-end justify-between gap-3">
+    <section className="py-7 sm:py-12 bg-[#1E293B] border-y-4 border-[#3B6486]">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-4 sm:space-y-6">
+        <div className="flex items-end justify-between gap-3">
           <RevealOnScroll direction="left">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5820D] px-3 py-1 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-white shadow-xs">
-                <Tag className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-                <span>Special Offers</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#3B6486] px-2.5 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-white">
+                <Flame className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                <span>Live Offers</span>
               </span>
-              <h2 className="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#1E242B]">
-                Today&apos;s <span className="text-[#D96E05]">Special Offers</span>
+              <h2 className="mt-1.5 sm:mt-2 text-xl sm:text-4xl font-black uppercase tracking-tight text-white">
+                Special Tech Deals
               </h2>
             </div>
           </RevealOnScroll>
           <RevealOnScroll direction="right" delayMs={80}>
             <Link
               href="/offers"
-              className="group inline-flex items-center gap-1.5 rounded-xl bg-white border border-[#F5DFC6] px-4 py-2 text-xs sm:text-sm font-bold text-[#D96E05] shadow-xs hover:bg-[#F5820D] hover:text-white hover:border-[#F5820D] transition-all shrink-0"
+              className="group inline-flex items-center gap-1.5 rounded-xl bg-white/10 border border-white/20 px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-extrabold text-sky-300 hover:bg-[#3B6486] hover:text-white hover:border-[#3B6486] transition-all shrink-0"
             >
-              <span>View Offers</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <span>View All</span>
+              <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </RevealOnScroll>
         </div>
@@ -47,7 +47,7 @@ export function LiveHomeOffersBand() {
           </RevealOnScroll>
         )}
         {stripOffers.length > 0 && (
-          <RevealOnScroll direction="right" delayMs={120}>
+          <RevealOnScroll direction="right" delayMs={110}>
             <OfferStripCarousel offers={stripOffers} />
           </RevealOnScroll>
         )}
@@ -64,7 +64,7 @@ export function LiveHomeSpotlightBand() {
   }
 
   return (
-    <section className="overflow-x-clip py-8 sm:py-14 bg-white">
+    <section className="py-7 sm:py-14 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <WatchOutOffersGrid cards={spotlightCards} />
       </div>

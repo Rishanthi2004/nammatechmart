@@ -2,20 +2,20 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #1e242b;
-  --brand-orange: #f5820d;
-  --brand-orange-hover: #d96e05;
-  --brand-charcoal: #1e242b;
-  --brand-surface: #f9fafb;
+  --foreground: #1e293b;
+  --brand-orange: #3B6486;
+  --brand-orange-hover: #2D4F6C;
+  --brand-charcoal: #1e293b;
+  --brand-surface: #f8fafc;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-brand-orange: #f5820d;
-  --color-brand-orange-dark: #d96e05;
-  --color-brand-charcoal: #1e242b;
-  --color-brand-surface: #f9fafb;
+  --color-brand-orange: #3B6486;
+  --color-brand-orange-dark: #2D4F6C;
+  --color-brand-charcoal: #1e293b;
+  --color-brand-surface: #f8fafc;
   --font-sans: "Inter", "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
@@ -43,23 +43,94 @@ body {
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marqueeScroll 32s linear infinite;
+  animation: marqueeScroll 30s linear infinite;
 }
 
 .marquee-wrapper:hover .animate-marquee {
   animation-play-state: paused;
 }
 
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.04);
+  }
+}
+
+@keyframes auroraDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(-24px, 16px, 0) scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 6s ease-in-out infinite;
+}
+
+.animate-aurora {
+  animation: auroraDrift 9s ease-in-out infinite;
+}
+
 .text-gradient-flow {
-  background: linear-gradient(120deg, #f5820d 0%, #fb923c 50%, #d96e05 100%);
+  background: linear-gradient(120deg, #3B6486 0%, #648DAE 50%, #2D4F6C 100%);
+  background-size: 200% 200%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: gradientFlow 5s ease infinite;
+}
+
+/* Specular diagonal glass light sweep on card image hover */
+.group:hover .shine-sweep,
+.shine-sweep-host:hover .shine-sweep {
+  transform: translateX(220%) skewX(-20deg);
+}
+
+.shine-sweep {
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.34) 50%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-20deg);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 10;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-marquee,
+  .animate-float-gentle,
+  .animate-aurora,
+  .text-gradient-flow,
+  .shine-sweep {
     animation: none !important;
+    transition: none !important;
   }
 }
 

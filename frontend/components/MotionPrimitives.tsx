@@ -15,11 +15,12 @@ export function createSlideVariants(
   const y = direction === "up" ? 22 : 0;
 
   return {
-    hidden: { opacity: 0, x, y },
+    hidden: { opacity: 0, x, y, filter: "blur(4px)" },
     visible: {
       opacity: 1,
       x: 0,
       y: 0,
+      filter: "blur(0px)",
       transition: { duration, ease: SMOOTH_EASE },
     },
   };
@@ -48,8 +49,8 @@ export function RevealOnScroll({
 
   return (
     <motion.div
-      initial={{ opacity: 0, x, y }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      initial={{ opacity: 0, x, y, filter: "blur(4px)" }}
+      whileInView={{ opacity: 1, x: 0, y: 0, filter: "blur(0px)" }}
       viewport={{ once, amount: "some", margin: "-20px 0px -20px 0px" }}
       transition={{
         duration: 0.55,
@@ -130,9 +131,11 @@ interface InteractiveCardProps {
 export function InteractiveCard({
   children,
   className = "",
-  glowColor = "rgba(52,120,200,0.14)",
+  glowColor = "rgba(59, 100, 134, 0.2)",
+  maxTilt = 4.5,
 }: InteractiveCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
+  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0, y: 0, scale: 1 });
   const [glow, setGlow] = useState({ x: 50, y: 50, opacity: 0 });
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -144,6 +147,12 @@ export function InteractiveCard({
     const relX = (e.clientX - rect.left) / rect.width;
     const relY = (e.clientY - rect.top) / rect.height;
 
+    setTilt({
+      rotateY: Number(((relX - 0.5) * (maxTilt * 2)).toFixed(2)),
+      rotateX: Number(((0.5 - relY) * (maxTilt * 2)).toFixed(2)),
+      y: -4,
+      scale: 1.015,
+    });
     setGlow({
       x: Math.round(relX * 100),
       y: Math.round(relY * 100),
@@ -152,6 +161,7 @@ export function InteractiveCard({
   };
 
   const handlePointerLeave = () => {
+    setTilt({ rotateX: 0, rotateY: 0, y: 0, scale: 1 });
     setGlow((prev) => ({ ...prev, opacity: 0 }));
   };
 
@@ -160,16 +170,23 @@ export function InteractiveCard({
       ref={cardRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      whileHover={{ y: -4, transition: { duration: 0.25, ease: SMOOTH_EASE } }}
-      whileTap={{ scale: 0.99 }}
-      className={`relative ${className}`}
+      animate={{
+        rotateX: tilt.rotateX,
+        rotateY: tilt.rotateY,
+        y: tilt.y,
+        scale: tilt.scale,
+      }}
+      whileTap={{ scale: 0.985 }}
+      transition={{ duration: 0.22, ease: SMOOTH_EASE }}
+      style={{ transformPerspective: 1000 }}
+      className={`relative will-change-transform ${className}`}
     >
-      {/* Subtle cursor spotlight sheen */}
+      {/* Cursor spotlight sheen */}
       <div
         aria-hidden="true"
         style={{
           opacity: glow.opacity,
-          background: `radial-gradient(280px circle at ${glow.x}% ${glow.y}%, ${glowColor}, transparent 70%)`,
+          background: `radial-gradient(300px circle at ${glow.x}% ${glow.y}%, ${glowColor}, transparent 70%)`,
         }}
         className="pointer-events-none absolute inset-0 z-20 rounded-[inherit] transition-opacity duration-300"
       />

@@ -11,7 +11,7 @@ export const SITE_CONFIG = {
   address: "SP Road Tech Plaza, Bengaluru, Karnataka 560002",
   workingHours: "Mon – Sat: 10:00 AM – 8:00 PM",
   announcementText:
-    "New, refurbished & used laptops, desktops, and accessories.",
+    "Welcome to NAMMA TECH MART — Quality-Checked New, Refurbished & Second-Hand Laptops, Desktops & Accessories",
   social: {
     instagram: "https://instagram.com",
     facebook: "https://facebook.com",

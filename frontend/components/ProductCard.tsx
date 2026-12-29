@@ -14,9 +14,9 @@ interface ProductCardProps {
 function getConditionStyles(condition: Product["condition"]) {
   switch (condition) {
     case "New":
-      return "bg-[#1E242B] text-white";
+      return "bg-[#1E293B] text-white";
     case "Refurbished":
-      return "bg-[#F5820D] text-white";
+      return "bg-[#3B6486] text-white";
     case "Second-hand":
       return "bg-neutral-700 text-white";
   }
@@ -32,7 +32,7 @@ function getAvailabilityStyles(availability: Product["availability"]) {
       return "bg-red-50 text-red-700 border-red-200";
     case "Available on Order":
     default:
-      return "bg-neutral-100 text-neutral-700 border-[#E5E7EB]";
+      return "bg-neutral-100 text-neutral-700 border-neutral-200";
   }
 }
 
@@ -41,20 +41,21 @@ export function ProductCard({ product }: ProductCardProps) {
   const whatsappUrl = getProductWhatsAppHref(product);
 
   return (
-    <InteractiveCard className="h-full rounded-2xl">
-      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white transition-all duration-300 hover:border-[#F5820D]/70 hover:shadow-[0_18px_36px_rgba(36,54,75,0.1)]">
+    <InteractiveCard className="h-full rounded-2xl animate-card-pop" maxTilt={4}>
+      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200/90 bg-white transition-all duration-300 hover:border-[#3B6486]/70 hover:shadow-[0_20px_42px_rgba(30,41,59,0.12)]">
         {/* Product Image Stage */}
         <Link
           href={`/product/${product.id}`}
-          className="relative aspect-[16/11] sm:aspect-[4/3] w-full overflow-hidden bg-[#F9FAFB] block"
+          className="relative aspect-[16/11] sm:aspect-[4/3] w-full overflow-hidden bg-[#F8FAFC] block"
         >
           <Image
             src={product.images[0]}
             alt={product.name}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
           />
+          <span aria-hidden="true" className="shine-sweep" />
 
           {/* Condition & Availability Badges */}
           <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
@@ -89,25 +90,25 @@ export function ProductCard({ product }: ProductCardProps) {
             </div>
 
             <Link href={`/product/${product.id}`} className="block mt-1.5">
-              <h3 className="text-sm sm:text-base font-bold text-[#1E242B] leading-snug line-clamp-2 group-hover:text-[#F5820D] transition-colors">
+              <h3 className="text-sm sm:text-base font-bold text-[#1E293B] leading-snug line-clamp-2 group-hover:text-[#3B6486] transition-colors">
                 {product.name}
               </h3>
             </Link>
 
             {/* Concise Specs Strip */}
-            <dl className="mt-3 space-y-1.5 rounded-xl bg-[#F9FAFB] p-2.5 text-xs text-neutral-700 border border-neutral-100">
+            <dl className="mt-3 space-y-1.5 rounded-xl bg-[#F8FAFC] p-2.5 text-xs text-neutral-700 border border-neutral-100">
               <div className="flex items-center gap-2">
-                <Cpu className="h-3.5 w-3.5 text-[#F5820D] shrink-0" />
+                <Cpu className="h-3.5 w-3.5 text-[#3B6486] shrink-0" />
                 <dt className="sr-only">Processor</dt>
                 <dd className="truncate font-medium">{product.processor}</dd>
               </div>
               <div className="flex items-center gap-2">
-                <MemoryStick className="h-3.5 w-3.5 text-[#F5820D] shrink-0" />
+                <MemoryStick className="h-3.5 w-3.5 text-[#3B6486] shrink-0" />
                 <dt className="sr-only">RAM</dt>
                 <dd className="truncate font-medium">{product.ram}</dd>
               </div>
               <div className="flex items-center gap-2">
-                <HardDrive className="h-3.5 w-3.5 text-[#F5820D] shrink-0" />
+                <HardDrive className="h-3.5 w-3.5 text-[#3B6486] shrink-0" />
                 <dt className="sr-only">Storage</dt>
                 <dd className="truncate font-medium">{product.storage}</dd>
               </div>
@@ -118,9 +119,9 @@ export function ProductCard({ product }: ProductCardProps) {
           <div className="mt-4 grid grid-cols-2 gap-2 pt-1">
             <Link
               href={`/product/${product.id}`}
-              className="inline-flex items-center justify-center gap-1 rounded-lg border border-neutral-300 bg-white px-2.5 py-2.5 text-xs font-bold text-[#1E242B] hover:border-[#1E242B] hover:bg-[#F9FAFB] active:scale-95 transition-all"
+              className="inline-flex items-center justify-center gap-1 rounded-lg border border-neutral-300 bg-white px-2.5 py-2.5 text-xs font-bold text-[#1E293B] hover:border-[#1E293B] hover:bg-[#F8FAFC] active:scale-95 transition-all"
             >
-              <span>View Details</span>
+              <span>Details</span>
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
             <a
@@ -134,10 +135,10 @@ export function ProductCard({ product }: ProductCardProps) {
               }
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#F5820D] px-2.5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#D96E05] active:scale-95 transition-all"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#3B6486] px-2.5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#2D4F6C] active:scale-95 transition-all"
             >
               <MessageCircle className="h-3.5 w-3.5 shrink-0" />
-              <span>Get a Quote</span>
+              <span>WhatsApp</span>
             </a>
           </div>
         </div>

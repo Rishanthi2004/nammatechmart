@@ -12,25 +12,26 @@ interface CategoryCardProps {
 
 export function CategoryCard({ category }: CategoryCardProps) {
   return (
-    <InteractiveCard className="rounded-2xl">
+    <InteractiveCard className="rounded-2xl" maxTilt={4.5}>
       <Link
         href={category.href}
-        className="group flex flex-col overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white transition-all duration-300 hover:border-[#F5820D]/80 hover:shadow-[0_18px_36px_rgba(30,36,43,0.09)]"
+        className="group flex flex-col overflow-hidden rounded-2xl border border-neutral-200/90 bg-white transition-all duration-300 hover:border-[#3B6486]/70 hover:shadow-[0_20px_40px_rgba(30,41,59,0.12)]"
       >
-        <div className="relative aspect-[16/10] sm:aspect-[4/3] w-full overflow-hidden bg-[#F9FAFB]">
+        <div className="relative aspect-[16/10] sm:aspect-[4/3] w-full overflow-hidden bg-[#F8FAFC]">
           <Image
             src={category.image}
             alt={category.name}
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 25vw"
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
           />
+          <span aria-hidden="true" className="shine-sweep" />
         </div>
         <div className="flex items-center justify-between gap-2 p-3 sm:px-5 sm:py-4">
-          <h3 className="text-xs sm:text-base font-bold text-[#1E242B] group-hover:text-[#D96E05] transition-colors truncate">
+          <h3 className="text-xs sm:text-base font-bold text-[#1E293B] group-hover:text-[#3B6486] transition-colors truncate">
             {category.name}
           </h3>
-          <span className="inline-flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full bg-[#FFF6EB] text-[#F5820D] group-hover:bg-[#F5820D] group-hover:text-white transition-all duration-300">
+          <span className="inline-flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full bg-[#F8FAFC] text-[#3B6486] group-hover:bg-[#3B6486] group-hover:text-white group-hover:scale-110 transition-all duration-300">
             <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
           </span>
         </div>

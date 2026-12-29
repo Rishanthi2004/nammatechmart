@@ -4,18 +4,18 @@ import { ProductCatalogue } from "@/components/ProductCatalogue";
 import { CatalogueSkeleton } from "@/components/CatalogueSkeleton";
 
 export const metadata: Metadata = {
-  title: "Accessories",
+  title: "Computer Accessories & Peripherals",
   description:
-    "Keyboards, mice, monitors, and desk accessories at NAMMA TECH MART.",
+    "Discover wireless mechanical keyboards, ergonomic mice, monitors, and genuine computer accessories at NAMMA TECH MART.",
 };
 
 export default function AccessoriesPage() {
   return (
     <Suspense fallback={<CatalogueSkeleton />}>
       <ProductCatalogue
-        title="Accessories"
+        title="Accessories & Peripherals"
         breadcrumbLabel="Accessories"
-        description="Wireless keyboards, quiet mice, monitors, and useful computer accessories."
+        description="Upgrade your desk with tactile wireless mechanical keyboards, ergonomic mice, and essential computing peripherals."
         lockedCategory="Accessories"
         hideCategoryFilter
       />

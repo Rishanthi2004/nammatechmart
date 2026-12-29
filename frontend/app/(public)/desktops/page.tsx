@@ -4,9 +4,9 @@ import { ProductCatalogue } from "@/components/ProductCatalogue";
 import { CatalogueSkeleton } from "@/components/CatalogueSkeleton";
 
 export const metadata: Metadata = {
-  title: "Desktop PCs",
+  title: "Desktop PCs & Workstations",
   description:
-    "Reliable Dell and Lenovo office Desktop PCs at NAMMA TECH MART.",
+    "Explore reliable office and commercial Desktop PCs from Dell OptiPlex and Lenovo ThinkCentre at NAMMA TECH MART.",
 };
 
 export default function DesktopsPage() {
@@ -15,7 +15,7 @@ export default function DesktopsPage() {
       <ProductCatalogue
         title="Desktop PCs"
         breadcrumbLabel="Desktop PCs"
-        description="Reliable office and shop desktop PCs built for daily billing, business work, and multi-screen desks."
+        description="Dependable commercial mini-towers and workstation desktops built for continuous office productivity, billing, and multi-display setups."
         lockedCategory="Desktop PCs"
         hideCategoryFilter
       />

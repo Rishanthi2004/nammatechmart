@@ -4,9 +4,9 @@ import { ProductCatalogue } from "@/components/ProductCatalogue";
 import { CatalogueSkeleton } from "@/components/CatalogueSkeleton";
 
 export const metadata: Metadata = {
-  title: "Gaming PCs",
+  title: "Gaming PCs & Creator Rigs",
   description:
-    "Custom-built RTX and Ryzen Gaming PCs for smooth gaming and video editing at NAMMA TECH MART.",
+    "Custom-built RTX and Ryzen Gaming PCs engineered for high-FPS gaming, video editing, and 3D rendering at NAMMA TECH MART.",
 };
 
 export default function GamingPcsPage() {
@@ -15,7 +15,7 @@ export default function GamingPcsPage() {
       <ProductCatalogue
         title="Gaming PCs"
         breadcrumbLabel="Gaming PCs"
-        description="Custom-built gaming and video editing PCs with RTX graphics, fast DDR5 RAM, and tested cooling."
+        description="Precision-built custom gaming and creator rigs featuring NVIDIA GeForce RTX graphics, DDR5 memory, and stress-tested airflow cooling."
         lockedCategory="Gaming PCs"
         hideCategoryFilter
       />

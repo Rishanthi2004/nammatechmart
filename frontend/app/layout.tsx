@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.brandName}`,
   },
   description:
-    "Browse checked new, refurbished, and used laptops, desktop PCs, gaming PCs, monitors, and accessories at NAMMA TECH MART.",
+    "Explore new, refurbished and second-hand laptops, desktops, gaming PCs, monitors and computer accessories at NAMMA TECH MART. Quality checked hardware with direct WhatsApp support.",
 };
 
 export default function RootLayout({
@@ -18,7 +18,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-white text-[#24364B] selection:bg-[#3478C8]/20 selection:text-[#24364B]">
+      <body className="min-h-full flex flex-col bg-white text-[#1E293B] selection:bg-[#3B6486]/20 selection:text-[#1E293B]">
         {children}
       </body>
     </html>

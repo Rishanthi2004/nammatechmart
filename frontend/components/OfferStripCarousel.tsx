@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, MessageCircle, Clock } from "lucide-react";
+import { ChevronLeft, ChevronRight, MessageCircle } from "lucide-react";
 import type { StripOffer } from "@/lib/offers";
 import { SMOOTH_EASE } from "./MotionPrimitives";
 import { useStorefront } from "./StorefrontProvider";
@@ -13,73 +12,74 @@ interface OfferStripCarouselProps {
   offers: StripOffer[];
 }
 
-const STRIP_PALETTES: Record<
-  StripOffer["colorTheme"],
-  {
-    border: string;
-    stripBg: string;
-    badge: string;
-    highlight: string;
-    clockColor: string;
+function getThemeOverlay(theme: StripOffer["colorTheme"]) {
+  switch (theme) {
+    case "blue":
+      return {
+        gradient:
+          "from-[#0f2b6b]/95 via-[#2D4F6C]/88 to-[#0d9488]/90",
+        accentText: "text-amber-300",
+        badgeBg: "bg-white text-[#2D4F6C]",
+        ctaBtn:
+          "bg-amber-300 text-[#1e293b] hover:bg-white hover:text-[#2D4F6C]",
+      };
+    case "purple":
+      return {
+        gradient:
+          "from-[#4c1d95]/95 via-[#7e22ce]/88 to-[#c2410c]/90",
+        accentText: "text-amber-300",
+        badgeBg: "bg-white text-[#6b21a8]",
+        ctaBtn:
+          "bg-amber-300 text-[#1E293B] hover:bg-white hover:text-[#6b21a8]",
+      };
+    case "amber":
+    default:
+      return {
+        gradient:
+          "from-[#243B53]/95 via-[#3B6486]/90 to-[#1E293B]/95",
+        accentText: "text-[#BFDBFE]",
+        badgeBg: "bg-white text-[#2D4F6C]",
+        ctaBtn:
+          "bg-white text-[#1E293B] hover:bg-[#1E293B] hover:text-white",
+      };
   }
-> = {
-  amber: {
-    border: "border-[#E8DFD0]",
-    stripBg: "bg-white",
-    badge: "bg-[#773F4A] border-[#773F4A] text-white",
-    highlight: "text-[#773F4A]",
-    clockColor: "text-[#C87955]",
-  },
-  blue: {
-    border: "border-[#E8DFD0]",
-    stripBg: "bg-white",
-    badge: "bg-[#773F4A] border-[#773F4A] text-white",
-    highlight: "text-[#773F4A]",
-    clockColor: "text-[#8FAE91]",
-  },
-  emerald: {
-    border: "border-[#E8DFD0]",
-    stripBg: "bg-white",
-    badge: "bg-[#773F4A] border-[#773F4A] text-white",
-    highlight: "text-[#773F4A]",
-    clockColor: "text-[#8FAE91]",
-  },
-  purple: {
-    border: "border-[#E8DFD0]",
-    stripBg: "bg-white",
-    badge: "bg-[#773F4A] border-[#773F4A] text-white",
-    highlight: "text-[#773F4A]",
-    clockColor: "text-[#C87955]",
-  },
-};
+}
 
 export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
   const { getGeneralWhatsAppHref, recordWhatsAppClick } = useStorefront();
   const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
   const [isPaused, setIsPaused] = useState(false);
   const safeIndex =
     offers.length > 0 && activeIndex < offers.length ? activeIndex : 0;
   const current = offers[safeIndex];
-  const palette = current
-    ? STRIP_PALETTES[current.colorTheme] ?? STRIP_PALETTES.amber
-    : STRIP_PALETTES.amber;
 
   useEffect(() => {
     if (offers.length <= 1 || isPaused) return;
     const timer = setInterval(() => {
+      setDirection(1);
       setActiveIndex((prev) => (prev >= offers.length - 1 ? 0 : prev + 1));
-    }, 3200);
+    }, 2600);
     return () => clearInterval(timer);
   }, [offers.length, isPaused]);
 
   if (!current) return null;
 
+  const styles = getThemeOverlay(current.colorTheme);
+
   const handlePrev = () => {
+    setDirection(-1);
     setActiveIndex((prev) => (prev <= 0 ? offers.length - 1 : prev - 1));
   };
 
   const handleNext = () => {
+    setDirection(1);
     setActiveIndex((prev) => (prev >= offers.length - 1 ? 0 : prev + 1));
+  };
+
+  const handleSelectDot = (idx: number) => {
+    setDirection(idx >= safeIndex ? 1 : -1);
+    setActiveIndex(idx);
   };
 
   return (
@@ -90,129 +90,142 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
       onFocusCapture={() => setIsPaused(true)}
       onBlurCapture={() => setIsPaused(false)}
     >
-      <div className="relative overflow-hidden rounded-2xl border border-[#F3DEC4] bg-white shadow-sm">
-        <div className="relative z-10 flex items-center justify-between gap-2 px-3 sm:px-6 py-4 sm:py-5">
-          {offers.length > 1 ? (
-            <button
-              type="button"
-              onClick={handlePrev}
-              aria-label="Previous offer"
-              className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-[#E5E7EB] bg-[#F9FAFB] text-[#1E242B] hover:bg-[#F5820D] hover:text-white hover:border-[#F5820D] transition-all shrink-0 cursor-pointer"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-          ) : (
-            <span className="w-2" />
-          )}
+      <div className="relative overflow-hidden rounded-2xl border-2 border-[#3B6486]/70 shadow-[0_14px_32px_rgba(59,100,134,0.2)]">
+        {/* Full-Bleed Background Image */}
+        <Image
+          src={current.bgImage}
+          alt={current.tag}
+          fill
+          sizes="(max-width: 1280px) 100vw, 1280px"
+          className="object-cover object-center transition-transform duration-700 scale-105"
+        />
+
+        {/* Colourful Gradient Overlay */}
+        <div
+          aria-hidden="true"
+          className={`absolute inset-0 bg-gradient-to-r ${styles.gradient} transition-colors duration-500`}
+        />
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-10 -top-12 h-44 w-44 rounded-full bg-white/15 blur-2xl"
+        />
+
+        {/* Foreground Content */}
+        <div className="relative z-10 flex items-center justify-between px-2.5 sm:px-6 py-4 sm:py-7 text-white">
+          <button
+            type="button"
+            onClick={handlePrev}
+            aria-label="Previous partner offer"
+            className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white hover:text-[#1E293B] active:scale-95 transition-all shrink-0 cursor-pointer"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
 
           <AnimatePresence mode="wait">
             <motion.div
               key={current.id}
-              initial={{ opacity: 0, x: 36 }}
+              initial={{ opacity: 0, x: direction * 24 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -36 }}
-              transition={{ duration: 0.42, ease: SMOOTH_EASE }}
-              className="flex-1 flex flex-col md:flex-row items-center justify-between gap-4 px-2 sm:px-4 text-center md:text-left"
+              exit={{ opacity: 0, x: -direction * 24 }}
+              transition={{ duration: 0.32, ease: SMOOTH_EASE }}
+              className="flex-1 flex flex-col md:flex-row items-center justify-center gap-2.5 md:gap-8 px-2 sm:px-3 text-center md:text-left"
             >
-              {/* Left Thumbnail + Offer Badge */}
-              <div className="flex items-center gap-3 shrink-0">
-                <div className="relative h-12 w-16 overflow-hidden rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] shrink-0">
-                  <Image
-                    src={current.bgImage}
-                    alt={current.tag}
-                    fill
-                    sizes="64px"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="text-left">
-                  <span className="inline-block rounded-md bg-[#FFF6EB] border border-[#F3DEC4] px-2 py-0.5 text-[11px] font-extrabold text-[#D96E05]">
-                    {current.badgeCode} • {current.tag}
-                  </span>
-                  <div className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-neutral-600">
-                    <Clock className="h-3 w-3 text-[#F5820D]" />
-                    <span>Limited Time Offer</span>
-                  </div>
-                </div>
+              {/* Left Bold Badge Pill */}
+              <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+                <span
+                  className={`inline-flex h-8 sm:h-12 min-w-10 sm:min-w-14 items-center justify-center rounded-xl px-2.5 sm:px-3.5 text-xs sm:text-base font-black tracking-tight shadow-lg ${styles.badgeBg}`}
+                >
+                  {current.badgeCode}
+                </span>
+                <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-white">
+                  {current.tag}
+                </span>
               </div>
 
-              {/* Center Offer Title & Description */}
-              <div className="space-y-0.5">
-                <p className="text-base sm:text-xl font-extrabold text-[#1E242B] leading-tight">
+              <div
+                aria-hidden="true"
+                className="hidden md:block h-12 w-px bg-white/35"
+              />
+
+              {/* Center Bold Offer Headline */}
+              <div className="space-y-0.5 sm:space-y-1">
+                <p className="text-base sm:text-2xl lg:text-3xl font-black text-white leading-tight drop-shadow-xs">
                   {current.headlinePrefix}
-                  <span className="text-[#F5820D]">
+                  <span className={styles.accentText}>
                     {current.headlineHighlight}
                   </span>
                   {current.headlineSuffix}
                 </p>
-                <p className="text-xs sm:text-sm text-neutral-600">
+                <p className="hidden sm:block text-xs sm:text-sm font-semibold text-white/95">
                   {current.subtext}
                 </p>
               </div>
 
-              {/* Right Buttons: Sage secondary View Deal, Terracotta primary Get a Quote */}
-              <div className="flex flex-wrap items-center justify-center md:justify-end gap-2 shrink-0">
-                <Link
-                  href="/offers"
-                  className="inline-flex items-center rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3.5 py-2 text-xs font-bold text-[#1E242B] hover:border-[#F5820D] hover:text-[#D96E05] transition-all"
-                >
-                  View Deal
-                </Link>
-                <a
-                  href={getGeneralWhatsAppHref(current.whatsappMessage)}
-                  onClick={() =>
-                    recordWhatsAppClick({
-                      category: "Offers",
-                      source: "offer_strip",
-                    })
-                  }
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#F5820D] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#D96E05] transition-all"
-                >
-                  <MessageCircle className="h-3.5 w-3.5" />
-                  <span>Get a Quote</span>
-                </a>
+              <div
+                aria-hidden="true"
+                className="hidden md:block h-12 w-px bg-white/35"
+              />
+
+              {/* Right Validity + High-Contrast CTA Pill */}
+              <div className="flex items-center md:flex-col md:items-end gap-2.5 sm:gap-2 shrink-0">
+                <span className="text-[11px] sm:text-sm font-black uppercase tracking-wide text-white">
+                  {current.validity}
+                </span>
+                <div className="flex items-center gap-2">
+                  <a
+                    href={getGeneralWhatsAppHref(current.whatsappMessage)}
+                    onClick={() =>
+                      recordWhatsAppClick({
+                        category: "Offers",
+                        source: "offer_strip",
+                      })
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-black shadow-md active:scale-95 transition-all ${styles.ctaBtn}`}
+                  >
+                    <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                    <span>Claim Offer</span>
+                  </a>
+                  <span className="hidden sm:inline text-[10px] font-semibold text-white/80">
+                    {current.terms}
+                  </span>
+                </div>
               </div>
             </motion.div>
           </AnimatePresence>
 
-          {offers.length > 1 ? (
-            <button
-              type="button"
-              onClick={handleNext}
-              aria-label="Next offer"
-              className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-[#E5E7EB] bg-[#F9FAFB] text-[#1E242B] hover:bg-[#F5820D] hover:text-white hover:border-[#F5820D] transition-all shrink-0 cursor-pointer"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          ) : (
-            <span className="w-2" />
-          )}
+          <button
+            type="button"
+            onClick={handleNext}
+            aria-label="Next partner offer"
+            className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white hover:text-[#1E293B] active:scale-95 transition-all shrink-0 cursor-pointer"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
         </div>
       </div>
 
       {/* Pagination Dots */}
-      {offers.length > 1 && (
-        <div className="flex items-center justify-center gap-1.5">
-          {offers.map((offer, idx) => {
-            const isCurrent = idx === safeIndex;
-            return (
-              <button
-                key={offer.id}
-                type="button"
-                onClick={() => setActiveIndex(idx)}
-                aria-label={`View offer ${idx + 1}: ${offer.tag}`}
-                className={`h-2 rounded-full transition-all cursor-pointer ${
-                  isCurrent
-                    ? "w-6 bg-[#F5820D]"
-                    : "w-2 bg-[#E5E7EB] hover:bg-[#F5820D]/50"
-                }`}
-              />
-            );
-          })}
-        </div>
-      )}
+      <div className="flex items-center justify-center gap-2">
+        {offers.map((offer, idx) => {
+          const isCurrent = idx === safeIndex;
+          return (
+            <button
+              key={offer.id}
+              type="button"
+              onClick={() => handleSelectDot(idx)}
+              aria-label={`View offer ${idx + 1}: ${offer.tag}`}
+              className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                isCurrent
+                  ? "w-7 bg-[#3B6486]"
+                  : "w-2.5 bg-neutral-300 hover:bg-neutral-400"
+              }`}
+            />
+          );
+        })}
+      </div>
     </div>
   );
 }

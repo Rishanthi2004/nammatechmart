@@ -15,10 +15,10 @@ export function CategorySection() {
         <div className="flex items-end justify-between gap-3 mb-5 sm:mb-9">
           <RevealOnScroll direction="left">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#D96E05]">
-                Shop by Category
+              <span className="text-xs font-bold uppercase tracking-widest text-[#3B6486]">
+                Categories
               </span>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E242B]">
+              <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E293B]">
                 Explore Our Categories
               </h2>
             </div>
@@ -26,16 +26,16 @@ export function CategorySection() {
           <RevealOnScroll direction="right" delayMs={80}>
             <Link
               href="/products"
-              className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#1E242B] hover:text-[#F5820D] transition-colors self-start sm:self-auto"
+              className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#1E293B] hover:text-[#3B6486] transition-colors self-start sm:self-auto"
             >
-              <span>View Products</span>
+              <span>All Products</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </RevealOnScroll>
         </div>
 
         <StaggerGroup
-          staggerSec={0.07}
+          staggerSec={0.06}
           className="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-5"
         >
           {categories.map((category, index) => (

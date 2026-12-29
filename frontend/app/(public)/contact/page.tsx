@@ -12,7 +12,6 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { useStorefront } from "@/components/StorefrontProvider";
-import { RevealOnScroll } from "@/components/MotionPrimitives";
 
 export default function ContactPage() {
   const {
@@ -51,44 +50,42 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="bg-[#F9FAFB] min-h-screen pb-16">
+    <div className="bg-[#F8FAFC] min-h-screen pb-16">
       {/* Header */}
-      <div className="bg-white border-b border-[#E5E7EB]">
+      <div className="bg-white border-b border-neutral-200/80">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
           <nav
             aria-label="Breadcrumb"
             className="flex items-center gap-1.5 text-xs font-medium text-neutral-500 mb-3"
           >
-            <Link href="/" className="hover:text-[#F5820D] transition-colors">
+            <Link href="/" className="hover:text-[#3B6486] transition-colors">
               Home
             </Link>
             <ChevronRight className="h-3.5 w-3.5 text-neutral-400" />
-            <span className="text-[#1E242B] font-semibold">Contact Us</span>
+            <span className="text-[#1E293B] font-semibold">Contact Us</span>
           </nav>
 
-          <RevealOnScroll direction="left" once>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#1E242B]">
-              {contactSettings.pageTitle}
-            </h1>
-            <p className="mt-2 max-w-2xl text-sm sm:text-base text-neutral-600">
-              {contactSettings.pageSubtitle}
-            </p>
-          </RevealOnScroll>
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#1E293B]">
+            {contactSettings.pageTitle}
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm sm:text-base text-neutral-600">
+            {contactSettings.pageSubtitle}
+          </p>
         </div>
       </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Contact Cards */}
-          <RevealOnScroll direction="left" once className="lg:col-span-5 space-y-4">
-            <div className="rounded-2xl border border-[#E5E7EB] bg-[#FFF6EB] p-6 sm:p-8 text-[#1E242B] shadow-xs space-y-5">
-              <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#F5820D]">
+          <div className="lg:col-span-5 space-y-4">
+            <div className="rounded-2xl border border-neutral-200 bg-[#1E293B] p-6 sm:p-8 text-white shadow-sm space-y-5">
+              <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#3B6486]">
                 Fastest Response
               </span>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-[#1E242B]">
+              <h2 className="text-xl sm:text-2xl font-extrabold">
                 {contactSettings.supportTitle}
               </h2>
-              <p className="text-sm text-[#1E242B]/80 leading-relaxed">
+              <p className="text-sm text-neutral-300 leading-relaxed">
                 {contactSettings.supportDescription}
               </p>
               <a
@@ -101,23 +98,23 @@ export default function ContactPage() {
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#F5820D] px-5 py-3.5 text-sm font-bold text-white hover:bg-[#D96E05] transition-colors"
+                className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#3B6486] px-5 py-3.5 text-sm font-bold text-white hover:bg-[#2D4F6C] transition-colors"
               >
                 <MessageCircle className="h-5 w-5" />
                 <span>Chat on WhatsApp ({whatsappDisplay})</span>
               </a>
             </div>
 
-            <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 space-y-4 shadow-xs">
+            <div className="rounded-2xl border border-neutral-200 bg-white p-6 space-y-4 shadow-xs">
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5820D]/15 text-[#F5820D] shrink-0">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#3B6486]/15 text-[#3B6486] shrink-0">
                   <Mail className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-[#1E242B]">Email</h3>
+                  <h3 className="text-sm font-bold text-[#1E293B]">Email</h3>
                   <a
                     href={`mailto:${contactSettings.email}`}
-                    className="text-sm text-neutral-600 hover:text-[#F5820D] transition-colors"
+                    className="text-sm text-neutral-600 hover:text-[#3B6486] transition-colors"
                   >
                     {contactSettings.email}
                   </a>
@@ -125,11 +122,11 @@ export default function ContactPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5820D]/15 text-[#F5820D] shrink-0">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#3B6486]/15 text-[#3B6486] shrink-0">
                   <MapPin className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-[#1E242B]">
+                  <h3 className="text-sm font-bold text-[#1E293B]">
                     Store Location
                   </h3>
                   <p className="text-sm text-neutral-600">
@@ -140,7 +137,7 @@ export default function ContactPage() {
                       href={contactSettings.googleMapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-1 inline-block text-xs font-bold text-[#F5820D] hover:underline"
+                      className="mt-1 inline-block text-xs font-bold text-[#3B6486] hover:underline"
                     >
                       View on Google Maps &rarr;
                     </a>
@@ -149,11 +146,11 @@ export default function ContactPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5820D]/15 text-[#F5820D] shrink-0">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#3B6486]/15 text-[#3B6486] shrink-0">
                   <Clock className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-[#1E242B]">
+                  <h3 className="text-sm font-bold text-[#1E293B]">
                     Business Hours
                   </h3>
                   <p className="text-sm text-neutral-600">
@@ -162,17 +159,17 @@ export default function ContactPage() {
                 </div>
               </div>
             </div>
-          </RevealOnScroll>
+          </div>
 
           {/* Enquiry Form (Routes directly into WhatsApp message) */}
-          <RevealOnScroll direction="right" delayMs={80} once className="lg:col-span-7">
-            <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 sm:p-8 shadow-xs">
-              <h2 className="text-xl font-extrabold text-[#1E242B]">
-                Send Us a Message
+          <div className="lg:col-span-7">
+            <div className="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8 shadow-xs">
+              <h2 className="text-xl font-extrabold text-[#1E293B]">
+                Send a Product Enquiry
               </h2>
               <p className="mt-1 text-sm text-neutral-500">
-                Tell us what you need and we will open a quick WhatsApp chat
-                with our team.
+                Share your requirements below and we will open a pre-filled
+                WhatsApp chat with our specialist.
               </p>
 
               <form onSubmit={handleSubmit} className="mt-6 space-y-5">
@@ -191,7 +188,7 @@ export default function ContactPage() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g., Karthik Rao"
-                      className="w-full h-11 rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] px-3.5 text-sm text-[#1E242B] focus:border-[#F5820D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F5820D]/20"
+                      className="w-full h-11 rounded-lg border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3B6486]/20"
                     />
                   </div>
                   <div>
@@ -208,7 +205,7 @@ export default function ContactPage() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+91 98XXX XXXXX"
-                      className="w-full h-11 rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] px-3.5 text-sm text-[#1E242B] focus:border-[#F5820D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F5820D]/20"
+                      className="w-full h-11 rounded-lg border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3B6486]/20"
                     />
                   </div>
                 </div>
@@ -224,7 +221,7 @@ export default function ContactPage() {
                     id="contact-interest"
                     value={interest}
                     onChange={(e) => setInterest(e.target.value)}
-                    className="w-full h-11 rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] px-3.5 text-sm text-[#1E242B] focus:border-[#F5820D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F5820D]/20"
+                    className="w-full h-11 rounded-lg border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3B6486]/20"
                   >
                     <option value="New Laptop">New Laptop</option>
                     <option value="Refurbished Laptop">
@@ -258,7 +255,7 @@ export default function ContactPage() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Tell us what specs, software usage, or model you are looking for..."
-                    className="w-full rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3.5 text-sm text-[#1E242B] focus:border-[#F5820D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F5820D]/20"
+                    className="w-full rounded-lg border border-neutral-200 bg-[#F8FAFC] p-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3B6486]/20"
                   />
                 </div>
 
@@ -274,14 +271,14 @@ export default function ContactPage() {
 
                 <button
                   type="submit"
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#F5820D] px-7 py-3.5 text-sm font-bold text-white shadow-md hover:bg-[#D96E05] transition-colors cursor-pointer"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#3B6486] px-7 py-3.5 text-sm font-bold text-white shadow-md hover:bg-[#2D4F6C] transition-colors cursor-pointer"
                 >
                   <Send className="h-4 w-4" />
-                  <span>Send Message on WhatsApp</span>
+                  <span>Send Enquiry via WhatsApp</span>
                 </button>
               </form>
             </div>
-          </RevealOnScroll>
+          </div>
         </div>
       </div>
     </div>

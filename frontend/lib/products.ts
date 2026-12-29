@@ -16,7 +16,7 @@ export const PRODUCTS: Product[] = [
     operatingSystem: "Windows 11 Pro (Licensed)",
     ports: "2x Thunderbolt 4, 2x USB 3.2, HDMI 2.0, RJ-45 Ethernet",
     description:
-      "A reliable 14-inch Dell laptop made for everyday office work, classes, and video calls. Fully checked by our team for battery life, cooling, and smooth speed.",
+      "Enterprise-grade 14-inch business ultrabook engineered for all-day office productivity, remote meetings, and multitasking. Professionally refurbished through a 40-point hardware diagnostic, thermal paste refresh, and battery health verification.",
     images: [
       "/images/prod-dell-latitude.jpg",
       "/images/refurbished-laptops.jpg",
@@ -44,7 +44,7 @@ export const PRODUCTS: Product[] = [
     operatingSystem: "Windows 11 Pro (Licensed)",
     ports: "2x Thunderbolt 4, 2x USB-A 3.1, HDMI 2.0, Audio Jack",
     description:
-      "Slim metal-body HP laptop with clear sound, comfortable backlit keys, and fast charging. Great for office work, travel, and daily multitasking.",
+      "Precision CNC-aluminum chassis with Bang & Olufsen tuned audio, backlit spill-resistant keyboard, and rapid-charge battery. Ideal for executives, developers, and consultants looking for flagship build quality at smart value.",
     images: [
       "/images/prod-hp-elitebook.jpg",
       "/images/refurbished-laptops.jpg",
@@ -72,7 +72,7 @@ export const PRODUCTS: Product[] = [
     operatingSystem: "Windows 11 Pro",
     ports: "2x Thunderbolt 4, 2x USB-A 3.2, HDMI 2.0, RJ-45, MicroSD",
     description:
-      "Strong Lenovo ThinkPad with a comfortable keyboard and sturdy body. Checked by our technicians for screen quality, cooling, and reliable battery backup.",
+      "Legendary ThinkPad keyboard ergonomics paired with MIL-STD-810H durability. Thoroughly stress-tested by NAMMA TECH MART technicians for thermal stability, display uniformity, and battery endurance.",
     images: [
       "/images/prod-lenovo-thinkpad.jpg",
       "/images/refurbished-laptops.jpg",
@@ -100,7 +100,7 @@ export const PRODUCTS: Product[] = [
     operatingSystem: "Windows 11 Home (Licensed)",
     ports: "2x Thunderbolt 4, 1x USB 3.2 Gen 1 Type-A, HDMI 2.1",
     description:
-      "Brand new ASUS Zenbook 14 with a sharp OLED screen and slim metal body. Fast everyday performance for work, design, and movies.",
+      "Brand-new factory-sealed ASUS Zenbook 14 OLED featuring an ultra-slim all-metal chassis, vivid 120Hz OLED display, and next-gen AI-ready Core Ultra architecture for creators and professionals.",
     images: [
       "/images/prod-asus-laptop.jpg",
       "/images/prod-hp-elitebook.jpg",
@@ -127,7 +127,7 @@ export const PRODUCTS: Product[] = [
     operatingSystem: "Windows 11 Pro",
     ports: "2x Thunderbolt 4, 1x USB 3.2, HDMI 2.0, MicroSD",
     description:
-      "Clean, gently used Dell Latitude 7420 checked by our team. Runs smoothly with good battery life, great for college students and office work.",
+      "Clean, gently used corporate-lease Dell Latitude 7420 checked by our senior engineers. Zero functional faults, crisp keyboard, verified SSD health above 95%, and reliable battery backup for students and office professionals.",
     images: [
       "/images/prod-dell-latitude.jpg",
       "/images/refurbished-laptops.jpg",
@@ -154,7 +154,7 @@ export const PRODUCTS: Product[] = [
     operatingSystem: "Windows 11 Pro",
     ports: "2x Thunderbolt 4, 2x USB-A 3.2, HDMI 2.0",
     description:
-      "Light and slim 1.13 kg carbon laptop with a bright tall screen. Gently used and fully inspected for hinge strength, ports, and battery health.",
+      "Featherweight carbon-fiber flagship ultrabook weighing just 1.13 kg with a tall 16:10 IPS display. Grade-A pre-owned unit inspected for hinge tension, port integrity, and thermal efficiency.",
     images: [
       "/images/prod-lenovo-thinkpad.jpg",
       "/images/refurbished-laptops.jpg",
@@ -181,7 +181,7 @@ export const PRODUCTS: Product[] = [
     operatingSystem: "Windows 11 Home",
     ports: "1x USB-C 3.2, 2x USB-A 3.2, 1x USB 2.0, HDMI 1.4",
     description:
-      "Large 16-inch ASUS laptop with fast Intel i5 speed. Ideal for Excel, accounting software, coding, and everyday work.",
+      "Expansive 16-inch 16:10 workstation laptop powered by an H-series 13th Gen Intel Core i5 processor. Built for spreadsheets, coding, accounting software, and smooth daily multitasking.",
     images: [
       "/images/prod-asus-laptop.jpg",
       "/images/prod-dell-latitude.jpg",
@@ -208,7 +208,7 @@ export const PRODUCTS: Product[] = [
     operatingSystem: "Windows 11 Pro",
     ports: "2x USB-C, 2x USB-A, HDMI 2.1, RJ-45 Ethernet",
     description:
-      "Brand new 15.6-inch HP laptop with a full number pad and expandable RAM slots. Great for offices, shops, and daily business tasks.",
+      "Factory-new 15.6-inch commercial laptop with full numeric keypad, dual upgradeable RAM slots, and business security features. Tailored for corporate deployments and growing teams.",
     images: [
       "/images/prod-hp-elitebook.jpg",
       "/images/prod-asus-laptop.jpg",
@@ -235,7 +235,7 @@ export const PRODUCTS: Product[] = [
     operatingSystem: "Windows 11 Pro",
     ports: "USB-C 3.2 Gen2, 5x USB-A, 2x DisplayPort 1.4, RJ-45",
     description:
-      "Quiet, dependable Dell desktop PC for shop billing, office tasks, software work, and multi-screen desks. Fully tested for all-day use.",
+      "Quiet, dependable enterprise mini-tower engineered for continuous office workloads, billing counters, software development, and multi-monitor desks. Tested under sustained load for complete reliability.",
     images: [
       "/images/prod-desktop-pc.jpg",
       "/images/prod-monitor.jpg",
@@ -262,7 +262,7 @@ export const PRODUCTS: Product[] = [
     operatingSystem: "Windows 11 Pro",
     ports: "USB-C, 6x USB-A, HDMI 2.1, 2x DisplayPort, Gigabit LAN",
     description:
-      "Brand new Lenovo desktop PC with smooth 12th Gen Intel speed and quiet cooling. Easy to expand later with more storage or a graphics card.",
+      "Brand-new Lenovo commercial desktop tower featuring 12th Gen 6-core desktop performance, whisper-quiet thermal design, and easy internal expansion for extra storage or discrete GPU upgrades.",
     images: [
       "/images/prod-desktop-pc.jpg",
       "/images/prod-ssd-ram.jpg",
@@ -289,7 +289,7 @@ export const PRODUCTS: Product[] = [
     operatingSystem: "Windows 11 Pro",
     ports: "USB-C, 6x USB 3.2, HDMI 2.1a, 3x DisplayPort 1.4a, 2.5G LAN",
     description:
-      "Custom-built gaming and editing desktop with neat wiring, high-airflow case, and RTX 4060 graphics. Tested thoroughly before handover.",
+      "Precision-assembled custom gaming and 3D rendering desktop featuring clean cable management, high-airflow mesh chassis, 80+ Bronze certified PSU, and burn-in stress verification before dispatch.",
     images: [
       "/images/prod-gaming-pc.jpg",
       "/images/prod-ssd-ram.jpg",
@@ -317,7 +317,7 @@ export const PRODUCTS: Product[] = [
     operatingSystem: "Windows 11 Pro",
     ports: "USB-C 20Gbps, 8x USB-A, HDMI 2.1, 3x DisplayPort, Wi-Fi 6E",
     description:
-      "High-power gaming and video editing PC with RTX 4070 Super graphics and liquid cooling. Great for 4K editing, 3D design, and modern games.",
+      "Flagship 1440p/4K gaming and workstation tower built for Unreal Engine, DaVinci Resolve, Blender, and AAA ultra-settings gaming. Tuned fan curves and full thermal benchmark report included.",
     images: [
       "/images/prod-gaming-pc.jpg",
       "/images/prod-desktop-pc.jpg",
@@ -343,7 +343,7 @@ export const PRODUCTS: Product[] = [
     display: '27" InfinityEdge Anti-Glare IPS, 60Hz, Height/Pivot Stand',
     ports: "USB-C 90W Power Delivery, DisplayPort 1.4, HDMI, USB Hub, RJ-45",
     description:
-      "Clear 27-inch QHD monitor with thin bezels and 90W USB-C charging. Shows true colors and adjusts easily for comfortable viewing.",
+      "Borderless 27-inch QHD workstation monitor with single-cable 90W USB-C laptop charging, built-in Ethernet hub, factory-calibrated colors, and ComfortView Plus low blue light technology.",
     images: [
       "/images/prod-monitor.jpg",
       "/images/prod-desktop-pc.jpg",
@@ -369,7 +369,7 @@ export const PRODUCTS: Product[] = [
     display: '23.8" Full HD IPS, 4-Way Ergonomic Tilt/Swivel/Pivot Stand',
     ports: "HDMI 1.4, DisplayPort 1.2, VGA, 4x USB 3.2 Hub",
     description:
-      "Clean 24-inch office monitor checked for dead pixels, with an adjustable height and tilt stand. Great as a main or second screen.",
+      "Clean zero-dead-pixel checked corporate monitor with full height, tilt, and portrait pivot ergonomics. Ideal secondary screen for coding, trading setups, and dual-monitor office desks.",
     images: [
       "/images/prod-monitor.jpg",
     ],
@@ -394,7 +394,7 @@ export const PRODUCTS: Product[] = [
     display: "Aluminum Top Frame + Ergonomic 4000 DPI Mouse",
     ports: "USB-C Rechargeable + 2.4GHz Receiver",
     description:
-      "Compact wireless keyboard paired with a quiet mouse. Easily connects to up to 3 devices like laptops, tablets, or desktops.",
+      "Compact 75% aluminum-frame wireless mechanical keyboard paired with a silent ergonomic precision mouse. Effortlessly switches between up to 3 devices across Windows, macOS, and Linux.",
     images: [
       "/images/prod-keyboard-mouse.jpg",
     ],
@@ -418,7 +418,7 @@ export const PRODUCTS: Product[] = [
     graphics: "N/A (Internal Component)",
     display: "Heatsink-Equipped M.2 + SO-DIMM / UDIMM Options",
     description:
-      "Genuine 1TB fast SSD and 16GB DDR5 RAM bundle to speed up slow laptops or desktops. Ask us on WhatsApp to confirm compatibility.",
+      "Boost laptop or desktop responsiveness dramatically with genuine factory-sealed NVMe Gen4 solid-state storage and high-speed DDR5 memory modules. Free compatibility check available via WhatsApp.",
     images: [
       "/images/prod-ssd-ram.jpg",
     ],

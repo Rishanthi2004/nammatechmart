@@ -4,7 +4,6 @@ import { ChevronRight, ArrowRight, Sparkles } from "lucide-react";
 import { LiveOffersPageBody } from "@/components/LiveOffersPageBody";
 import { LiveOfferPicksSection } from "@/components/LiveOfferPicksSection";
 import { WhatsAppBanner } from "@/components/WhatsAppBanner";
-import { RevealOnScroll } from "@/components/MotionPrimitives";
 
 export const metadata: Metadata = {
   title: "Offers & Tech Deals",
@@ -14,57 +13,50 @@ export const metadata: Metadata = {
 
 export default function OffersPage() {
   return (
-    <div className="bg-[#F9FAFB] min-h-screen">
+    <div className="bg-[#F8FAFC] min-h-screen">
       {/* Page Title & Breadcrumb */}
-      <div className="bg-white border-b border-[#E5E7EB]">
+      <div className="bg-white border-b border-neutral-200/80">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
           <nav
             aria-label="Breadcrumb"
             className="flex items-center gap-1.5 text-xs font-medium text-neutral-500 mb-3"
           >
-            <Link href="/" className="hover:text-[#F5820D] transition-colors">
+            <Link href="/" className="hover:text-[#3B6486] transition-colors">
               Home
             </Link>
             <ChevronRight className="h-3.5 w-3.5 text-neutral-400" />
-            <span className="text-[#1E242B] font-semibold">Offers</span>
+            <span className="text-[#1E293B] font-semibold">Offers</span>
           </nav>
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <RevealOnScroll direction="left" once>
-              <div>
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#F5820D] mb-1.5">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  <span>Special Deals</span>
-                </div>
-                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#1E242B]">
-                  Current Offers
-                </h1>
-                <p className="mt-1.5 text-sm text-neutral-600">
-                  Save on laptops, custom PCs, and upgrades.
-                </p>
+            <div>
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#3B6486] mb-1.5">
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>NAMMA TECH MART Exclusives</span>
               </div>
-            </RevealOnScroll>
-            <RevealOnScroll direction="right" delayMs={80} once>
-              <Link
-                href="/products"
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1E242B] hover:text-[#F5820D] transition-colors shrink-0"
-              >
-                <span>View Products</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </RevealOnScroll>
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#1E293B]">
+                Current Offers &amp; Tech Campaigns
+              </h1>
+              <p className="mt-2 max-w-2xl text-sm sm:text-base text-neutral-600">
+                Save smarter on certified refurbished business laptops, new
+                ultrabooks, custom RTX gaming rigs, monitors, and storage
+                upgrades. Enquire on WhatsApp for today&apos;s best quote.
+              </p>
+            </div>
+            <Link
+              href="/products"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1E293B] hover:text-[#3B6486] transition-colors shrink-0"
+            >
+              <span>Browse Full Catalogue</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </div>
 
       {/* Live Offer Sections */}
-      <div className="bg-gradient-to-br from-[#FFF6EB] via-[#FFF9F2] to-[#FFF2E0] border-b border-[#F5DFC6]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8 sm:space-y-10">
-          <LiveOffersPageBody />
-        </div>
-      </div>
-
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10 sm:space-y-12">
+        <LiveOffersPageBody />
         <LiveOfferPicksSection />
       </div>
 
