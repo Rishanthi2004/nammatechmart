@@ -22,16 +22,6 @@ interface OfferBannerCarouselProps {
 
 const BANNER_PALETTES = [
   {
-    topBar: "from-[#F29935] via-[#EA580C] to-[#3478DB]",
-    cardBorder: "border-[#FED7AA]",
-    eyebrowBg: "bg-[#FFF0E5] border-[#FDBA74] text-[#C2410C]",
-    highlightText: "text-[#EA580C]",
-    calloutBg: "bg-[#FFF0E5] border-[#FED7AA]",
-    calloutAccent: "text-[#EA580C]",
-    stageBg: "bg-[#FFF0E5]/70 border-[#FED7AA]",
-    quoteBtn: "border-[#FDBA74] bg-white text-[#C2410C] hover:bg-[#FFF0E5]",
-  },
-  {
     topBar: "from-[#3478DB] via-[#60A5FA] to-[#10B981]",
     cardBorder: "border-[#C6DAFC]",
     eyebrowBg: "bg-[#E8F1FF] border-[#93C5FD] text-[#1D4ED8]",
@@ -61,16 +51,26 @@ const BANNER_PALETTES = [
     stageBg: "bg-[#E7F7F0]/70 border-[#A7F3D0]",
     quoteBtn: "border-[#6EE7B7] bg-white text-[#047857] hover:bg-[#E7F7F0]",
   },
+  {
+    topBar: "from-[#F29935] via-[#EA580C] to-[#3478DB]",
+    cardBorder: "border-[#FDE68A]",
+    eyebrowBg: "bg-[#FFF4D9] border-[#FCD34D] text-[#92400E]",
+    highlightText: "text-[#EA580C]",
+    calloutBg: "bg-[#FFF4D9] border-[#FDE68A]",
+    calloutAccent: "text-[#D97706]",
+    stageBg: "bg-[#FFF4D9]/70 border-[#FDE68A]",
+    quoteBtn: "border-[#FCD34D] bg-white text-[#92400E] hover:bg-[#FFF4D9]",
+  },
 ] as const;
 
 function getPaletteForBanner(theme: HeroOfferBanner["theme"], index: number) {
   switch (theme) {
     case "warm-light":
-      return BANNER_PALETTES[1];
+      return BANNER_PALETTES[0];
     case "slate":
-      return BANNER_PALETTES[2];
+      return BANNER_PALETTES[1];
     case "mint":
-      return BANNER_PALETTES[3];
+      return BANNER_PALETTES[2];
     case "charcoal":
     default:
       return BANNER_PALETTES[index % BANNER_PALETTES.length];
@@ -267,7 +267,7 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
                 className={`h-2.5 rounded-full transition-all cursor-pointer ${
                   isCurrent
                     ? "w-8 bg-[#3478DB]"
-                    : "w-2.5 bg-[#FDBA74] hover:bg-[#EA580C]"
+                    : "w-2.5 bg-[#C6DAFC] hover:bg-[#3478DB]"
                 }`}
               />
             );

@@ -24,11 +24,11 @@ const STRIP_PALETTES: Record<
   }
 > = {
   amber: {
-    border: "border-[#FED7AA]",
-    stripBg: "bg-gradient-to-r from-[#FFFFFF] via-[#FFF8F2] to-[#FFFFFF]",
-    badge: "bg-[#FFF0E5] border-[#FDBA74] text-[#C2410C]",
-    highlight: "text-[#EA580C]",
-    clockColor: "text-[#F29935]",
+    border: "border-[#FDE68A]",
+    stripBg: "bg-gradient-to-r from-[#FFFFFF] via-[#FFFBF0] to-[#FFFFFF]",
+    badge: "bg-[#FFF4D9] border-[#FCD34D] text-[#92400E]",
+    highlight: "text-[#D97706]",
+    clockColor: "text-[#D97706]",
   },
   blue: {
     border: "border-[#C6DAFC]",
@@ -210,7 +210,7 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
                 className={`h-2 rounded-full transition-all cursor-pointer ${
                   isCurrent
                     ? "w-6 bg-[#3478DB]"
-                    : "w-2 bg-[#FDBA74] hover:bg-[#EA580C]"
+                    : "w-2 bg-[#C6DAFC] hover:bg-[#3478DB]"
                 }`}
               />
             );

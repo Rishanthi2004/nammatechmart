@@ -96,7 +96,7 @@ export function WatchOutOffersGrid({ cards }: WatchOutOffersGridProps) {
   if (cards.length === 0) return null;
 
   return (
-    <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#FFF0E5] via-[#FFF6EE] to-[#FFE8D6] p-5 sm:p-9 border border-[#FED7AA]">
+    <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#E8F1FF] via-[#F5F9FF] to-[#E8F1FF] p-5 sm:p-9 border border-[#C6DAFC]">
       <div className="flex flex-wrap items-end justify-between gap-3 mb-5 sm:mb-7">
         <RevealOnScroll direction="left">
           <div>
@@ -112,7 +112,7 @@ export function WatchOutOffersGrid({ cards }: WatchOutOffersGridProps) {
         <RevealOnScroll direction="right" delayMs={80}>
           <Link
             href="/offers"
-            className="group inline-flex items-center gap-1.5 rounded-xl bg-white border border-[#FDBA74] px-4 py-2 text-xs sm:text-sm font-bold text-[#C2410C] shadow-xs hover:bg-[#3478DB] hover:text-white hover:border-[#3478DB] transition-colors shrink-0"
+            className="group inline-flex items-center gap-1.5 rounded-xl bg-white border border-[#C6DAFC] px-4 py-2 text-xs sm:text-sm font-bold text-[#3478DB] shadow-xs hover:bg-[#3478DB] hover:text-white hover:border-[#3478DB] transition-colors shrink-0"
           >
             <span>View Offers</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

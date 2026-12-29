@@ -16,14 +16,14 @@ export function LiveHomeOffersBand() {
   }
 
   return (
-    <section className="relative overflow-hidden py-8 sm:py-14 bg-gradient-to-br from-[#FFF0E5] via-[#FFF6EE] to-[#FFE8D6] border-y border-[#FED7AA]">
+    <section className="relative overflow-hidden py-8 sm:py-14 bg-gradient-to-br from-[#E8F1FF] via-[#F5F9FF] to-[#E8F1FF] border-y border-[#C6DAFC]">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-20 -right-16 h-72 w-72 rounded-full bg-[#3478DB]/10 blur-3xl"
+        className="pointer-events-none absolute -top-20 -right-16 h-72 w-72 rounded-full bg-[#3478DB]/12 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-[#F29935]/15 blur-3xl"
+        className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-[#7C3AED]/10 blur-3xl"
       />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-5 sm:space-y-7">
         <div className="flex flex-wrap items-end justify-between gap-3">

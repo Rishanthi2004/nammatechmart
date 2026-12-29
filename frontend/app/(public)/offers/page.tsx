@@ -58,7 +58,7 @@ export default function OffersPage() {
       </div>
 
       {/* Live Offer Sections */}
-      <div className="bg-gradient-to-br from-[#FFF0E5] via-[#FFF6EE] to-[#FFE8D6] border-b border-[#FED7AA]">
+      <div className="bg-gradient-to-br from-[#E8F1FF] via-[#F5F9FF] to-[#E8F1FF] border-b border-[#C6DAFC]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8 sm:space-y-10">
           <LiveOffersPageBody />
         </div>
