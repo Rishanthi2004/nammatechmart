@@ -12,6 +12,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { useStorefront } from "@/components/StorefrontProvider";
+import { RevealOnScroll } from "@/components/MotionPrimitives";
 
 export default function ContactPage() {
   const {
@@ -65,19 +66,21 @@ export default function ContactPage() {
             <span className="text-[#1E293B] font-semibold">Contact Us</span>
           </nav>
 
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#1E293B]">
-            {contactSettings.pageTitle}
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm sm:text-base text-neutral-600">
-            {contactSettings.pageSubtitle}
-          </p>
+          <RevealOnScroll direction="left" once>
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#1E293B]">
+              {contactSettings.pageTitle}
+            </h1>
+            <p className="mt-2 max-w-2xl text-sm sm:text-base text-neutral-600">
+              {contactSettings.pageSubtitle}
+            </p>
+          </RevealOnScroll>
         </div>
       </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Contact Cards */}
-          <div className="lg:col-span-5 space-y-4">
+          <RevealOnScroll direction="left" once className="lg:col-span-5 space-y-4">
             <div className="rounded-2xl border border-neutral-200 bg-[#1E293B] p-6 sm:p-8 text-white shadow-sm space-y-5">
               <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#3B6486]">
                 Fastest Response
@@ -159,10 +162,10 @@ export default function ContactPage() {
                 </div>
               </div>
             </div>
-          </div>
+          </RevealOnScroll>
 
           {/* Enquiry Form (Routes directly into WhatsApp message) */}
-          <div className="lg:col-span-7">
+          <RevealOnScroll direction="right" delayMs={80} once className="lg:col-span-7">
             <div className="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8 shadow-xs">
               <h2 className="text-xl font-extrabold text-[#1E293B]">
                 Send a Product Enquiry
@@ -278,7 +281,7 @@ export default function ContactPage() {
                 </button>
               </form>
             </div>
-          </div>
+          </RevealOnScroll>
         </div>
       </div>
     </div>

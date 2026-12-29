@@ -13,6 +13,7 @@ import type { ProductFilterState, SortOption } from "@/lib/types";
 import { SearchBar } from "./SearchBar";
 import { FilterSidebar } from "./FilterSidebar";
 import { ProductGrid } from "./ProductGrid";
+import { RevealOnScroll } from "./MotionPrimitives";
 
 interface ProductCatalogueProps {
   title: string;
@@ -163,21 +164,25 @@ export function ProductCatalogue({
           </nav>
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#1E293B]">
-                {title}
-              </h1>
-              <p className="mt-2 max-w-2xl text-sm sm:text-base text-neutral-600">
-                {description}
-              </p>
-            </div>
-            <div className="text-xs sm:text-sm font-semibold text-neutral-500 shrink-0">
-              Showing{" "}
-              <span className="text-[#1E293B] font-bold">
-                {filteredProducts.length}
-              </span>{" "}
-              {filteredProducts.length === 1 ? "product" : "products"}
-            </div>
+            <RevealOnScroll direction="left" once>
+              <div>
+                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#1E293B]">
+                  {title}
+                </h1>
+                <p className="mt-2 max-w-2xl text-sm sm:text-base text-neutral-600">
+                  {description}
+                </p>
+              </div>
+            </RevealOnScroll>
+            <RevealOnScroll direction="right" delayMs={80} once>
+              <div className="text-xs sm:text-sm font-semibold text-neutral-500 shrink-0">
+                Showing{" "}
+                <span className="text-[#1E293B] font-bold">
+                  {filteredProducts.length}
+                </span>{" "}
+                {filteredProducts.length === 1 ? "product" : "products"}
+              </div>
+            </RevealOnScroll>
           </div>
         </div>
       </div>
@@ -186,7 +191,7 @@ export function ProductCatalogue({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Sidebar Column */}
-          <div className="lg:col-span-3">
+          <RevealOnScroll direction="left" once className="lg:col-span-3">
             <FilterSidebar
               filters={filters}
               options={filterOptions}
@@ -197,12 +202,13 @@ export function ProductCatalogue({
               mobileOpen={mobileFiltersOpen}
               onCloseMobile={() => setMobileFiltersOpen(false)}
             />
-          </div>
+          </RevealOnScroll>
 
           {/* Results Column */}
           <div className="lg:col-span-9 space-y-5">
             {/* Search & Sort Toolbar */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 rounded-2xl border border-neutral-200 bg-white p-3.5 sm:p-4 shadow-xs">
+            <RevealOnScroll direction="right" once>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 rounded-2xl border border-neutral-200 bg-white p-3.5 sm:p-4 shadow-xs">
               <div className="flex-1">
                 <SearchBar
                   value={filters.search}
@@ -243,7 +249,8 @@ export function ProductCatalogue({
                   </select>
                 </div>
               </div>
-            </div>
+              </div>
+            </RevealOnScroll>
 
             {/* Active Filter Chips */}
             {activeChips.length > 0 && (

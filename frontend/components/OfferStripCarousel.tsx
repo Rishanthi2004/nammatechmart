@@ -2,8 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, MessageCircle } from "lucide-react";
 import type { StripOffer } from "@/lib/offers";
+import { SMOOTH_EASE } from "./MotionPrimitives";
 import { useStorefront } from "./StorefrontProvider";
 
 interface OfferStripCarouselProps {
@@ -86,7 +88,7 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
           alt={current.tag}
           fill
           sizes="(max-width: 1280px) 100vw, 1280px"
-          className="object-cover object-center animate-ken-burns"
+          className="object-cover object-center transition-opacity duration-500"
         />
 
         {/* Colourful Gradient Overlay */}
@@ -111,10 +113,15 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
             <ChevronLeft className="h-4 w-4" />
           </button>
 
-          <div
-            key={current.id}
-            className="flex-1 flex flex-col md:flex-row items-center justify-center gap-2.5 md:gap-8 px-2 sm:px-3 text-center md:text-left animate-slide-from-left"
-          >
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={current.id}
+              initial={{ opacity: 0, x: 36 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -36 }}
+              transition={{ duration: 0.42, ease: SMOOTH_EASE }}
+              className="flex-1 flex flex-col md:flex-row items-center justify-center gap-2.5 md:gap-8 px-2 sm:px-3 text-center md:text-left"
+            >
             {/* Left Bold Badge Pill */}
             <div className="flex items-center gap-2 sm:gap-3 shrink-0">
               <span
@@ -167,7 +174,7 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`btn-shimmer inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-black shadow-md active:scale-95 transition-all ${styles.ctaBtn}`}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-black shadow-md transition-all ${styles.ctaBtn}`}
                 >
                   <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   <span>Claim Offer</span>
@@ -177,7 +184,8 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
                 </span>
               </div>
             </div>
-          </div>
+            </motion.div>
+          </AnimatePresence>
 
           <button
             type="button"

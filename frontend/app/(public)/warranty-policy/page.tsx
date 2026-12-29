@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ChevronRight } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/config";
+import { RevealOnScroll } from "@/components/MotionPrimitives";
 
 export const metadata: Metadata = {
   title: "Return / Warranty Policy",
@@ -11,20 +12,23 @@ export default function WarrantyPolicyPage() {
   return (
     <div className="bg-[#F8FAFC] min-h-screen py-10 sm:py-14">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <nav
-          aria-label="Breadcrumb"
-          className="flex items-center gap-1.5 text-xs font-medium text-neutral-500 mb-4"
-        >
-          <Link href="/" className="hover:text-[#3B6486]">
-            Home
-          </Link>
-          <ChevronRight className="h-3.5 w-3.5 text-neutral-400" />
-          <span className="text-[#1E293B] font-semibold">
-            Return / Warranty Policy
-          </span>
-        </nav>
+        <RevealOnScroll direction="left" once>
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-1.5 text-xs font-medium text-neutral-500 mb-4"
+          >
+            <Link href="/" className="hover:text-[#3B6486]">
+              Home
+            </Link>
+            <ChevronRight className="h-3.5 w-3.5 text-neutral-400" />
+            <span className="text-[#1E293B] font-semibold">
+              Return / Warranty Policy
+            </span>
+          </nav>
+        </RevealOnScroll>
 
-        <article className="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10 space-y-6 shadow-xs">
+        <RevealOnScroll direction="right" delayMs={80} once>
+          <article className="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10 space-y-6 shadow-xs">
           <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1E293B]">
             Return &amp; Warranty Policy
           </h1>
@@ -69,7 +73,8 @@ export default function WarrantyPolicyPage() {
               with your SKU and invoice details for fast assistance.
             </p>
           </section>
-        </article>
+          </article>
+        </RevealOnScroll>
       </div>
     </div>
   );

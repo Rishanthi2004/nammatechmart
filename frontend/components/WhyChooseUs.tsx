@@ -1,6 +1,11 @@
 import Image from "next/image";
 import { ShieldCheck, Layers, FileCheck2, MessageCircle } from "lucide-react";
-import { InteractiveCard, RevealOnScroll } from "./MotionPrimitives";
+import {
+  InteractiveCard,
+  RevealOnScroll,
+  StaggerGroup,
+  StaggerItem,
+} from "./MotionPrimitives";
 
 const FEATURES = [
   {
@@ -45,7 +50,7 @@ export function WhyChooseUs() {
   return (
     <section className="relative overflow-hidden py-8 sm:py-16 bg-gradient-to-b from-white via-[#F8FAFC] to-[#F1F5F9] border-y border-neutral-200/80">
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <RevealOnScroll>
+        <RevealOnScroll direction="left">
           <div className="text-center max-w-xl mx-auto mb-6 sm:mb-11">
             <span className="inline-block rounded-full bg-[#3B6486] px-3 py-0.5 text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-white">
               Our Promise
@@ -56,22 +61,28 @@ export function WhyChooseUs() {
           </div>
         </RevealOnScroll>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+        <StaggerGroup
+          staggerSec={0.08}
+          className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5"
+        >
           {FEATURES.map((feature, index) => {
             const Icon = feature.icon;
             return (
-              <RevealOnScroll key={feature.title} delayMs={index * 80}>
-                <InteractiveCard className="h-full rounded-2xl" maxTilt={6}>
+              <StaggerItem
+                key={feature.title}
+                direction={index % 2 === 0 ? "left" : "right"}
+                className="h-full"
+              >
+                <InteractiveCard className="h-full rounded-2xl">
                   <div
-                    className={`group relative h-full min-h-[135px] sm:min-h-[175px] overflow-hidden rounded-2xl border bg-white p-3.5 sm:p-6 flex flex-col justify-between shadow-sm transition-all duration-300 hover:shadow-[0_20px_40px_rgba(30,41,59,0.12)] ${feature.borderClass}`}
+                    className={`group relative h-full min-h-[135px] sm:min-h-[175px] overflow-hidden rounded-2xl border bg-white p-3.5 sm:p-6 flex flex-col justify-between shadow-sm transition-all duration-300 hover:shadow-[0_18px_36px_rgba(30,41,59,0.1)] ${feature.borderClass}`}
                   >
-                    <span aria-hidden="true" className="shine-sweep" />
                     <Image
                       src={feature.bgImage}
                       alt={feature.title}
                       fill
                       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
-                      className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-112"
+                      className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                     />
                     <div
                       aria-hidden="true"
@@ -80,7 +91,7 @@ export function WhyChooseUs() {
 
                     <div className="relative z-10">
                       <div
-                        className={`flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl shadow-md mb-2.5 sm:mb-4 transition-all duration-300 group-hover:scale-115 group-hover:-rotate-6 ${feature.iconClass}`}
+                        className={`flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl shadow-md mb-2.5 sm:mb-4 transition-transform duration-300 group-hover:scale-105 ${feature.iconClass}`}
                       >
                         <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                       </div>
@@ -93,10 +104,10 @@ export function WhyChooseUs() {
                     </div>
                   </div>
                 </InteractiveCard>
-              </RevealOnScroll>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGroup>
       </div>
     </section>
   );

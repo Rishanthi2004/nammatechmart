@@ -1,7 +1,9 @@
+"use client";
+
 import { SearchX } from "lucide-react";
 import type { Product } from "@/lib/types";
 import { ProductCard } from "./ProductCard";
-import { RevealOnScroll } from "./MotionPrimitives";
+import { StaggerGroup, StaggerItem } from "./MotionPrimitives";
 
 interface ProductGridProps {
   products: Product[];
@@ -82,11 +84,11 @@ export function ProductGrid({
   }
 
   return (
-    <div className={gridClass}>
+    <StaggerGroup staggerSec={0.07} className={gridClass}>
       {products.map((product, index) => (
-        <RevealOnScroll
+        <StaggerItem
           key={product.id}
-          delayMs={(index % columns) * 80}
+          direction={index % 2 === 0 ? "left" : "right"}
           className={
             mobileHorizontal
               ? "w-[245px] shrink-0 snap-start sm:w-auto h-full"
@@ -94,8 +96,8 @@ export function ProductGrid({
           }
         >
           <ProductCard product={product} />
-        </RevealOnScroll>
+        </StaggerItem>
       ))}
-    </div>
+    </StaggerGroup>
   );
 }

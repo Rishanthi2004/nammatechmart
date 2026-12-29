@@ -25,8 +25,8 @@ export function FeaturedProducts() {
   return (
     <section className="py-8 sm:py-14 bg-[#F8FAFC] border-y border-neutral-200/70">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <RevealOnScroll>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-4 mb-5 sm:mb-9">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-4 mb-5 sm:mb-9">
+          <RevealOnScroll direction="left">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-[#3B6486]">
                 Top Hardware
@@ -35,8 +35,10 @@ export function FeaturedProducts() {
                 Featured Products
               </h2>
             </div>
+          </RevealOnScroll>
 
-            {/* Interactive Condition Filter Tabs */}
+          {/* Interactive Condition Filter Tabs */}
+          <RevealOnScroll direction="right" delayMs={80}>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div
                 role="tablist"
@@ -72,8 +74,8 @@ export function FeaturedProducts() {
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
-          </div>
-        </RevealOnScroll>
+          </RevealOnScroll>
+        </div>
 
         <div key={activeCondition}>
           <ProductGrid products={visibleProducts} columns={4} mobileHorizontal />

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ChevronLeft,
   ChevronRight,
@@ -11,6 +12,7 @@ import {
   Flame,
 } from "lucide-react";
 import type { HeroOfferBanner } from "@/lib/offers";
+import { SMOOTH_EASE } from "./MotionPrimitives";
 import { useStorefront } from "./StorefrontProvider";
 
 interface OfferBannerCarouselProps {
@@ -71,7 +73,7 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
           fill
           priority
           sizes="(max-width: 1280px) 100vw, 1280px"
-          className="object-cover object-center animate-ken-burns"
+          className="object-cover object-center transition-opacity duration-500"
         />
 
         {/* Colourful Rich Overlay */}
@@ -100,10 +102,15 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
           <ChevronRight className="h-5 w-5" />
         </button>
 
-        <div
-          key={active.id}
-          className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-4 sm:gap-6 px-11 sm:px-16 py-6 sm:py-12 animate-slide-from-left"
-        >
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={active.id}
+            initial={{ opacity: 0, x: -36 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: 36 }}
+            transition={{ duration: 0.42, ease: SMOOTH_EASE }}
+            className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-4 sm:gap-6 px-11 sm:px-16 py-6 sm:py-12"
+          >
           {/* Left Bold Copy */}
           <div className="lg:col-span-7 space-y-2 sm:space-y-3.5 text-center sm:text-left">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#3B6486] px-3 py-0.5 sm:px-3.5 sm:py-1 text-[10px] sm:text-xs font-black uppercase tracking-wider text-white shadow-md">
@@ -154,7 +161,7 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-shimmer inline-flex items-center gap-1.5 rounded-xl bg-[#3B6486] px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-md hover:bg-[#2D4F6C] active:scale-95 transition-all"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#3B6486] px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-md hover:bg-[#2D4F6C] transition-all"
                 >
                   <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   <span>Grab Offer</span>
@@ -162,7 +169,8 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
               </div>
             </div>
           </div>
-        </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
 
       {/* Pagination Dots */}

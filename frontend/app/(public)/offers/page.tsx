@@ -4,6 +4,7 @@ import { ChevronRight, ArrowRight, Sparkles } from "lucide-react";
 import { LiveOffersPageBody } from "@/components/LiveOffersPageBody";
 import { LiveOfferPicksSection } from "@/components/LiveOfferPicksSection";
 import { WhatsAppBanner } from "@/components/WhatsAppBanner";
+import { RevealOnScroll } from "@/components/MotionPrimitives";
 
 export const metadata: Metadata = {
   title: "Offers & Tech Deals",
@@ -29,25 +30,29 @@ export default function OffersPage() {
           </nav>
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#3B6486] mb-1.5">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>NAMMA TECH MART Exclusives</span>
+            <RevealOnScroll direction="left" once>
+              <div>
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#3B6486] mb-1.5">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  <span>NAMMA TECH MART Exclusives</span>
+                </div>
+                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#1E293B]">
+                  Current Offers &amp; Deals
+                </h1>
+                <p className="mt-1.5 text-sm text-neutral-600">
+                  Laptops • Gaming PCs • Custom Upgrades
+                </p>
               </div>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#1E293B]">
-                Current Offers &amp; Deals
-              </h1>
-              <p className="mt-1.5 text-sm text-neutral-600">
-                Laptops • Gaming PCs • Custom Upgrades
-              </p>
-            </div>
-            <Link
-              href="/products"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1E293B] hover:text-[#3B6486] transition-colors shrink-0"
-            >
-              <span>Browse Full Catalogue</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+            </RevealOnScroll>
+            <RevealOnScroll direction="right" delayMs={80} once>
+              <Link
+                href="/products"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1E293B] hover:text-[#3B6486] transition-colors shrink-0"
+              >
+                <span>Browse Full Catalogue</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </RevealOnScroll>
           </div>
         </div>
       </div>

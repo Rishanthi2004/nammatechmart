@@ -28,90 +28,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  overflow-x: hidden;
-}
-
-@keyframes fadeSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(22px) scale(0.96);
-    filter: blur(5px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0px);
-  }
-}
-
-@keyframes floatGentle {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -10px, 0);
-  }
-}
-
-@keyframes floatDelayed {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, 8px, 0);
-  }
-}
-
-@keyframes auroraDrift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.65;
-  }
-  50% {
-    transform: translate3d(-28px, 18px, 0) scale(1.14);
-    opacity: 0.95;
-  }
-}
-
-@keyframes cardPopIn {
-  0% {
-    opacity: 0;
-    transform: translateY(16px) scale(0.95);
-    filter: blur(4px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0px);
-  }
-}
-
-@keyframes wordSpringReveal {
-  0% {
-    opacity: 0;
-    transform: translateY(16px) scale(0.92);
-    filter: blur(7px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0px);
-  }
-}
-
-@keyframes gradientFlow {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+  overflow-x: clip;
 }
 
 @keyframes marqueeScroll {
@@ -123,148 +40,26 @@ body {
   }
 }
 
-@keyframes buttonShimmer {
-  0% {
-    transform: translateX(-140%) skewX(-20deg);
-  }
-  45%,
-  100% {
-    transform: translateX(260%) skewX(-20deg);
-  }
-}
-
-@keyframes kenBurnsSlow {
-  0%,
-  100% {
-    transform: scale(1.02) translate3d(0, 0, 0);
-  }
-  50% {
-    transform: scale(1.09) translate3d(-1%, -1%, 0);
-  }
-}
-
-@keyframes slideFromLeft {
-  0% {
-    opacity: 0;
-    transform: translate3d(-72px, 0, 0);
-    filter: blur(4px);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-    filter: blur(0px);
-  }
-}
-
-.animate-fade-up {
-  animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.animate-float-gentle {
-  animation: floatGentle 5.2s ease-in-out infinite;
-}
-
-.animate-float-delayed {
-  animation: floatDelayed 6s ease-in-out 0.7s infinite;
-}
-
-.animate-aurora {
-  animation: auroraDrift 8.5s ease-in-out infinite;
-}
-
-.animate-card-pop {
-  animation: cardPopIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.animate-word-spring {
-  animation: wordSpringReveal 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marqueeScroll 28s linear infinite;
+  animation: marqueeScroll 32s linear infinite;
 }
 
 .marquee-wrapper:hover .animate-marquee {
   animation-play-state: paused;
 }
 
-.animate-ken-burns {
-  animation: kenBurnsSlow 14s ease-in-out infinite;
-}
-
-.animate-slide-from-left {
-  animation: slideFromLeft 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
 .text-gradient-flow {
-  background: linear-gradient(120deg, #3B6486 0%, #648DAE 50%, #2D4F6C 100%);
-  background-size: 200% 200%;
+  background: linear-gradient(120deg, #3B6486 0%, #648DAE 55%, #2D4F6C 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: gradientFlow 5s ease infinite;
-}
-
-/* Specular diagonal glass light sweep on card image hover */
-.group:hover .shine-sweep,
-.shine-sweep-host:hover .shine-sweep {
-  transform: translateX(220%) skewX(-20deg);
-}
-
-.shine-sweep {
-  position: absolute;
-  inset: 0;
-  width: 55%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.38) 50%,
-    transparent 100%
-  );
-  transform: translateX(-160%) skewX(-20deg);
-  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-  z-index: 10;
-}
-
-/* Continuous subtle shimmer sweep on key CTA buttons */
-.btn-shimmer {
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-shimmer::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 45%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.28) 50%,
-    transparent 100%
-  );
-  animation: buttonShimmer 3.8s ease-in-out infinite;
-  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-fade-up,
-  .animate-float-gentle,
-  .animate-float-delayed,
-  .animate-aurora,
-  .animate-card-pop,
-  .animate-word-spring,
-  .animate-marquee,
-  .animate-ken-burns,
-  .animate-slide-from-left,
-  .text-gradient-flow,
-  .shine-sweep,
-  .btn-shimmer::after {
+  .animate-marquee {
     animation: none !important;
-    transition: none !important;
   }
 }
 

@@ -1,12 +1,37 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { motion, type Variants } from "framer-motion";
+
+export const SMOOTH_EASE = [0.22, 1, 0.36, 1] as const;
+
+export function createSlideVariants(
+  direction: "left" | "right" | "up" = "up",
+  distance = 40,
+  duration = 0.55
+): Variants {
+  const x =
+    direction === "left" ? -distance : direction === "right" ? distance : 0;
+  const y = direction === "up" ? 22 : 0;
+
+  return {
+    hidden: { opacity: 0, x, y },
+    visible: {
+      opacity: 1,
+      x: 0,
+      y: 0,
+      transition: { duration, ease: SMOOTH_EASE },
+    },
+  };
+}
 
 interface RevealOnScrollProps {
   children: React.ReactNode;
   className?: string;
   delayMs?: number;
   direction?: "up" | "left" | "right";
+  distance?: number;
+  once?: boolean;
 }
 
 export function RevealOnScroll({
@@ -14,52 +39,84 @@ export function RevealOnScroll({
   className = "",
   delayMs = 0,
   direction = "up",
+  distance = 40,
+  once = false,
 }: RevealOnScrollProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          setVisible(entry.isIntersecting);
-        }
-      },
-      { threshold: 0.04, rootMargin: "0px 0px -12px 0px" }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  const hiddenClass =
-    direction === "left"
-      ? "opacity-0 -translate-x-16 sm:-translate-x-24 scale-[0.98] blur-[4px]"
-      : direction === "right"
-      ? "opacity-0 translate-x-16 sm:translate-x-24 scale-[0.98] blur-[4px]"
-      : "opacity-0 translate-y-7 scale-[0.94] blur-[5px]";
-
-  const visibleClass =
-    direction === "left" || direction === "right"
-      ? "opacity-100 translate-x-0 scale-100 blur-0"
-      : "opacity-100 translate-y-0 scale-100 blur-0";
+  const x =
+    direction === "left" ? -distance : direction === "right" ? distance : 0;
+  const y = direction === "up" ? 22 : 0;
 
   return (
-    <div
-      ref={ref}
-      style={{
-        transitionDelay: visible ? `${delayMs}ms` : "0ms",
-        transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+    <motion.div
+      initial={{ opacity: 0, x, y }}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      viewport={{ once, amount: "some", margin: "-20px 0px -20px 0px" }}
+      transition={{
+        duration: 0.55,
+        delay: delayMs / 1000,
+        ease: SMOOTH_EASE,
       }}
-      className={`transition-[opacity,transform,filter] duration-700 will-change-transform ${
-        visible ? visibleClass : hiddenClass
-      } ${className}`}
+      className={className}
     >
       {children}
-    </div>
+    </motion.div>
+  );
+}
+
+interface StaggerGroupProps {
+  children: React.ReactNode;
+  className?: string;
+  staggerSec?: number;
+  delaySec?: number;
+}
+
+export function StaggerGroup({
+  children,
+  className = "",
+  staggerSec = 0.07,
+  delaySec = 0.04,
+}: StaggerGroupProps) {
+  return (
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: false, amount: "some", margin: "-20px 0px -20px 0px" }}
+      variants={{
+        hidden: {},
+        visible: {
+          transition: {
+            staggerChildren: staggerSec,
+            delayChildren: delaySec,
+          },
+        },
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+interface StaggerItemProps {
+  children: React.ReactNode;
+  className?: string;
+  direction?: "left" | "right" | "up";
+  distance?: number;
+}
+
+export function StaggerItem({
+  children,
+  className = "",
+  direction = "left",
+  distance = 34,
+}: StaggerItemProps) {
+  return (
+    <motion.div
+      variants={createSlideVariants(direction, distance, 0.5)}
+      className={className}
+    >
+      {children}
+    </motion.div>
   );
 }
 
@@ -73,13 +130,9 @@ interface InteractiveCardProps {
 export function InteractiveCard({
   children,
   className = "",
-  glowColor = "rgba(59,100,134,0.22)",
-  maxTilt = 6,
+  glowColor = "rgba(59,100,134,0.14)",
 }: InteractiveCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
-  const [transform, setTransform] = useState(
-    "perspective(1000px) rotateX(0deg) rotateY(0deg) translate3d(0px, 0px, 0px) scale3d(1, 1, 1)"
-  );
   const [glow, setGlow] = useState({ x: 50, y: 50, opacity: 0 });
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -91,14 +144,6 @@ export function InteractiveCard({
     const relX = (e.clientX - rect.left) / rect.width;
     const relY = (e.clientY - rect.top) / rect.height;
 
-    const rotateY = (relX - 0.5) * (maxTilt * 2);
-    const rotateX = (0.5 - relY) * (maxTilt * 2);
-
-    setTransform(
-      `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(
-        2
-      )}deg) translate3d(0px, -6px, 0px) scale3d(1.025, 1.025, 1.025)`
-    );
     setGlow({
       x: Math.round(relX * 100),
       y: Math.round(relY * 100),
@@ -107,33 +152,28 @@ export function InteractiveCard({
   };
 
   const handlePointerLeave = () => {
-    setTransform(
-      "perspective(1000px) rotateX(0deg) rotateY(0deg) translate3d(0px, 0px, 0px) scale3d(1, 1, 1)"
-    );
     setGlow((prev) => ({ ...prev, opacity: 0 }));
   };
 
   return (
-    <div
+    <motion.div
       ref={cardRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      style={{
-        transform,
-        transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
-      }}
-      className={`relative transition-transform duration-300 will-change-transform active:scale-[0.98] ${className}`}
+      whileHover={{ y: -4, transition: { duration: 0.25, ease: SMOOTH_EASE } }}
+      whileTap={{ scale: 0.99 }}
+      className={`relative ${className}`}
     >
-      {/* Cursor-following spotlight aura */}
+      {/* Subtle cursor spotlight sheen */}
       <div
         aria-hidden="true"
         style={{
           opacity: glow.opacity,
-          background: `radial-gradient(340px circle at ${glow.x}% ${glow.y}%, ${glowColor}, transparent 72%)`,
+          background: `radial-gradient(280px circle at ${glow.x}% ${glow.y}%, ${glowColor}, transparent 70%)`,
         }}
         className="pointer-events-none absolute inset-0 z-20 rounded-[inherit] transition-opacity duration-300"
       />
       {children}
-    </div>
+    </motion.div>
   );
 }

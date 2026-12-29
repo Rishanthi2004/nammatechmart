@@ -36,49 +36,44 @@ export function RefurbishedSection() {
   const { getGeneralWhatsAppHref, recordWhatsAppClick } = useStorefront();
 
   return (
-    <section className="overflow-x-hidden py-8 sm:py-14 bg-white">
+    <section className="overflow-x-clip py-8 sm:py-14 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <RevealOnScroll direction="left">
-          <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-[#1E293B] text-white shadow-xl">
-            <div className="h-1.5 w-full bg-[#3B6486]" />
+        <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-[#1E293B] text-white shadow-xl">
+          <div className="h-1.5 w-full bg-[#3B6486]" />
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 p-5 sm:p-10 items-center">
-              {/* Left Copy */}
-              <div className="lg:col-span-7 space-y-4 sm:space-y-5">
-                <span className="inline-flex items-center gap-2 rounded-full bg-[#3B6486]/25 border border-[#93B8D4]/30 px-3 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#93B8D4]">
-                  Refurbished &amp; Second-Hand
-                </span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 p-5 sm:p-10 items-center">
+            {/* Left Copy: Slide In From Left */}
+            <RevealOnScroll direction="left" className="lg:col-span-7 space-y-4 sm:space-y-5">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#3B6486]/25 border border-[#93B8D4]/30 px-3 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#93B8D4]">
+                Refurbished &amp; Second-Hand
+              </span>
 
-                <h2 className="text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
-                  Tested Business Laptops.{" "}
-                  <span className="text-[#93B8D4]">Ready to Work.</span>
-                </h2>
+              <h2 className="text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+                Tested Business Laptops.{" "}
+                <span className="text-[#93B8D4]">Ready to Work.</span>
+              </h2>
 
-                <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 pt-0.5">
-                  {HIGHLIGHTS.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <InteractiveCard
-                        key={item.title}
-                        className="rounded-xl"
-                        maxTilt={4}
-                      >
-                        <div className="group flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] p-3 sm:p-3.5 hover:border-[#93B8D4]/60 transition-colors h-full">
-                          <Icon className="h-4 w-4 text-[#93B8D4] shrink-0 transition-transform duration-300 group-hover:scale-125 group-hover:rotate-6" />
-                          <span className="text-xs sm:text-sm font-bold text-white leading-tight">
-                            {item.title}
-                          </span>
-                        </div>
-                      </InteractiveCard>
-                    );
-                  })}
-                </div>
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 pt-0.5">
+                {HIGHLIGHTS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <InteractiveCard key={item.title} className="rounded-xl">
+                      <div className="group flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] p-3 sm:p-3.5 hover:border-[#93B8D4]/60 transition-colors h-full">
+                        <Icon className="h-4 w-4 text-[#93B8D4] shrink-0 transition-transform duration-300 group-hover:scale-110" />
+                        <span className="text-xs sm:text-sm font-bold text-white leading-tight">
+                          {item.title}
+                        </span>
+                      </div>
+                    </InteractiveCard>
+                  );
+                })}
+              </div>
 
-                <div className="flex flex-wrap items-center gap-3 pt-2">
-                  <Link
-                    href="/laptops?condition=Refurbished"
-                    className="btn-shimmer group inline-flex items-center gap-2 rounded-xl bg-[#3B6486] px-5 py-3 text-sm font-bold text-white hover:bg-[#2D4F6C] active:scale-95 transition-all"
-                  >
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <Link
+                  href="/laptops?condition=Refurbished"
+                  className="group inline-flex items-center gap-2 rounded-xl bg-[#3B6486] px-5 py-3 text-sm font-bold text-white hover:bg-[#2D4F6C] transition-all"
+                >
                     <span>Refurbished Laptops</span>
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </Link>
@@ -100,17 +95,17 @@ export function RefurbishedSection() {
                     }
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#3B6486] hover:underline px-2 py-2"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#93B8D4] hover:underline px-2 py-2"
                   >
                     <MessageCircle className="h-4 w-4" />
                     <span>Ask on WhatsApp</span>
                   </a>
                 </div>
-              </div>
+              </RevealOnScroll>
 
-              {/* Right Interactive Showcase Image */}
-              <div className="lg:col-span-5">
-                <InteractiveCard className="rounded-2xl" maxTilt={4}>
+              {/* Right Showcase Image: Slide In From Right */}
+              <RevealOnScroll direction="right" delayMs={100} className="lg:col-span-5">
+                <InteractiveCard className="rounded-2xl">
                   <div className="group relative overflow-hidden rounded-2xl border border-white/15 bg-[#0F172A] shadow-2xl">
                     <div className="aspect-[16/10] w-full relative overflow-hidden">
                       <Image
@@ -123,10 +118,9 @@ export function RefurbishedSection() {
                     </div>
                   </div>
                 </InteractiveCard>
-              </div>
+              </RevealOnScroll>
             </div>
           </div>
-        </RevealOnScroll>
       </div>
     </section>
   );

@@ -20,6 +20,7 @@ import { ProductSpecifications } from "./ProductSpecifications";
 import { ProductWhatsAppButton } from "./ProductWhatsAppButton";
 import { ProductGrid } from "./ProductGrid";
 import { WhatsAppBanner } from "./WhatsAppBanner";
+import { RevealOnScroll } from "./MotionPrimitives";
 import { useStorefront } from "./StorefrontProvider";
 
 interface LiveProductDetailClientProps {
@@ -174,16 +175,21 @@ export function LiveProductDetailClient({
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Column: Multi-Image Gallery */}
-          <div className="lg:col-span-6">
+          <RevealOnScroll direction="left" once className="lg:col-span-6">
             <ProductGallery
               images={product.images}
               productName={product.name}
               condition={product.condition}
             />
-          </div>
+          </RevealOnScroll>
 
           {/* Right Column: Product Info & WhatsApp Enquiry */}
-          <div className="lg:col-span-6 space-y-6">
+          <RevealOnScroll
+            direction="right"
+            delayMs={80}
+            once
+            className="lg:col-span-6 space-y-6"
+          >
             <div className="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
               {/* Top Meta Badges */}
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -317,32 +323,36 @@ export function LiveProductDetailClient({
                 </div>
               </div>
             </div>
-          </div>
+          </RevealOnScroll>
         </div>
 
         {/* Full Technical Specifications Table */}
-        <div className="mt-10 sm:mt-12">
+        <RevealOnScroll direction="left" className="mt-10 sm:mt-12">
           <ProductSpecifications product={product} />
-        </div>
+        </RevealOnScroll>
 
         {/* Related Products */}
         {related.length > 0 && (
           <div className="mt-14 sm:mt-16">
             <div className="flex items-end justify-between gap-4 mb-6">
-              <div>
-                <span className="text-xs font-bold uppercase tracking-widest text-[#3B6486]">
-                  More Options
-                </span>
-                <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#1E293B]">
-                  Similar Hardware
-                </h2>
-              </div>
-              <Link
-                href="/products"
-                className="text-sm font-bold text-[#1E293B] hover:text-[#3B6486] transition-colors"
-              >
-                View All Products &rarr;
-              </Link>
+              <RevealOnScroll direction="left">
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-widest text-[#3B6486]">
+                    More Options
+                  </span>
+                  <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#1E293B]">
+                    Similar Hardware
+                  </h2>
+                </div>
+              </RevealOnScroll>
+              <RevealOnScroll direction="right" delayMs={80}>
+                <Link
+                  href="/products"
+                  className="text-sm font-bold text-[#1E293B] hover:text-[#3B6486] transition-colors"
+                >
+                  View All Products &rarr;
+                </Link>
+              </RevealOnScroll>
             </div>
             <ProductGrid products={related} columns={4} />
           </div>

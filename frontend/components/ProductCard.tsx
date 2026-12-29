@@ -41,8 +41,8 @@ export function ProductCard({ product }: ProductCardProps) {
   const whatsappUrl = getProductWhatsAppHref(product);
 
   return (
-    <InteractiveCard className="h-full rounded-2xl animate-card-pop" maxTilt={4}>
-      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200/90 bg-white transition-all duration-300 hover:border-[#3B6486]/70 hover:shadow-[0_20px_42px_rgba(30,41,59,0.12)]">
+    <InteractiveCard className="h-full rounded-2xl">
+      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200/90 bg-white transition-all duration-300 hover:border-[#3B6486]/70 hover:shadow-[0_18px_36px_rgba(30,41,59,0.1)]">
         {/* Product Image Stage */}
         <Link
           href={`/product/${product.id}`}
@@ -53,9 +53,8 @@ export function ProductCard({ product }: ProductCardProps) {
             alt={product.name}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
           />
-          <span aria-hidden="true" className="shine-sweep" />
 
           {/* Condition & Availability Badges */}
           <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
