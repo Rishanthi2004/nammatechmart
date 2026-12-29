@@ -20,39 +20,6 @@ interface OfferBannerCarouselProps {
   banners: HeroOfferBanner[];
 }
 
-const BANNER_PALETTES = [
-  {
-    topBar: "from-[#773F4A] via-[#C87955] to-[#8FAE91]",
-    cardBorder: "border-[#E8DFD0]",
-    eyebrowBg: "bg-[#773F4A] border-[#773F4A] text-white",
-    highlightText: "text-[#773F4A]",
-    calloutBg: "bg-[#F7F4EA] border-[#773F4A]/25",
-    calloutAccent: "text-[#773F4A]",
-    stageBg: "bg-[#F7F4EA] border-[#E8DFD0]",
-  },
-  {
-    topBar: "from-[#C87955] via-[#773F4A] to-[#8FAE91]",
-    cardBorder: "border-[#E8DFD0]",
-    eyebrowBg: "bg-[#773F4A] border-[#773F4A] text-white",
-    highlightText: "text-[#C87955]",
-    calloutBg: "bg-[#F7F4EA] border-[#773F4A]/25",
-    calloutAccent: "text-[#773F4A]",
-    stageBg: "bg-[#E8DFD0]/70 border-[#E8DFD0]",
-  },
-] as const;
-
-function getPaletteForBanner(theme: HeroOfferBanner["theme"], index: number) {
-  switch (theme) {
-    case "warm-light":
-      return BANNER_PALETTES[1];
-    case "slate":
-    case "mint":
-    case "charcoal":
-    default:
-      return BANNER_PALETTES[index % BANNER_PALETTES.length];
-  }
-}
-
 export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
   const { getGeneralWhatsAppHref, recordWhatsAppClick } = useStorefront();
   const [activeIndex, setActiveIndex] = useState(0);
@@ -60,9 +27,6 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
   const safeIndex =
     banners.length > 0 && activeIndex < banners.length ? activeIndex : 0;
   const active = banners[safeIndex];
-  const palette = active
-    ? getPaletteForBanner(active.theme, safeIndex)
-    : BANNER_PALETTES[0];
 
   useEffect(() => {
     if (banners.length <= 1 || isPaused) return;
@@ -90,11 +54,9 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
       onFocusCapture={() => setIsPaused(true)}
       onBlurCapture={() => setIsPaused(false)}
     >
-      <div
-        className={`relative overflow-hidden rounded-3xl border ${palette.cardBorder} bg-white shadow-[0_18px_42px_rgba(52,61,53,0.12)] transition-colors duration-300`}
-      >
-        {/* Burgundy & Terracotta Top Accent Bar */}
-        <div className={`h-2 w-full bg-gradient-to-r ${palette.topBar}`} />
+      <div className="relative overflow-hidden rounded-3xl border border-[#D9E1EA] bg-white shadow-[0_14px_38px_rgba(36,54,75,0.08)]">
+        {/* Subtle Ice Blue Top Accent Bar */}
+        <div className="h-1.5 w-full bg-gradient-to-r from-[#3478C8] via-[#6AA6EA] to-[#3478C8]" />
 
         {/* Left / Right Slider Controls */}
         {banners.length > 1 && (
@@ -103,7 +65,7 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
               type="button"
               onClick={handlePrev}
               aria-label="Previous offer banner"
-              className="absolute left-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-[#E8DFD0] bg-white/95 text-[#343D35] shadow-md hover:bg-[#8FAE91] hover:text-white hover:border-[#8FAE91] transition-all cursor-pointer"
+              className="absolute left-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-[#D9E1EA] bg-white/95 text-[#24364B] shadow-md hover:bg-[#3478C8] hover:text-white hover:border-[#3478C8] transition-all cursor-pointer"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -111,7 +73,7 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
               type="button"
               onClick={handleNext}
               aria-label="Next offer banner"
-              className="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-[#E8DFD0] bg-white/95 text-[#343D35] shadow-md hover:bg-[#8FAE91] hover:text-white hover:border-[#8FAE91] transition-all cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-[#D9E1EA] bg-white/95 text-[#24364B] shadow-md hover:bg-[#3478C8] hover:text-white hover:border-[#3478C8] transition-all cursor-pointer"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -130,62 +92,52 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
             {/* Left Offer Copy & Highlight Box */}
             <div className="lg:col-span-7 space-y-4">
               <div className="flex flex-wrap items-center gap-2">
-                <span
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider shadow-2xs ${palette.eyebrowBg}`}
-                >
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF3FC] border border-[#3478C8]/25 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#3478C8]">
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>{active.eyebrow}</span>
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#F7F4EA] border border-[#773F4A]/25 px-2.5 py-1 text-[11px] font-bold text-[#773F4A]">
-                  <Clock className="h-3 w-3 text-[#773F4A]" />
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#F5F7FA] border border-[#D9E1EA] px-2.5 py-1 text-[11px] font-semibold text-[#24364B]">
+                  <Clock className="h-3 w-3 text-[#3478C8]" />
                   <span>Limited Time Offer</span>
                 </span>
               </div>
 
               <div className="space-y-2">
-                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight text-[#343D35]">
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight text-[#24364B]">
                   {active.title}{" "}
-                  <span className={palette.highlightText}>
-                    {active.highlight}
-                  </span>
+                  <span className="text-[#3478C8]">{active.highlight}</span>
                 </h3>
-                <p className="max-w-xl text-sm sm:text-base text-[#343D35]/75 leading-relaxed">
+                <p className="max-w-xl text-sm sm:text-base text-[#24364B]/75 leading-relaxed">
                   {active.subtitle}
                 </p>
               </div>
 
-              {/* Highlighted Discount / Savings Label Box */}
-              <div
-                className={`inline-flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 rounded-2xl border px-4 py-3 ${palette.calloutBg}`}
-              >
+              {/* Highlighted Savings & Offer Callout */}
+              <div className="inline-flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 rounded-2xl bg-[#EAF3FC] border border-[#D9E1EA] px-4 py-3">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#343D35]/70">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#24364B]/70">
                     {active.badgeTop}
                   </p>
-                  <p
-                    className={`text-base sm:text-lg font-extrabold ${palette.calloutAccent}`}
-                  >
+                  <p className="text-base sm:text-lg font-extrabold text-[#3478C8]">
                     {active.badgeBottom}
                   </p>
                 </div>
-                <span className="hidden sm:block h-8 w-px bg-[#E8DFD0]" />
-                <p className="text-xs text-[#343D35]/70 font-medium">
-                  {active.termsNote}
-                </p>
+                <span className="hidden sm:block h-8 w-px bg-[#D9E1EA]" />
+                <p className="text-xs text-[#24364B]/70">{active.termsNote}</p>
               </div>
 
-              {/* Action Buttons: Terracotta Primary, Sage Green Secondary */}
+              {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   href={active.ctaHref}
-                  className="group inline-flex items-center gap-2 rounded-xl bg-[#C87955] px-5 py-3 text-xs sm:text-sm font-bold text-white shadow-md shadow-[#C87955]/20 hover:bg-[#B36744] transition-all"
+                  className="group inline-flex items-center gap-2 rounded-xl bg-[#3478C8] px-5 py-3 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#2862A8] transition-all"
                 >
                   <span>Shop Offer</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
                 <Link
                   href={active.ctaHref}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#8FAE91] bg-[#8FAE91]/20 px-4 py-3 text-xs sm:text-sm font-bold text-[#343D35] hover:bg-[#8FAE91] hover:text-white transition-all"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] px-4 py-3 text-xs sm:text-sm font-bold text-[#24364B] hover:border-[#3478C8] hover:text-[#3478C8] transition-all"
                 >
                   <span>View Deal</span>
                 </Link>
@@ -199,7 +151,7 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#8FAE91] bg-white px-4 py-3 text-xs sm:text-sm font-bold text-[#343D35] hover:bg-[#8FAE91] hover:text-white transition-all"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#3478C8]/30 bg-white px-4 py-3 text-xs sm:text-sm font-bold text-[#3478C8] hover:bg-[#EAF3FC] transition-all"
                 >
                   <MessageCircle className="h-4 w-4 shrink-0" />
                   <span>Get a Quote</span>
@@ -211,7 +163,7 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
             <div className="lg:col-span-5">
               <Link
                 href={active.ctaHref}
-                className={`group relative block overflow-hidden rounded-2xl border p-2.5 shadow-sm hover:shadow-md transition-all ${palette.stageBg}`}
+                className="group relative block overflow-hidden rounded-2xl border border-[#D9E1EA] bg-[#F5F7FA] p-2.5 shadow-sm hover:border-[#3478C8]/60 transition-all"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-white">
                   <Image
@@ -242,8 +194,8 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
                 aria-label={`View offer banner ${idx + 1}: ${banner.eyebrow}`}
                 className={`h-2.5 rounded-full transition-all cursor-pointer ${
                   isCurrent
-                    ? "w-8 bg-white"
-                    : "w-2.5 bg-white/45 hover:bg-white/80"
+                    ? "w-8 bg-[#3478C8]"
+                    : "w-2.5 bg-[#D9E1EA] hover:bg-[#3478C8]/50"
                 }`}
               />
             );

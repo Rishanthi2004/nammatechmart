@@ -16,24 +16,16 @@ export function LiveHomeOffersBand() {
   }
 
   return (
-    <section className="relative overflow-hidden py-8 sm:py-14 bg-[#C87955] border-y border-[#B36744]">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-20 -right-16 h-72 w-72 rounded-full bg-[#F7F4EA]/15 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-[#773F4A]/20 blur-3xl"
-      />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-5 sm:space-y-7">
+    <section className="overflow-x-clip py-8 sm:py-14 bg-[#EAF3FC] border-y border-[#D9E1EA]">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-5 sm:space-y-7">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <RevealOnScroll direction="left">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#773F4A] px-3.5 py-1 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-white shadow-xs">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#3478C8] px-3 py-1 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-white shadow-xs">
                 <Tag className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                 <span>Special Offers</span>
               </span>
-              <h2 className="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
+              <h2 className="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#24364B]">
                 Today&apos;s Special Offers
               </h2>
             </div>
@@ -41,7 +33,7 @@ export function LiveHomeOffersBand() {
           <RevealOnScroll direction="right" delayMs={80}>
             <Link
               href="/offers"
-              className="group inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-xs sm:text-sm font-bold text-[#773F4A] shadow-sm hover:bg-[#F7F4EA] transition-all shrink-0"
+              className="group inline-flex items-center gap-1.5 rounded-xl bg-white border border-[#D9E1EA] px-4 py-2 text-xs sm:text-sm font-bold text-[#3478C8] shadow-xs hover:bg-[#3478C8] hover:text-white hover:border-[#3478C8] transition-all shrink-0"
             >
               <span>View Offers</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

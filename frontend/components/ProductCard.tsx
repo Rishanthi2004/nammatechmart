@@ -14,25 +14,25 @@ interface ProductCardProps {
 function getConditionStyles(condition: Product["condition"]) {
   switch (condition) {
     case "New":
-      return "bg-[#343D35] text-white";
+      return "bg-[#24364B] text-white";
     case "Refurbished":
-      return "bg-[#8FAE91] text-[#343D35]";
+      return "bg-[#3478C8] text-white";
     case "Second-hand":
-      return "bg-[#773F4A] text-white";
+      return "bg-neutral-700 text-white";
   }
 }
 
 function getAvailabilityStyles(availability: Product["availability"]) {
   switch (availability) {
     case "In Stock":
-      return "bg-[#8FAE91]/20 text-[#343D35] border-[#8FAE91]/50";
+      return "bg-emerald-50 text-emerald-700 border-emerald-200";
     case "Limited Stock":
-      return "bg-[#E8DFD0] text-[#343D35] border-[#C87955]/40";
+      return "bg-amber-50 text-amber-800 border-amber-200";
     case "Out of Stock":
-      return "bg-[#773F4A]/10 text-[#773F4A] border-[#773F4A]/30";
+      return "bg-red-50 text-red-700 border-red-200";
     case "Available on Order":
     default:
-      return "bg-[#F7F4EA] text-[#343D35] border-[#E8DFD0]";
+      return "bg-neutral-100 text-neutral-700 border-[#D9E1EA]";
   }
 }
 
@@ -42,11 +42,11 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <InteractiveCard className="h-full rounded-2xl">
-      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E8DFD0] bg-white shadow-[0_6px_20px_rgba(52,61,53,0.05)] transition-all duration-300 hover:border-[#8FAE91] hover:shadow-[0_18px_36px_rgba(52,61,53,0.11)]">
+      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#D9E1EA] bg-white transition-all duration-300 hover:border-[#3478C8]/70 hover:shadow-[0_18px_36px_rgba(36,54,75,0.1)]">
         {/* Product Image Stage */}
         <Link
           href={`/product/${product.id}`}
-          className="relative aspect-[16/11] sm:aspect-[4/3] w-full overflow-hidden bg-[#F7F4EA] block"
+          className="relative aspect-[16/11] sm:aspect-[4/3] w-full overflow-hidden bg-[#F5F7FA] block"
         >
           <Image
             src={product.images[0]}
@@ -71,7 +71,7 @@ export function ProductCard({ product }: ProductCardProps) {
               )}`}
             >
               {product.availability === "In Stock" && (
-                <span className="h-1.5 w-1.5 rounded-full bg-[#343D35] animate-pulse" />
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
               )}
               <span>{product.availability}</span>
             </span>
@@ -81,46 +81,44 @@ export function ProductCard({ product }: ProductCardProps) {
         {/* Card Content */}
         <div className="flex flex-1 flex-col justify-between p-3.5 sm:p-5">
           <div>
-            <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#343D35]/70">
-              <span className="rounded bg-[#8FAE91]/20 px-2 py-0.5 text-[11px] font-bold text-[#343D35]">
-                {product.brand}
-              </span>
-              <span className="truncate font-mono text-[11px] text-[#343D35]/55">
+            <div className="flex items-center justify-between gap-2 text-xs font-semibold text-neutral-500">
+              <span>{product.brand}</span>
+              <span className="truncate font-mono text-[11px] text-neutral-400">
                 {product.model}
               </span>
             </div>
 
-            <Link href={`/product/${product.id}`} className="block mt-2">
-              <h3 className="text-sm sm:text-base font-bold text-[#343D35] leading-snug line-clamp-2 group-hover:text-[#C87955] transition-colors">
+            <Link href={`/product/${product.id}`} className="block mt-1.5">
+              <h3 className="text-sm sm:text-base font-bold text-[#24364B] leading-snug line-clamp-2 group-hover:text-[#3478C8] transition-colors">
                 {product.name}
               </h3>
             </Link>
 
             {/* Concise Specs Strip */}
-            <dl className="mt-3 space-y-1.5 rounded-xl bg-[#F7F4EA]/75 p-2.5 text-xs text-[#343D35] border border-[#E8DFD0]">
+            <dl className="mt-3 space-y-1.5 rounded-xl bg-[#F5F7FA] p-2.5 text-xs text-neutral-700 border border-neutral-100">
               <div className="flex items-center gap-2">
-                <Cpu className="h-3.5 w-3.5 text-[#8FAE91] shrink-0" />
+                <Cpu className="h-3.5 w-3.5 text-[#3478C8] shrink-0" />
                 <dt className="sr-only">Processor</dt>
                 <dd className="truncate font-medium">{product.processor}</dd>
               </div>
               <div className="flex items-center gap-2">
-                <MemoryStick className="h-3.5 w-3.5 text-[#8FAE91] shrink-0" />
+                <MemoryStick className="h-3.5 w-3.5 text-[#3478C8] shrink-0" />
                 <dt className="sr-only">RAM</dt>
                 <dd className="truncate font-medium">{product.ram}</dd>
               </div>
               <div className="flex items-center gap-2">
-                <HardDrive className="h-3.5 w-3.5 text-[#8FAE91] shrink-0" />
+                <HardDrive className="h-3.5 w-3.5 text-[#3478C8] shrink-0" />
                 <dt className="sr-only">Storage</dt>
                 <dd className="truncate font-medium">{product.storage}</dd>
               </div>
             </dl>
           </div>
 
-          {/* Action Buttons: Sage secondary View Details, Terracotta primary Get a Quote */}
+          {/* Action Buttons */}
           <div className="mt-4 grid grid-cols-2 gap-2 pt-1">
             <Link
               href={`/product/${product.id}`}
-              className="inline-flex items-center justify-center gap-1 rounded-lg border border-[#8FAE91] bg-[#8FAE91]/18 px-2.5 py-2.5 text-xs font-bold text-[#343D35] hover:bg-[#8FAE91] hover:text-white active:scale-95 transition-all"
+              className="inline-flex items-center justify-center gap-1 rounded-lg border border-neutral-300 bg-white px-2.5 py-2.5 text-xs font-bold text-[#24364B] hover:border-[#24364B] hover:bg-[#F5F7FA] active:scale-95 transition-all"
             >
               <span>View Details</span>
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -136,7 +134,7 @@ export function ProductCard({ product }: ProductCardProps) {
               }
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#C87955] px-2.5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#B36744] active:scale-95 transition-all"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#3478C8] px-2.5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#2862A8] active:scale-95 transition-all"
             >
               <MessageCircle className="h-3.5 w-3.5 shrink-0" />
               <span>Get a Quote</span>

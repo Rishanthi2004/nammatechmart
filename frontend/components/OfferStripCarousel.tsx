@@ -13,46 +13,6 @@ interface OfferStripCarouselProps {
   offers: StripOffer[];
 }
 
-const STRIP_PALETTES: Record<
-  StripOffer["colorTheme"],
-  {
-    border: string;
-    stripBg: string;
-    badge: string;
-    highlight: string;
-    clockColor: string;
-  }
-> = {
-  amber: {
-    border: "border-[#E8DFD0]",
-    stripBg: "bg-white",
-    badge: "bg-[#773F4A] border-[#773F4A] text-white",
-    highlight: "text-[#773F4A]",
-    clockColor: "text-[#C87955]",
-  },
-  blue: {
-    border: "border-[#E8DFD0]",
-    stripBg: "bg-white",
-    badge: "bg-[#773F4A] border-[#773F4A] text-white",
-    highlight: "text-[#773F4A]",
-    clockColor: "text-[#8FAE91]",
-  },
-  emerald: {
-    border: "border-[#E8DFD0]",
-    stripBg: "bg-white",
-    badge: "bg-[#773F4A] border-[#773F4A] text-white",
-    highlight: "text-[#773F4A]",
-    clockColor: "text-[#8FAE91]",
-  },
-  purple: {
-    border: "border-[#E8DFD0]",
-    stripBg: "bg-white",
-    badge: "bg-[#773F4A] border-[#773F4A] text-white",
-    highlight: "text-[#773F4A]",
-    clockColor: "text-[#C87955]",
-  },
-};
-
 export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
   const { getGeneralWhatsAppHref, recordWhatsAppClick } = useStorefront();
   const [activeIndex, setActiveIndex] = useState(0);
@@ -60,9 +20,6 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
   const safeIndex =
     offers.length > 0 && activeIndex < offers.length ? activeIndex : 0;
   const current = offers[safeIndex];
-  const palette = current
-    ? STRIP_PALETTES[current.colorTheme] ?? STRIP_PALETTES.amber
-    : STRIP_PALETTES.amber;
 
   useEffect(() => {
     if (offers.length <= 1 || isPaused) return;
@@ -90,16 +47,14 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
       onFocusCapture={() => setIsPaused(true)}
       onBlurCapture={() => setIsPaused(false)}
     >
-      <div
-        className={`relative overflow-hidden rounded-2xl border ${palette.border} ${palette.stripBg} shadow-sm transition-colors duration-300`}
-      >
+      <div className="relative overflow-hidden rounded-2xl border border-[#D9E1EA] bg-white shadow-sm">
         <div className="relative z-10 flex items-center justify-between gap-2 px-3 sm:px-6 py-4 sm:py-5">
           {offers.length > 1 ? (
             <button
               type="button"
               onClick={handlePrev}
               aria-label="Previous offer"
-              className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-[#E8DFD0] bg-[#F7F4EA] text-[#343D35] hover:bg-[#8FAE91] hover:text-white hover:border-[#8FAE91] transition-all shrink-0 cursor-pointer shadow-xs"
+              className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-[#D9E1EA] bg-[#F5F7FA] text-[#24364B] hover:bg-[#3478C8] hover:text-white hover:border-[#3478C8] transition-all shrink-0 cursor-pointer"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -118,7 +73,7 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
             >
               {/* Left Thumbnail + Offer Badge */}
               <div className="flex items-center gap-3 shrink-0">
-                <div className="relative h-12 w-16 overflow-hidden rounded-xl border border-[#E8DFD0] bg-[#F7F4EA] shrink-0 shadow-xs">
+                <div className="relative h-12 w-16 overflow-hidden rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] shrink-0">
                   <Image
                     src={current.bgImage}
                     alt={current.tag}
@@ -128,13 +83,11 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
                   />
                 </div>
                 <div className="text-left">
-                  <span
-                    className={`inline-block rounded-md border px-2.5 py-0.5 text-[11px] font-extrabold ${palette.badge}`}
-                  >
+                  <span className="inline-block rounded-md bg-[#EAF3FC] px-2 py-0.5 text-[11px] font-extrabold text-[#3478C8]">
                     {current.badgeCode} • {current.tag}
                   </span>
-                  <div className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-[#343D35]/75">
-                    <Clock className={`h-3 w-3 ${palette.clockColor}`} />
+                  <div className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-[#24364B]/70">
+                    <Clock className="h-3 w-3 text-[#3478C8]" />
                     <span>Limited Time Offer</span>
                   </div>
                 </div>
@@ -142,23 +95,23 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
 
               {/* Center Offer Title & Description */}
               <div className="space-y-0.5">
-                <p className="text-base sm:text-xl font-extrabold text-[#343D35] leading-tight">
+                <p className="text-base sm:text-xl font-extrabold text-[#24364B] leading-tight">
                   {current.headlinePrefix}
-                  <span className={palette.highlight}>
+                  <span className="text-[#3478C8]">
                     {current.headlineHighlight}
                   </span>
                   {current.headlineSuffix}
                 </p>
-                <p className="text-xs sm:text-sm text-[#343D35]/75">
+                <p className="text-xs sm:text-sm text-[#24364B]/75">
                   {current.subtext}
                 </p>
               </div>
 
-              {/* Right Buttons: Sage secondary View Deal, Terracotta primary Get a Quote */}
+              {/* Right Buttons */}
               <div className="flex flex-wrap items-center justify-center md:justify-end gap-2 shrink-0">
                 <Link
                   href="/offers"
-                  className="inline-flex items-center rounded-xl border border-[#8FAE91] bg-[#8FAE91]/20 px-3.5 py-2 text-xs font-bold text-[#343D35] hover:bg-[#8FAE91] hover:text-white transition-all"
+                  className="inline-flex items-center rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] px-3.5 py-2 text-xs font-bold text-[#24364B] hover:border-[#3478C8] hover:text-[#3478C8] transition-all"
                 >
                   View Deal
                 </Link>
@@ -172,7 +125,7 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#C87955] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#B36744] transition-all"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#3478C8] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#2862A8] transition-all"
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
                   <span>Get a Quote</span>
@@ -186,7 +139,7 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
               type="button"
               onClick={handleNext}
               aria-label="Next offer"
-              className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-[#E8DFD0] bg-[#F7F4EA] text-[#343D35] hover:bg-[#8FAE91] hover:text-white hover:border-[#8FAE91] transition-all shrink-0 cursor-pointer shadow-xs"
+              className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-[#D9E1EA] bg-[#F5F7FA] text-[#24364B] hover:bg-[#3478C8] hover:text-white hover:border-[#3478C8] transition-all shrink-0 cursor-pointer"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -209,8 +162,8 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
                 aria-label={`View offer ${idx + 1}: ${offer.tag}`}
                 className={`h-2 rounded-full transition-all cursor-pointer ${
                   isCurrent
-                    ? "w-6 bg-white"
-                    : "w-2 bg-white/45 hover:bg-white/80"
+                    ? "w-6 bg-[#3478C8]"
+                    : "w-2 bg-[#D9E1EA] hover:bg-[#3478C8]/50"
                 }`}
               />
             );
