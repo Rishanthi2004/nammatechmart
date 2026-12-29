@@ -20,10 +20,10 @@ export function LiveOfferPicksSection() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <RevealOnScroll direction="left">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-[#3478C8]">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#F5820D]">
               Top Deals
             </span>
-            <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#24364B]">
+            <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E242B]">
               Popular Offer Picks
             </h2>
           </div>
@@ -31,7 +31,7 @@ export function LiveOfferPicksSection() {
         <RevealOnScroll direction="right" delayMs={80}>
           <Link
             href="/products"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#24364B] hover:text-[#3478C8] transition-colors self-start sm:self-auto"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1E242B] hover:text-[#F5820D] transition-colors self-start sm:self-auto"
           >
             <span>View Products</span>
             <ArrowRight className="h-4 w-4" />

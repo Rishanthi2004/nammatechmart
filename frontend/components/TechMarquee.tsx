@@ -19,7 +19,7 @@ export function TechMarquee() {
   const repeated = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
 
   return (
-    <div className="marquee-wrapper overflow-hidden border-b border-[#D9E1EA] bg-white py-2.5 select-none">
+    <div className="marquee-wrapper overflow-hidden border-b border-[#E5E7EB] bg-white py-2.5 select-none">
       <div className="animate-marquee items-center gap-6">
         {repeated.map((item, index) => {
           const Icon = item.icon;
@@ -27,9 +27,9 @@ export function TechMarquee() {
             <Link
               key={`${item.label}-${index}`}
               href={item.href}
-              className="group inline-flex items-center gap-2 rounded-full border border-[#D9E1EA] bg-[#F5F7FA] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#24364B] hover:border-[#3478C8] hover:bg-[#3478C8] hover:text-white transition-all duration-300 shrink-0"
+              className="group inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-[#F9FAFB] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#1E242B] hover:border-[#F5820D] hover:bg-[#F5820D] hover:text-white transition-all duration-300 shrink-0"
             >
-              <Icon className="h-3.5 w-3.5 text-[#3478C8] group-hover:text-white transition-colors" />
+              <Icon className="h-3.5 w-3.5 text-[#F5820D] group-hover:text-white transition-colors" />
               <span>{item.label}</span>
             </Link>
           );

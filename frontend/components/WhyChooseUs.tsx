@@ -13,49 +13,49 @@ const FEATURES = [
     title: "Tested Before Sale",
     tagline: "Checked for speed & battery",
     bgImage: "/images/prod-dell-latitude.jpg",
-    overlay: "from-white/95 via-[#F5F7FA]/88 to-[#D9E1EA]/72",
-    borderClass: "border-[#D9E1EA] hover:border-[#3478C8]/60",
-    iconClass: "bg-[#3478C8] text-white",
+    overlay: "from-white/95 via-[#FFF6EB]/88 to-[#F5DFC6]/72",
+    borderClass: "border-[#F3DEC4] hover:border-[#F5820D]/80",
+    iconClass: "bg-[#F5820D] text-white",
   },
   {
     icon: Layers,
     title: "New & Used Options",
     tagline: "Choices for every budget",
     bgImage: "/images/refurbished-laptops.jpg",
-    overlay: "from-white/95 via-[#EAF3FC]/88 to-[#D9E1EA]/72",
-    borderClass: "border-[#D9E1EA] hover:border-[#3478C8]/60",
-    iconClass: "bg-[#3478C8] text-white",
+    overlay: "from-white/95 via-[#F9FAFB]/88 to-[#E5E7EB]/72",
+    borderClass: "border-[#E5E7EB] hover:border-[#F5820D]/80",
+    iconClass: "bg-[#D96E05] text-white",
   },
   {
     icon: FileCheck2,
     title: "Clear Details",
     tagline: "Real condition & warranty",
     bgImage: "/images/prod-monitor.jpg",
-    overlay: "from-white/95 via-[#F5F7FA]/88 to-[#D9E1EA]/72",
-    borderClass: "border-[#D9E1EA] hover:border-[#3478C8]/60",
-    iconClass: "bg-[#2862A8] text-white",
+    overlay: "from-white/95 via-[#FFF6EB]/88 to-[#F5DFC6]/72",
+    borderClass: "border-[#F3DEC4] hover:border-[#F5820D]/80",
+    iconClass: "bg-[#F5820D] text-white",
   },
   {
     icon: MessageCircle,
     title: "Fast Support",
     tagline: "Direct help on WhatsApp",
     bgImage: "/images/prod-keyboard-mouse.jpg",
-    overlay: "from-white/95 via-[#EAF3FC]/88 to-[#D9E1EA]/72",
-    borderClass: "border-[#D9E1EA] hover:border-[#3478C8]/60",
-    iconClass: "bg-[#2862A8] text-white",
+    overlay: "from-white/95 via-[#F9FAFB]/88 to-[#E5E7EB]/72",
+    borderClass: "border-[#E5E7EB] hover:border-[#F5820D]/80",
+    iconClass: "bg-[#D96E05] text-white",
   },
 ];
 
 export function WhyChooseUs() {
   return (
-    <section className="relative overflow-hidden py-8 sm:py-16 bg-gradient-to-b from-white via-[#F5F7FA] to-[#EAF3FC] border-y border-[#D9E1EA]">
+    <section className="relative overflow-hidden py-8 sm:py-16 bg-gradient-to-b from-white via-[#F9FAFB] to-[#FFF6EB] border-y border-[#E5E7EB]">
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealOnScroll direction="left">
           <div className="text-center max-w-xl mx-auto mb-6 sm:mb-11">
-            <span className="inline-block rounded-full bg-[#3478C8] px-3 py-0.5 text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-white">
+            <span className="inline-block rounded-full bg-[#F5820D] px-3 py-0.5 text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-white">
               Why NAMMA TECH MART
             </span>
-            <h2 className="mt-1.5 sm:mt-2 text-xl sm:text-3xl font-black uppercase tracking-tight text-[#24364B]">
+            <h2 className="mt-1.5 sm:mt-2 text-xl sm:text-3xl font-black uppercase tracking-tight text-[#1E242B]">
               Why Buy From Us?
             </h2>
           </div>
@@ -95,7 +95,7 @@ export function WhyChooseUs() {
                       >
                         <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                       </div>
-                      <h3 className="text-xs sm:text-base font-black text-[#24364B] leading-snug">
+                      <h3 className="text-xs sm:text-base font-black text-[#1E242B] leading-snug">
                         {feature.title}
                       </h3>
                       <p className="mt-1 text-[11px] sm:text-xs font-semibold text-neutral-600">

@@ -38,8 +38,8 @@ export function RefurbishedSection() {
   return (
     <section className="overflow-x-clip py-8 sm:py-14 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-[#EAF3FC] border border-[#D9E1EA] text-[#24364B] shadow-sm">
-          <div className="h-1.5 w-full bg-[#3478C8]" />
+        <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#FFF6EB] via-[#FFF9F2] to-[#FFFFFF] border border-[#F5DFC6] text-[#1E242B] shadow-sm">
+          <div className="h-1.5 w-full bg-gradient-to-r from-[#F5820D] to-[#FDBA74]" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 p-5 sm:p-10 items-center">
             {/* Left Copy */}
@@ -47,13 +47,13 @@ export function RefurbishedSection() {
               direction="left"
               className="lg:col-span-7 space-y-4 sm:space-y-5"
             >
-              <span className="inline-flex items-center gap-2 rounded-full bg-white border border-[#D9E1EA] px-3 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#3478C8]">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white border border-[#F5DFC6] px-3 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#D96E05]">
                 Refurbished &amp; Second-Hand
               </span>
 
-              <h2 className="text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight text-[#24364B]">
+              <h2 className="text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight text-[#1E242B]">
                 Tested Business Laptops.{" "}
-                <span className="text-[#3478C8]">Great Prices.</span>
+                <span className="text-[#F5820D]">Great Prices.</span>
               </h2>
 
               <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 pt-0.5">
@@ -61,9 +61,9 @@ export function RefurbishedSection() {
                   const Icon = item.icon;
                   return (
                     <InteractiveCard key={item.title} className="rounded-xl">
-                      <div className="group flex items-center gap-2 rounded-xl border border-[#D9E1EA] bg-white p-3 sm:p-3.5 shadow-xs hover:border-[#3478C8]/60 transition-colors h-full">
-                        <Icon className="h-4 w-4 text-[#3478C8] shrink-0 transition-transform duration-300 group-hover:scale-110" />
-                        <span className="text-xs sm:text-sm font-bold text-[#24364B] leading-tight">
+                      <div className="group flex items-center gap-2 rounded-xl border border-[#F3DEC4] bg-white p-3 sm:p-3.5 shadow-xs hover:border-[#F5820D]/70 transition-colors h-full">
+                        <Icon className="h-4 w-4 text-[#F5820D] shrink-0 transition-transform duration-300 group-hover:scale-110" />
+                        <span className="text-xs sm:text-sm font-bold text-[#1E242B] leading-tight">
                           {item.title}
                         </span>
                       </div>
@@ -75,14 +75,14 @@ export function RefurbishedSection() {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   href="/laptops?condition=Refurbished"
-                  className="group inline-flex items-center gap-2 rounded-xl bg-[#3478C8] px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#2862A8] transition-all"
+                  className="group inline-flex items-center gap-2 rounded-xl bg-[#F5820D] px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#D96E05] transition-all"
                 >
                   <span>View Laptops</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
                 <Link
                   href="/laptops?condition=Second-hand"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#D9E1EA] bg-white px-5 py-3 text-sm font-bold text-[#24364B] hover:border-[#3478C8] hover:text-[#3478C8] transition-all"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#E5E7EB] bg-white px-5 py-3 text-sm font-bold text-[#1E242B] hover:border-[#F5820D] hover:text-[#D96E05] transition-all"
                 >
                   <span>Used Laptops</span>
                 </Link>
@@ -98,7 +98,7 @@ export function RefurbishedSection() {
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#3478C8] hover:underline px-2 py-2"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#D96E05] hover:underline px-2 py-2"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>Get a Quote</span>
@@ -113,8 +113,8 @@ export function RefurbishedSection() {
               className="lg:col-span-5"
             >
               <InteractiveCard className="rounded-2xl">
-                <div className="group relative overflow-hidden rounded-2xl border border-[#D9E1EA] bg-white p-2 shadow-md">
-                  <div className="aspect-[16/10] w-full relative overflow-hidden rounded-xl bg-[#F5F7FA]">
+                <div className="group relative overflow-hidden rounded-2xl border border-[#F3DEC4] bg-white p-2 shadow-md">
+                  <div className="aspect-[16/10] w-full relative overflow-hidden rounded-xl bg-[#F9FAFB]">
                     <Image
                       src="/images/refurbished-laptops.jpg"
                       alt="Certified refurbished business laptops collection"

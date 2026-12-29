@@ -19,8 +19,8 @@ export function LiveOffersPageBody() {
     return (
       <RevealOnScroll direction="up">
         <div className="rounded-2xl border border-dashed border-neutral-300 bg-white py-14 px-6 text-center space-y-3">
-          <Tag className="h-10 w-10 text-[#3478C8] mx-auto" />
-          <h2 className="text-lg font-extrabold text-[#24364B]">
+          <Tag className="h-10 w-10 text-[#F5820D] mx-auto" />
+          <h2 className="text-lg font-extrabold text-[#1E242B]">
             No Active Offers Right Now
           </h2>
           <p className="text-sm text-neutral-500 max-w-md mx-auto">
@@ -29,7 +29,7 @@ export function LiveOffersPageBody() {
           </p>
           <Link
             href="/products"
-            className="inline-flex rounded-xl bg-[#3478C8] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#2862A8]"
+            className="inline-flex rounded-xl bg-[#F5820D] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#D96E05]"
           >
             Explore All Products
           </Link>
