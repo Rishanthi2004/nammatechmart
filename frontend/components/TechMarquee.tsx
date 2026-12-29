@@ -4,22 +4,22 @@ import Link from "next/link";
 import { Cpu, Laptop, Monitor, Gamepad2, HardDrive, ShieldCheck } from "lucide-react";
 
 const MARQUEE_ITEMS = [
-  { label: "DELL LATITUDE", href: "/products?brand=Dell", icon: Laptop, pill: "bg-[#E8F1FF] border-[#C6DAFC] text-[#1E293B] hover:bg-[#3478DB] hover:border-[#3478DB]", iconColor: "text-[#3478DB]" },
-  { label: "HP ELITEBOOK", href: "/products?brand=HP", icon: Laptop, pill: "bg-[#E7F7F0] border-[#BCEAD5] text-[#1E293B] hover:bg-[#059669] hover:border-[#059669]", iconColor: "text-[#059669]" },
-  { label: "LENOVO THINKPAD", href: "/products?brand=Lenovo", icon: Laptop, pill: "bg-[#F2EAFE] border-[#DDD6FE] text-[#1E293B] hover:bg-[#7C3AED] hover:border-[#7C3AED]", iconColor: "text-[#7C3AED]" },
-  { label: "ASUS ZENBOOK", href: "/products?brand=ASUS", icon: Laptop, pill: "bg-[#FFF0E5] border-[#FED7AA] text-[#1E293B] hover:bg-[#EA580C] hover:border-[#EA580C]", iconColor: "text-[#EA580C]" },
-  { label: "RTX GAMING PCs", href: "/gaming-pcs", icon: Gamepad2, pill: "bg-[#FFE8ED] border-[#FECDD3] text-[#1E293B] hover:bg-[#E11D48] hover:border-[#E11D48]", iconColor: "text-[#E11D48]" },
-  { label: "DESKTOP TOWERS", href: "/desktops", icon: Cpu, pill: "bg-[#E8F1FF] border-[#C6DAFC] text-[#1E293B] hover:bg-[#3478DB] hover:border-[#3478DB]", iconColor: "text-[#3478DB]" },
-  { label: "QHD MONITORS", href: "/products?category=Monitors", icon: Monitor, pill: "bg-[#FFF4D9] border-[#FDE68A] text-[#1E293B] hover:bg-[#D97706] hover:border-[#D97706]", iconColor: "text-[#D97706]" },
-  { label: "SSD & RAM", href: "/accessories", icon: HardDrive, pill: "bg-[#F2EAFE] border-[#DDD6FE] text-[#1E293B] hover:bg-[#7C3AED] hover:border-[#7C3AED]", iconColor: "text-[#7C3AED]" },
-  { label: "6-MONTH WARRANTY", href: "/warranty-policy", icon: ShieldCheck, pill: "bg-[#E7F7F0] border-[#BCEAD5] text-[#1E293B] hover:bg-[#059669] hover:border-[#059669]", iconColor: "text-[#059669]" },
+  { label: "DELL LATITUDE", href: "/products?brand=Dell", icon: Laptop, pill: "bg-[#F7F4EA] border-[#E8DFD0] text-[#343D35] hover:bg-[#8FAE91] hover:border-[#8FAE91]", iconColor: "text-[#6E9070]" },
+  { label: "HP ELITEBOOK", href: "/products?brand=HP", icon: Laptop, pill: "bg-[#8FAE91]/18 border-[#8FAE91]/50 text-[#343D35] hover:bg-[#C87955] hover:border-[#C87955]", iconColor: "text-[#343D35]" },
+  { label: "LENOVO THINKPAD", href: "/products?brand=Lenovo", icon: Laptop, pill: "bg-[#E8DFD0]/75 border-[#D8CBB8] text-[#343D35] hover:bg-[#773F4A] hover:border-[#773F4A]", iconColor: "text-[#773F4A]" },
+  { label: "ASUS ZENBOOK", href: "/products?brand=ASUS", icon: Laptop, pill: "bg-[#F7F4EA] border-[#E8DFD0] text-[#343D35] hover:bg-[#C87955] hover:border-[#C87955]", iconColor: "text-[#C87955]" },
+  { label: "RTX GAMING PCs", href: "/gaming-pcs", icon: Gamepad2, pill: "bg-[#8FAE91]/18 border-[#8FAE91]/50 text-[#343D35] hover:bg-[#8FAE91] hover:border-[#8FAE91]", iconColor: "text-[#6E9070]" },
+  { label: "DESKTOP TOWERS", href: "/desktops", icon: Cpu, pill: "bg-[#E8DFD0]/75 border-[#D8CBB8] text-[#343D35] hover:bg-[#C87955] hover:border-[#C87955]", iconColor: "text-[#343D35]" },
+  { label: "QHD MONITORS", href: "/products?category=Monitors", icon: Monitor, pill: "bg-[#F7F4EA] border-[#E8DFD0] text-[#343D35] hover:bg-[#773F4A] hover:border-[#773F4A]", iconColor: "text-[#773F4A]" },
+  { label: "SSD & RAM", href: "/accessories", icon: HardDrive, pill: "bg-[#8FAE91]/18 border-[#8FAE91]/50 text-[#343D35] hover:bg-[#8FAE91] hover:border-[#8FAE91]", iconColor: "text-[#6E9070]" },
+  { label: "6-MONTH WARRANTY", href: "/warranty-policy", icon: ShieldCheck, pill: "bg-[#E8DFD0]/75 border-[#D8CBB8] text-[#343D35] hover:bg-[#C87955] hover:border-[#C87955]", iconColor: "text-[#C87955]" },
 ];
 
 export function TechMarquee() {
   const repeated = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
 
   return (
-    <div className="marquee-wrapper overflow-hidden border-b border-[#E2E8F0] bg-white py-2.5 select-none">
+    <div className="marquee-wrapper overflow-hidden border-b border-[#E8DFD0] bg-white py-2.5 select-none">
       <div className="animate-marquee items-center gap-4">
         {repeated.map((item, index) => {
           const Icon = item.icon;

@@ -13,25 +13,28 @@ interface CategoryCardProps {
 
 const CATEGORY_ACCENTS = [
   {
-    border: "border-[#A7F3D0] hover:border-[#059669]",
-    topBar: "bg-[#10B981]",
-    stage: "bg-[#E7F7F0]/70",
-    titleHover: "group-hover:text-[#059669]",
-    arrowPill: "bg-[#E7F7F0] text-[#059669] group-hover:bg-[#059669] group-hover:text-white",
+    cardBg: "bg-[#8FAE91]/18",
+    border: "border-[#8FAE91]/60 hover:border-[#8FAE91]",
+    topBar: "bg-[#8FAE91]",
+    stage: "bg-[#8FAE91]/15",
+    titleHover: "group-hover:text-[#343D35]",
+    arrowPill: "bg-white text-[#343D35] border border-[#8FAE91]/50 group-hover:bg-[#C87955] group-hover:border-[#C87955] group-hover:text-white",
   },
   {
-    border: "border-[#DDD6FE] hover:border-[#7C3AED]",
-    topBar: "bg-[#8B5CF6]",
-    stage: "bg-[#F2EAFE]/70",
-    titleHover: "group-hover:text-[#7C3AED]",
-    arrowPill: "bg-[#F2EAFE] text-[#7C3AED] group-hover:bg-[#7C3AED] group-hover:text-white",
+    cardBg: "bg-[#F7F4EA]",
+    border: "border-[#E8DFD0] hover:border-[#8FAE91]",
+    topBar: "bg-[#C87955]",
+    stage: "bg-[#F7F4EA]",
+    titleHover: "group-hover:text-[#C87955]",
+    arrowPill: "bg-white text-[#343D35] border border-[#E8DFD0] group-hover:bg-[#8FAE91] group-hover:border-[#8FAE91] group-hover:text-white",
   },
   {
-    border: "border-[#C6DAFC] hover:border-[#3478DB]",
-    topBar: "bg-[#3478DB]",
-    stage: "bg-[#E8F1FF]/70",
-    titleHover: "group-hover:text-[#3478DB]",
-    arrowPill: "bg-[#E8F1FF] text-[#3478DB] group-hover:bg-[#3478DB] group-hover:text-white",
+    cardBg: "bg-[#E8DFD0]/70",
+    border: "border-[#D8CBB8] hover:border-[#8FAE91]",
+    topBar: "bg-[#343D35]",
+    stage: "bg-[#E8DFD0]/60",
+    titleHover: "group-hover:text-[#773F4A]",
+    arrowPill: "bg-white text-[#343D35] border border-[#D8CBB8] group-hover:bg-[#C87955] group-hover:border-[#C87955] group-hover:text-white",
   },
 ] as const;
 
@@ -42,7 +45,7 @@ export function CategoryCard({ category, colorIndex = 0 }: CategoryCardProps) {
     <InteractiveCard className="rounded-2xl">
       <Link
         href={category.href}
-        className={`group relative flex flex-col overflow-hidden rounded-2xl border bg-white transition-all duration-300 hover:shadow-[0_18px_36px_rgba(30,41,59,0.09)] ${accent.border}`}
+        className={`group relative flex flex-col overflow-hidden rounded-2xl border ${accent.cardBg} transition-all duration-300 hover:shadow-[0_18px_36px_rgba(52,61,53,0.1)] ${accent.border}`}
       >
         <div className={`h-1 w-full ${accent.topBar}`} />
         <div
@@ -58,7 +61,7 @@ export function CategoryCard({ category, colorIndex = 0 }: CategoryCardProps) {
         </div>
         <div className="flex items-center justify-between gap-2 p-3 sm:px-5 sm:py-4">
           <h3
-            className={`text-xs sm:text-base font-bold text-[#1E293B] transition-colors truncate ${accent.titleHover}`}
+            className={`text-xs sm:text-base font-bold text-[#343D35] transition-colors truncate ${accent.titleHover}`}
           >
             {category.name}
           </h3>

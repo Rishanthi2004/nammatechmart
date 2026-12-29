@@ -75,10 +75,10 @@ export function Footer() {
   } = useStorefront();
 
   return (
-    <footer className="relative bg-[#F8FAFC] text-[#1E293B] border-t border-[#E2E8F0]">
+    <footer className="relative bg-[#DCE7DC] text-[#343D35] border-t border-[#8FAE91]/60">
       <div
         aria-hidden="true"
-        className="h-1 w-full bg-gradient-to-r from-[#3478DB] via-[#10B981] via-[#F29935] to-[#7C3AED]"
+        className="h-1 w-full bg-gradient-to-r from-[#8FAE91] via-[#C87955] to-[#773F4A]"
       />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-9 sm:py-14">
         <div className="grid grid-cols-2 gap-7 sm:gap-10 lg:grid-cols-4">
@@ -86,7 +86,7 @@ export function Footer() {
           <div className="col-span-2 sm:col-span-1 space-y-3 sm:space-y-4">
             <Link
               href="/"
-              className="inline-block rounded-xl bg-white border border-[#DCE6F2] px-3.5 py-2.5 shadow-xs"
+              className="inline-block rounded-xl bg-white border border-[#8FAE91]/60 px-3.5 py-2.5 shadow-xs"
             >
               <Image
                 src="/images/namma-tech-mart-logo-cropped.png"
@@ -96,7 +96,7 @@ export function Footer() {
                 className="h-10 w-auto object-contain"
               />
             </Link>
-            <p className="text-sm leading-relaxed text-slate-600">
+            <p className="text-sm leading-relaxed text-[#343D35]/85">
               Your local shop for new, refurbished, and used laptops, desktops,
               and accessories.
             </p>
@@ -106,7 +106,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#FECDD3] bg-[#FFE8ED] text-[#BE123C] hover:bg-[#E11D48] hover:border-[#E11D48] hover:text-white transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#8FAE91]/50 bg-[#F7F4EA] text-[#343D35] hover:bg-[#C87955] hover:border-[#C87955] hover:text-white transition-colors"
               >
                 <SocialIcon name="instagram" />
               </a>
@@ -115,7 +115,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#C6DAFC] bg-[#E8F1FF] text-[#3478DB] hover:bg-[#3478DB] hover:border-[#3478DB] hover:text-white transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#8FAE91]/50 bg-[#F7F4EA] text-[#343D35] hover:bg-[#C87955] hover:border-[#C87955] hover:text-white transition-colors"
               >
                 <SocialIcon name="facebook" />
               </a>
@@ -124,7 +124,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="YouTube"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#FED7AA] bg-[#FFF0E5] text-[#C2410C] hover:bg-[#EA580C] hover:border-[#EA580C] hover:text-white transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#8FAE91]/50 bg-[#F7F4EA] text-[#343D35] hover:bg-[#C87955] hover:border-[#C87955] hover:text-white transition-colors"
               >
                 <SocialIcon name="youtube" />
               </a>
@@ -133,7 +133,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#DDD6FE] bg-[#F2EAFE] text-[#6D28D9] hover:bg-[#7C3AED] hover:border-[#7C3AED] hover:text-white transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#8FAE91]/50 bg-[#F7F4EA] text-[#343D35] hover:bg-[#C87955] hover:border-[#C87955] hover:text-white transition-colors"
               >
                 <SocialIcon name="linkedin" />
               </a>
@@ -142,7 +142,7 @@ export function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#1E293B] mb-4">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-[#343D35] mb-4">
               Quick Links
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -150,7 +150,7 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-slate-600 hover:text-[#3478DB] transition-colors"
+                    className="text-[#343D35]/85 hover:text-[#773F4A] transition-colors font-medium"
                   >
                     {item.label}
                   </Link>
@@ -161,7 +161,7 @@ export function Footer() {
 
           {/* Product Categories */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#1E293B] mb-4">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-[#343D35] mb-4">
               Product Categories
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -169,7 +169,7 @@ export function Footer() {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="text-slate-600 hover:text-[#059669] transition-colors"
+                    className="text-[#343D35]/85 hover:text-[#773F4A] transition-colors font-medium"
                   >
                     {item.label}
                   </Link>
@@ -180,10 +180,10 @@ export function Footer() {
 
           {/* Contact Information */}
           <div className="col-span-2 sm:col-span-1">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#1E293B] mb-4">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-[#343D35] mb-4">
               Contact Us
             </h3>
-            <ul className="space-y-3.5 text-sm text-slate-600">
+            <ul className="space-y-3.5 text-sm text-[#343D35]/85">
               <li>
                 <a
                   href={getGeneralWhatsAppHref()}
@@ -195,11 +195,11 @@ export function Footer() {
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-2.5 hover:text-[#059669] transition-colors"
+                  className="flex items-start gap-2.5 hover:text-[#773F4A] transition-colors"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#059669] shrink-0 mt-0.5" />
+                  <MessageCircle className="h-4 w-4 text-[#C87955] shrink-0 mt-0.5" />
                   <span>
-                    <strong className="block text-[#1E293B] font-semibold">
+                    <strong className="block text-[#343D35] font-semibold">
                       WhatsApp Enquiry
                     </strong>
                     {whatsappDisplay}
@@ -209,18 +209,18 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${contactSettings.email}`}
-                  className="flex items-start gap-2.5 hover:text-[#3478DB] transition-colors"
+                  className="flex items-start gap-2.5 hover:text-[#773F4A] transition-colors"
                 >
-                  <Mail className="h-4 w-4 text-[#3478DB] shrink-0 mt-0.5" />
+                  <Mail className="h-4 w-4 text-[#773F4A] shrink-0 mt-0.5" />
                   <span>{contactSettings.email}</span>
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 text-[#EA580C] shrink-0 mt-0.5" />
+                <MapPin className="h-4 w-4 text-[#C87955] shrink-0 mt-0.5" />
                 <span>{contactSettings.address}</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Clock className="h-4 w-4 text-[#7C3AED] shrink-0 mt-0.5" />
+                <Clock className="h-4 w-4 text-[#343D35] shrink-0 mt-0.5" />
                 <span>{contactSettings.workingHours}</span>
               </li>
             </ul>
@@ -228,26 +228,26 @@ export function Footer() {
         </div>
 
         {/* Policies & Copyright */}
-        <div className="mt-12 pt-7 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="mt-12 pt-7 border-t border-[#8FAE91]/50 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#343D35]/80">
           <p>
             &copy; 2026 {SITE_CONFIG.brandName}. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-5">
             <Link
               href="/privacy-policy"
-              className="hover:text-[#3478DB] transition-colors"
+              className="hover:text-[#773F4A] transition-colors"
             >
               Privacy Policy
             </Link>
             <Link
               href="/terms-and-conditions"
-              className="hover:text-[#3478DB] transition-colors"
+              className="hover:text-[#773F4A] transition-colors"
             >
               Terms &amp; Conditions
             </Link>
             <Link
               href="/warranty-policy"
-              className="hover:text-[#3478DB] transition-colors"
+              className="hover:text-[#773F4A] transition-colors"
             >
               Return / Warranty Policy
             </Link>

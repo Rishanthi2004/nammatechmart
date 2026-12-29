@@ -146,19 +146,19 @@ export function ProductCatalogue({
   }
 
   return (
-    <div className="bg-[#F8FAFC] min-h-screen pb-16">
+    <div className="bg-[#F7F4EA] min-h-screen pb-16">
       {/* Page Header & Breadcrumb */}
-      <div className="bg-white border-b border-[#DCE6F2]">
+      <div className="bg-white border-b border-[#E8DFD0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
           <nav
             aria-label="Breadcrumb"
             className="flex items-center gap-1.5 text-xs font-medium text-neutral-500 mb-3"
           >
-            <Link href="/" className="hover:text-[#3478DB] transition-colors">
+            <Link href="/" className="hover:text-[#C87955] transition-colors">
               Home
             </Link>
             <ChevronRight className="h-3.5 w-3.5 text-neutral-400" />
-            <span className="text-[#1E293B] font-semibold">
+            <span className="text-[#343D35] font-semibold">
               {breadcrumbLabel}
             </span>
           </nav>
@@ -166,7 +166,7 @@ export function ProductCatalogue({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <RevealOnScroll direction="left" once>
               <div>
-                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#1E293B]">
+                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#343D35]">
                   {title}
                 </h1>
                 <p className="mt-2 max-w-2xl text-sm sm:text-base text-neutral-600">
@@ -177,7 +177,7 @@ export function ProductCatalogue({
             <RevealOnScroll direction="right" delayMs={80} once>
               <div className="text-xs sm:text-sm font-semibold text-neutral-500 shrink-0">
                 Showing{" "}
-                <span className="text-[#1E293B] font-bold">
+                <span className="text-[#343D35] font-bold">
                   {filteredProducts.length}
                 </span>{" "}
                 {filteredProducts.length === 1 ? "product" : "products"}
@@ -208,7 +208,7 @@ export function ProductCatalogue({
           <div className="lg:col-span-9 space-y-5">
             {/* Search & Sort Toolbar */}
             <RevealOnScroll direction="right" once>
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 rounded-2xl border border-[#DCE6F2] bg-white p-3.5 sm:p-4 shadow-xs">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 rounded-2xl border border-[#E8DFD0] bg-white p-3.5 sm:p-4 shadow-xs">
               <div className="flex-1">
                 <SearchBar
                   value={filters.search}
@@ -222,9 +222,9 @@ export function ProductCatalogue({
                 <button
                   type="button"
                   onClick={() => setMobileFiltersOpen(true)}
-                  className="lg:hidden inline-flex items-center gap-2 h-10 rounded-lg border border-[#DCE6F2] bg-[#F8FAFC] px-3.5 text-xs font-bold text-[#1E293B] hover:border-[#3478DB]"
+                  className="lg:hidden inline-flex items-center gap-2 h-10 rounded-lg border border-[#E8DFD0] bg-[#F7F4EA] px-3.5 text-xs font-bold text-[#343D35] hover:border-[#C87955]"
                 >
-                  <SlidersHorizontal className="h-4 w-4 text-[#3478DB]" />
+                  <SlidersHorizontal className="h-4 w-4 text-[#C87955]" />
                   <span>Filters</span>
                 </button>
 
@@ -241,7 +241,7 @@ export function ProductCatalogue({
                     onChange={(e) =>
                       handleFilterChange("sort", e.target.value as SortOption)
                     }
-                    className="w-full sm:w-auto h-10 rounded-lg border border-[#DCE6F2] bg-[#F8FAFC] px-3 text-xs sm:text-sm font-semibold text-[#1E293B] focus:border-[#3478DB] focus:bg-white focus:outline-none cursor-pointer"
+                    className="w-full sm:w-auto h-10 rounded-lg border border-[#E8DFD0] bg-[#F7F4EA] px-3 text-xs sm:text-sm font-semibold text-[#343D35] focus:border-[#C87955] focus:bg-white focus:outline-none cursor-pointer"
                   >
                     <option value="latest">Latest Products</option>
                     <option value="name-asc">Name A–Z</option>
@@ -265,7 +265,7 @@ export function ProductCatalogue({
                         chip.key === "search" ? "" : "All"
                       )
                     }
-                    className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#DCE6F2] px-3 py-1 text-xs font-semibold text-[#1E293B] hover:border-[#3478DB] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#E8DFD0] px-3 py-1 text-xs font-semibold text-[#343D35] hover:border-[#C87955] transition-colors cursor-pointer"
                   >
                     <span className="text-neutral-400">{chip.label}:</span>
                     <span>{chip.value}</span>
@@ -275,7 +275,7 @@ export function ProductCatalogue({
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="text-xs font-bold text-[#3478DB] hover:underline px-2 py-1 cursor-pointer"
+                  className="text-xs font-bold text-[#C87955] hover:underline px-2 py-1 cursor-pointer"
                 >
                   Clear all
                 </button>

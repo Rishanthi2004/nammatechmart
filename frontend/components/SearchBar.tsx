@@ -56,28 +56,28 @@ export function SearchBar({
       role="search"
       className={`relative flex items-center w-full ${className}`}
     >
-      <Search className="pointer-events-none absolute left-3.5 h-4 w-4 text-neutral-400" />
+      <Search className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#8FAE91]" />
       <input
         type="search"
         value={query}
         onChange={(e) => updateQuery(e.target.value)}
         placeholder={placeholder}
         aria-label="Search products"
-        className="w-full h-10 rounded-lg border border-[#DCE6F2] bg-[#F8FAFC] pl-10 pr-20 text-sm text-[#1E293B] placeholder:text-slate-400 transition-colors focus:border-[#3478DB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3478DB]/20"
+        className="w-full h-10 rounded-lg border border-[#E8DFD0] bg-white pl-10 pr-20 text-sm text-[#343D35] placeholder:text-[#343D35]/45 transition-colors focus:border-[#8FAE91] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8FAE91]/30"
       />
       {query && (
         <button
           type="button"
           onClick={() => updateQuery("")}
           aria-label="Clear search"
-          className="absolute right-14 p-1 text-slate-400 hover:text-[#1E293B] transition-colors"
+          className="absolute right-14 p-1 text-[#343D35]/50 hover:text-[#343D35] transition-colors"
         >
           <X className="h-3.5 w-3.5" />
         </button>
       )}
       <button
         type="submit"
-        className="absolute right-1.5 h-7 px-3 rounded-md bg-[#3478DB] text-white text-xs font-semibold hover:bg-[#2663BE] transition-colors cursor-pointer"
+        className="absolute right-1.5 h-7 px-3 rounded-md bg-[#C87955] text-white text-xs font-semibold hover:bg-[#B36744] transition-colors cursor-pointer"
       >
         Search
       </button>
