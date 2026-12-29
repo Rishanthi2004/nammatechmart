@@ -2,7 +2,7 @@ import { ProductGrid } from "./ProductGrid";
 
 export function CatalogueSkeleton() {
   return (
-    <div className="bg-[#F8F8F8] min-h-screen pb-16">
+    <div className="bg-[#F8FAFC] min-h-screen pb-16">
       <div className="bg-white border-b border-neutral-200/80">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-3 animate-pulse">
           <div className="h-3 w-32 rounded bg-neutral-200" />

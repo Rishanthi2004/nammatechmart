@@ -19,17 +19,17 @@ export function AdminPanelShell({ children }: { children: React.ReactNode }) {
 
   if (isDemoLoggedOut) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F8F8F8] text-sm font-semibold text-neutral-500">
+      <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] text-sm font-semibold text-neutral-500">
         Redirecting to Admin Login...
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex bg-[#F8F8F8] text-[#252525]">
+    <div className="min-h-screen flex bg-[#F8FAFC] text-[#1E293B]">
       <Suspense
         fallback={
-          <aside className="hidden lg:block w-56 shrink-0 bg-[#252525]" />
+          <aside className="hidden lg:block w-56 shrink-0 bg-[#1E293B]" />
         }
       >
         <AdminSidebar

@@ -18,16 +18,16 @@ export function LiveOfferPicksSection() {
     <section className="pt-2">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
-          <span className="text-xs font-bold uppercase tracking-widest text-[#F29935]">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#2563EB]">
             Highlighted Hardware
           </span>
-          <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#252525]">
+          <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E293B]">
             Top Offer Picks
           </h2>
         </div>
         <Link
           href="/products"
-          className="inline-flex items-center gap-1.5 text-sm font-bold text-[#252525] hover:text-[#F29935] transition-colors self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1E293B] hover:text-[#2563EB] transition-colors self-start sm:self-auto"
         >
           <span>View All Products</span>
           <ArrowRight className="h-4 w-4" />

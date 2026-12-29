@@ -2,20 +2,20 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #252525;
-  --brand-orange: #f29935;
-  --brand-orange-hover: #df8520;
-  --brand-charcoal: #252525;
-  --brand-surface: #f8f8f8;
+  --foreground: #1e293b;
+  --brand-orange: #2563eb;
+  --brand-orange-hover: #1d4ed8;
+  --brand-charcoal: #1e293b;
+  --brand-surface: #f8fafc;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-brand-orange: #f29935;
-  --color-brand-orange-dark: #df8520;
-  --color-brand-charcoal: #252525;
-  --color-brand-surface: #f8f8f8;
+  --color-brand-orange: #2563eb;
+  --color-brand-orange-dark: #1d4ed8;
+  --color-brand-charcoal: #1e293b;
+  --color-brand-surface: #f8fafc;
   --font-sans: "Inter", "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
@@ -34,52 +34,137 @@ body {
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(18px) scale(0.98);
+    filter: blur(4px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
   }
 }
 
 @keyframes floatGentle {
   0%,
   100% {
-    transform: translateY(0px);
+    transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translateY(-6px);
+    transform: translate3d(0, -10px, 0) scale(1.03);
+  }
+}
+
+@keyframes auroraDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(-24px, 16px, 0) scale(1.12);
+    opacity: 1;
   }
 }
 
 @keyframes cardPopIn {
-  from {
+  0% {
     opacity: 0;
-    transform: translateY(10px) scale(0.97);
+    transform: translateY(14px) scale(0.96);
+    filter: blur(4px);
   }
-  to {
+  100% {
     opacity: 1;
     transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes wordSpringReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
   }
 }
 
 .animate-fade-up {
-  animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-float-gentle {
-  animation: floatGentle 5s ease-in-out infinite;
+  animation: floatGentle 6s ease-in-out infinite;
+}
+
+.animate-aurora {
+  animation: auroraDrift 9s ease-in-out infinite;
 }
 
 .animate-card-pop {
-  animation: cardPopIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: cardPopIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-word-spring {
+  animation: wordSpringReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.text-gradient-flow {
+  background: linear-gradient(120deg, #2563eb 0%, #0ea5e9 50%, #1d4ed8 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientFlow 5s ease infinite;
+}
+
+/* Specular diagonal glass light sweep on card image hover */
+.group:hover .shine-sweep,
+.shine-sweep-host:hover .shine-sweep {
+  transform: translateX(220%) skewX(-20deg);
+}
+
+.shine-sweep {
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.34) 50%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-20deg);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 10;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up,
   .animate-float-gentle,
-  .animate-card-pop {
+  .animate-aurora,
+  .animate-card-pop,
+  .animate-word-spring,
+  .text-gradient-flow,
+  .shine-sweep {
     animation: none !important;
+    transition: none !important;
   }
 }
 

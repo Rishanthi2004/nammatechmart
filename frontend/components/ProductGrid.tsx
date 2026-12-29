@@ -57,11 +57,11 @@ export function ProductGrid({
 
   if (products.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-neutral-300 bg-[#F8F8F8] px-6 py-12 sm:py-16 text-center">
-        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#F29935]/15 text-[#F29935] mb-4">
+      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-neutral-300 bg-[#F8FAFC] px-6 py-12 sm:py-16 text-center">
+        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#2563EB]/15 text-[#2563EB] mb-4">
           <SearchX className="h-7 w-7" />
         </div>
-        <h3 className="text-lg font-bold text-[#252525]">
+        <h3 className="text-lg font-bold text-[#1E293B]">
           No Matching Products Found
         </h3>
         <p className="mt-1.5 max-w-md text-sm text-neutral-600">
@@ -72,7 +72,7 @@ export function ProductGrid({
           <button
             type="button"
             onClick={onResetFilters}
-            className="mt-5 inline-flex items-center justify-center rounded-lg bg-[#252525] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#F29935] transition-colors cursor-pointer"
+            className="mt-5 inline-flex items-center justify-center rounded-lg bg-[#1E293B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#2563EB] transition-colors cursor-pointer"
           >
             Reset All Filters
           </button>

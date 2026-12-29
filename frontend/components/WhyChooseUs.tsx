@@ -8,9 +8,9 @@ const FEATURES = [
     title: "Quality Checked Products",
     description: "Every device is tested by technicians before listing.",
     bgImage: "/images/prod-dell-latitude.jpg",
-    overlay: "from-[#FFF3E0]/92 via-[#FFE0B2]/78 to-[#F29935]/35",
-    borderClass: "border-[#F29935]/40 hover:border-[#F29935]",
-    iconClass: "bg-[#F29935] text-white",
+    overlay: "from-[#E0F2FE]/92 via-[#BAE6FD]/78 to-[#2563EB]/35",
+    borderClass: "border-[#2563EB]/40 hover:border-[#2563EB]",
+    iconClass: "bg-[#2563EB] text-white",
   },
   {
     icon: Layers,
@@ -43,14 +43,14 @@ const FEATURES = [
 
 export function WhyChooseUs() {
   return (
-    <section className="relative overflow-hidden py-8 sm:py-16 bg-gradient-to-b from-white via-[#F8F8F8] to-[#FFF6EB] border-y border-neutral-200/80">
+    <section className="relative overflow-hidden py-8 sm:py-16 bg-gradient-to-b from-white via-[#F8FAFC] to-[#EFF6FF] border-y border-neutral-200/80">
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealOnScroll>
           <div className="text-center max-w-xl mx-auto mb-6 sm:mb-11">
-            <span className="inline-block rounded-full bg-[#F29935] px-3 py-0.5 text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-white">
+            <span className="inline-block rounded-full bg-[#2563EB] px-3 py-0.5 text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-white">
               Our Promise
             </span>
-            <h2 className="mt-1.5 sm:mt-2 text-xl sm:text-3xl font-black uppercase tracking-tight text-[#252525]">
+            <h2 className="mt-1.5 sm:mt-2 text-xl sm:text-3xl font-black uppercase tracking-tight text-[#1E293B]">
               Why Choose Us?
             </h2>
           </div>
@@ -63,8 +63,9 @@ export function WhyChooseUs() {
               <RevealOnScroll key={feature.title} delayMs={index * 35}>
                 <InteractiveCard className="h-full rounded-2xl" maxTilt={5}>
                   <div
-                    className={`group relative h-full min-h-[155px] sm:min-h-[215px] overflow-hidden rounded-2xl border-2 bg-white p-3.5 sm:p-6 flex flex-col justify-between shadow-sm transition-all duration-300 hover:shadow-[0_18px_36px_rgba(37,37,37,0.1)] ${feature.borderClass}`}
+                    className={`group relative h-full min-h-[155px] sm:min-h-[215px] overflow-hidden rounded-2xl border-2 bg-white p-3.5 sm:p-6 flex flex-col justify-between shadow-sm transition-all duration-300 hover:shadow-[0_20px_40px_rgba(30,41,59,0.12)] ${feature.borderClass}`}
                   >
+                    <span aria-hidden="true" className="shine-sweep" />
                     {/* Crisp Bright Background Image */}
                     <Image
                       src={feature.bgImage}
@@ -85,7 +86,7 @@ export function WhyChooseUs() {
                       >
                         <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                       </div>
-                      <h3 className="text-xs sm:text-lg font-black text-[#252525] leading-snug">
+                      <h3 className="text-xs sm:text-lg font-black text-[#1E293B] leading-snug">
                         {feature.title}
                       </h3>
                       <p className="hidden sm:block mt-2 text-xs sm:text-sm font-semibold leading-relaxed text-neutral-700">

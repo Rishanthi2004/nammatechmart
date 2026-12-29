@@ -13,17 +13,17 @@ export function AnnouncementBar() {
   } = useStorefront();
 
   return (
-    <div className="bg-[#252525] text-white text-xs sm:text-[13px] border-b border-white/10">
+    <div className="bg-[#1E293B] text-white text-xs sm:text-[13px] border-b border-white/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 truncate">
           <Link
             href="/offers"
-            className="inline-flex items-center gap-1 rounded-full bg-[#F29935] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white shrink-0 hover:bg-[#df8520] transition-colors"
+            className="inline-flex items-center gap-1 rounded-full bg-[#2563EB] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white shrink-0 hover:bg-[#1D4ED8] transition-colors"
           >
             <Flame className="h-3 w-3" />
             <span>Offers Live</span>
           </Link>
-          <ShieldCheck className="hidden sm:block h-3.5 w-3.5 text-[#F29935] shrink-0" />
+          <ShieldCheck className="hidden sm:block h-3.5 w-3.5 text-[#2563EB] shrink-0" />
           <p className="truncate text-white/95 font-semibold">
             {contactSettings.announcementText}
           </p>
@@ -31,7 +31,7 @@ export function AnnouncementBar() {
         <div className="hidden md:flex items-center gap-4 shrink-0 text-white/80">
           <Link
             href="/offers"
-            className="text-xs font-extrabold uppercase tracking-wide text-amber-300 hover:text-white transition-colors"
+            className="text-xs font-extrabold uppercase tracking-wide text-sky-300 hover:text-white transition-colors"
           >
             View Deals &rarr;
           </Link>
@@ -46,7 +46,7 @@ export function AnnouncementBar() {
             }
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-[#F29935] hover:text-[#ffad4d] font-bold transition-colors"
+            className="inline-flex items-center gap-1.5 text-[#2563EB] hover:text-[#60A5FA] font-bold transition-colors"
           >
             <MessageCircle className="h-3.5 w-3.5" />
             <span>WhatsApp: {whatsappDisplay}</span>

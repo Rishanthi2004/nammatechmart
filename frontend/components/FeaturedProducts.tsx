@@ -23,15 +23,15 @@ export function FeaturedProducts() {
   }, [activeCondition, products]);
 
   return (
-    <section className="py-8 sm:py-14 bg-[#F8F8F8] border-y border-neutral-200/70">
+    <section className="py-8 sm:py-14 bg-[#F8FAFC] border-y border-neutral-200/70">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealOnScroll>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-4 mb-5 sm:mb-9">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#F29935]">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#2563EB]">
                 Top Hardware
               </span>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#252525]">
+              <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E293B]">
                 Featured Products
               </h2>
             </div>
@@ -54,8 +54,8 @@ export function FeaturedProducts() {
                       onClick={() => setActiveCondition(tab)}
                       className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                         isActive
-                          ? "bg-[#F29935] text-white shadow-sm"
-                          : "text-neutral-600 hover:text-[#252525] hover:bg-[#F8F8F8]"
+                          ? "bg-[#2563EB] text-white shadow-sm"
+                          : "text-neutral-600 hover:text-[#1E293B] hover:bg-[#F8FAFC]"
                       }`}
                     >
                       {tab}
@@ -66,7 +66,7 @@ export function FeaturedProducts() {
 
               <Link
                 href="/products"
-                className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#252525] hover:text-[#F29935] transition-colors"
+                className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#1E293B] hover:text-[#2563EB] transition-colors"
               >
                 <span>View All</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

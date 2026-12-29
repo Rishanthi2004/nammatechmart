@@ -30,7 +30,7 @@ export function ProductGallery({
   return (
     <div className="space-y-3.5">
       {/* Main Preview Stage */}
-      <div className="relative overflow-hidden rounded-2xl border border-neutral-200 bg-[#F8F8F8] shadow-xs">
+      <div className="relative overflow-hidden rounded-2xl border border-neutral-200 bg-[#F8FAFC] shadow-xs">
         <div className="relative aspect-[4/3] w-full">
           <Image
             src={safeImages[activeIndex]}
@@ -46,9 +46,9 @@ export function ProductGallery({
         <span
           className={`absolute top-4 left-4 rounded-md px-3 py-1 text-xs font-bold uppercase tracking-wide text-white shadow-sm ${
             condition === "New"
-              ? "bg-[#252525]"
+              ? "bg-[#1E293B]"
               : condition === "Refurbished"
-              ? "bg-[#F29935]"
+              ? "bg-[#2563EB]"
               : "bg-neutral-700"
           }`}
         >
@@ -61,7 +61,7 @@ export function ProductGallery({
               type="button"
               onClick={handlePrev}
               aria-label="Previous product image"
-              className="absolute left-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#252525] shadow-md hover:bg-[#F29935] hover:text-white transition-colors cursor-pointer"
+              className="absolute left-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#1E293B] shadow-md hover:bg-[#2563EB] hover:text-white transition-colors cursor-pointer"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -69,7 +69,7 @@ export function ProductGallery({
               type="button"
               onClick={handleNext}
               aria-label="Next product image"
-              className="absolute right-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#252525] shadow-md hover:bg-[#F29935] hover:text-white transition-colors cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#1E293B] shadow-md hover:bg-[#2563EB] hover:text-white transition-colors cursor-pointer"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -88,9 +88,9 @@ export function ProductGallery({
                 type="button"
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`Select image ${idx + 1}`}
-                className={`relative aspect-[4/3] overflow-hidden rounded-xl border-2 bg-[#F8F8F8] transition-all cursor-pointer ${
+                className={`relative aspect-[4/3] overflow-hidden rounded-xl border-2 bg-[#F8FAFC] transition-all cursor-pointer ${
                   isSelected
-                    ? "border-[#F29935] ring-2 ring-[#F29935]/20"
+                    ? "border-[#2563EB] ring-2 ring-[#2563EB]/20"
                     : "border-neutral-200 hover:border-neutral-400 opacity-80 hover:opacity-100"
                 }`}
               >

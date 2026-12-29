@@ -14,7 +14,7 @@ export function EditProductClient() {
   if (!product) {
     return (
       <div className="rounded-2xl border border-neutral-200 bg-white p-10 text-center space-y-3">
-        <h1 className="text-xl font-extrabold text-[#252525]">
+        <h1 className="text-xl font-extrabold text-[#1E293B]">
           Product Not Found
         </h1>
         <p className="text-sm text-neutral-500">
@@ -22,7 +22,7 @@ export function EditProductClient() {
         </p>
         <Link
           href="/admin/products"
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#252525] px-4 py-2 text-xs font-bold text-white hover:bg-[#F29935]"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#1E293B] px-4 py-2 text-xs font-bold text-white hover:bg-[#2563EB]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to Products</span>

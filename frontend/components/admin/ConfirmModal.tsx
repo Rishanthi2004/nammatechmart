@@ -43,14 +43,14 @@ export function ConfirmModal({
               className={`flex h-10 w-10 items-center justify-center rounded-xl shrink-0 ${
                 tone === "danger"
                   ? "bg-red-50 text-red-600"
-                  : "bg-[#F29935]/15 text-[#F29935]"
+                  : "bg-[#2563EB]/15 text-[#2563EB]"
               }`}
             >
               <AlertTriangle className="h-5 w-5" />
             </div>
             <h3
               id="confirm-modal-title"
-              className="text-base font-extrabold text-[#252525]"
+              className="text-base font-extrabold text-[#1E293B]"
             >
               {title}
             </h3>
@@ -59,7 +59,7 @@ export function ConfirmModal({
             type="button"
             onClick={onCancel}
             aria-label="Close modal"
-            className="rounded-lg p-1 text-neutral-400 hover:bg-neutral-100 hover:text-[#252525] cursor-pointer"
+            className="rounded-lg p-1 text-neutral-400 hover:bg-neutral-100 hover:text-[#1E293B] cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -73,7 +73,7 @@ export function ConfirmModal({
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-xl border border-neutral-200 bg-white px-4 py-2 text-xs sm:text-sm font-bold text-[#252525] hover:bg-neutral-50 transition-colors cursor-pointer"
+            className="rounded-xl border border-neutral-200 bg-white px-4 py-2 text-xs sm:text-sm font-bold text-[#1E293B] hover:bg-neutral-50 transition-colors cursor-pointer"
           >
             {cancelLabel}
           </button>
@@ -83,7 +83,7 @@ export function ConfirmModal({
             className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-sm transition-colors cursor-pointer ${
               tone === "danger"
                 ? "bg-red-600 hover:bg-red-700"
-                : "bg-[#F29935] hover:bg-[#df8520]"
+                : "bg-[#2563EB] hover:bg-[#1D4ED8]"
             }`}
           >
             {confirmLabel}

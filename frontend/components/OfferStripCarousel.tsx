@@ -28,17 +28,17 @@ function getThemeOverlay(theme: StripOffer["colorTheme"]) {
         accentText: "text-amber-300",
         badgeBg: "bg-white text-[#6b21a8]",
         ctaBtn:
-          "bg-amber-300 text-[#252525] hover:bg-white hover:text-[#6b21a8]",
+          "bg-amber-300 text-[#1E293B] hover:bg-white hover:text-[#6b21a8]",
       };
     case "amber":
     default:
       return {
         gradient:
-          "from-[#c25e00]/95 via-[#e07a16]/90 to-[#252525]/95",
-        accentText: "text-[#FFE082]",
-        badgeBg: "bg-white text-[#d97706]",
+          "from-[#1E3A8A]/95 via-[#2563EB]/90 to-[#1E293B]/95",
+        accentText: "text-[#7DD3FC]",
+        badgeBg: "bg-white text-[#1D4ED8]",
         ctaBtn:
-          "bg-white text-[#252525] hover:bg-[#252525] hover:text-white",
+          "bg-white text-[#1E293B] hover:bg-[#1E293B] hover:text-white",
       };
   }
 }
@@ -79,7 +79,7 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
       onFocusCapture={() => setIsPaused(true)}
       onBlurCapture={() => setIsPaused(false)}
     >
-      <div className="relative overflow-hidden rounded-2xl border-2 border-[#F29935]/70 shadow-[0_14px_32px_rgba(242,153,53,0.18)]">
+      <div className="relative overflow-hidden rounded-2xl border-2 border-[#2563EB]/70 shadow-[0_14px_32px_rgba(37,99,235,0.2)]">
         {/* Full-Bleed Background Image */}
         <Image
           src={current.bgImage}
@@ -106,7 +106,7 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
             type="button"
             onClick={handlePrev}
             aria-label="Previous partner offer"
-            className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white hover:text-[#252525] active:scale-95 transition-all shrink-0 cursor-pointer"
+            className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white hover:text-[#1E293B] active:scale-95 transition-all shrink-0 cursor-pointer"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -183,7 +183,7 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
             type="button"
             onClick={handleNext}
             aria-label="Next partner offer"
-            className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white hover:text-[#252525] active:scale-95 transition-all shrink-0 cursor-pointer"
+            className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white hover:text-[#1E293B] active:scale-95 transition-all shrink-0 cursor-pointer"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
@@ -202,7 +202,7 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
               aria-label={`View offer ${idx + 1}: ${offer.tag}`}
               className={`h-2.5 rounded-full transition-all cursor-pointer ${
                 isCurrent
-                  ? "w-7 bg-[#F29935]"
+                  ? "w-7 bg-[#2563EB]"
                   : "w-2.5 bg-neutral-300 hover:bg-neutral-400"
               }`}
             />

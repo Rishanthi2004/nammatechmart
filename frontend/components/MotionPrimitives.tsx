@@ -36,11 +36,14 @@ export function RevealOnScroll({
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: visible ? `${delayMs}ms` : "0ms" }}
-      className={`transition-all duration-350 ease-out will-change-transform ${
+      style={{
+        transitionDelay: visible ? `${delayMs}ms` : "0ms",
+        transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+      }}
+      className={`transition-[opacity,transform,filter] duration-500 will-change-transform ${
         visible
-          ? "opacity-100 translate-y-0 scale-100"
-          : "opacity-0 translate-y-5 scale-[0.96]"
+          ? "opacity-100 translate-y-0 scale-100 blur-0"
+          : "opacity-0 translate-y-5 scale-[0.96] blur-[4px]"
       } ${className}`}
     >
       {children}
@@ -58,12 +61,12 @@ interface InteractiveCardProps {
 export function InteractiveCard({
   children,
   className = "",
-  glowColor = "rgba(242, 153, 53, 0.18)",
+  glowColor = "rgba(37, 99, 235, 0.2)",
   maxTilt = 5,
 }: InteractiveCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [transform, setTransform] = useState(
-    "perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)"
+    "perspective(1000px) rotateX(0deg) rotateY(0deg) translate3d(0px, 0px, 0px) scale3d(1, 1, 1)"
   );
   const [glow, setGlow] = useState({ x: 50, y: 50, opacity: 0 });
 
@@ -80,9 +83,9 @@ export function InteractiveCard({
     const rotateX = (0.5 - relY) * (maxTilt * 2);
 
     setTransform(
-      `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(
+      `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(
         2
-      )}deg) scale3d(1.02, 1.02, 1.02)`
+      )}deg) translate3d(0px, -4px, 0px) scale3d(1.02, 1.02, 1.02)`
     );
     setGlow({
       x: Math.round(relX * 100),
@@ -93,7 +96,7 @@ export function InteractiveCard({
 
   const handlePointerLeave = () => {
     setTransform(
-      "perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)"
+      "perspective(1000px) rotateX(0deg) rotateY(0deg) translate3d(0px, 0px, 0px) scale3d(1, 1, 1)"
     );
     setGlow((prev) => ({ ...prev, opacity: 0 }));
   };
@@ -103,17 +106,20 @@ export function InteractiveCard({
       ref={cardRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      style={{ transform }}
-      className={`relative transition-transform duration-150 ease-out will-change-transform active:scale-[0.98] ${className}`}
+      style={{
+        transform,
+        transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+      }}
+      className={`relative transition-transform duration-300 will-change-transform active:scale-[0.98] ${className}`}
     >
-      {/* Cursor-following spotlight sheen */}
+      {/* Cursor-following spotlight aura */}
       <div
         aria-hidden="true"
         style={{
           opacity: glow.opacity,
-          background: `radial-gradient(280px circle at ${glow.x}% ${glow.y}%, ${glowColor}, transparent 70%)`,
+          background: `radial-gradient(320px circle at ${glow.x}% ${glow.y}%, ${glowColor}, transparent 70%)`,
         }}
-        className="pointer-events-none absolute inset-0 z-20 rounded-[inherit] transition-opacity duration-200"
+        className="pointer-events-none absolute inset-0 z-20 rounded-[inherit] transition-opacity duration-300"
       />
       {children}
     </div>

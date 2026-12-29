@@ -20,7 +20,7 @@ export function AdminTopbar({ onOpenMobileMenu }: AdminTopbarProps) {
             type="button"
             onClick={onOpenMobileMenu}
             aria-label="Open admin menu"
-            className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl border border-neutral-200 text-[#252525] hover:bg-[#F8F8F8]"
+            className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl border border-neutral-200 text-[#1E293B] hover:bg-[#F8FAFC]"
           >
             <Menu className="h-5 w-5" />
           </button>
@@ -37,7 +37,7 @@ export function AdminTopbar({ onOpenMobileMenu }: AdminTopbarProps) {
         <div className="flex items-center gap-2.5 sm:gap-3">
           <Link
             href="/admin/products/add"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#F29935] px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#df8520] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#1D4ED8] transition-colors"
           >
             <Plus className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Add Product</span>
@@ -48,18 +48,18 @@ export function AdminTopbar({ onOpenMobileMenu }: AdminTopbarProps) {
             href="/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-200 bg-[#F8F8F8] px-3 py-2 text-xs font-bold text-[#252525] hover:border-[#252525] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3 py-2 text-xs font-bold text-[#1E293B] hover:border-[#1E293B] transition-colors"
           >
             <span className="hidden sm:inline">Storefront</span>
-            <ExternalLink className="h-3.5 w-3.5 text-[#F29935]" />
+            <ExternalLink className="h-3.5 w-3.5 text-[#2563EB]" />
           </Link>
 
           <div className="hidden md:flex items-center gap-2.5 pl-2 border-l border-neutral-200">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#252525] text-xs font-extrabold text-[#F29935]">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1E293B] text-xs font-extrabold text-[#2563EB]">
               {currentAdminName.slice(0, 2).toUpperCase()}
             </div>
             <div className="text-right leading-tight">
-              <p className="text-xs font-bold text-[#252525]">
+              <p className="text-xs font-bold text-[#1E293B]">
                 {currentAdminName}
               </p>
               <p className="text-[10px] text-neutral-500">

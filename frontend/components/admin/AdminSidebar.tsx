@@ -61,7 +61,7 @@ export function AdminSidebar({ mobileOpen, onCloseMobile }: AdminSidebarProps) {
   };
 
   const navContent = (
-    <div className="flex h-full flex-col bg-[#252525] text-neutral-200">
+    <div className="flex h-full flex-col bg-[#1E293B] text-neutral-200">
       {/* Brand Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
         <Link
@@ -88,7 +88,7 @@ export function AdminSidebar({ mobileOpen, onCloseMobile }: AdminSidebarProps) {
       </div>
 
       <div className="px-4 pt-3 pb-1.5">
-        <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#F29935]">
+        <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#2563EB]">
           Admin Console
         </span>
       </div>
@@ -111,7 +111,7 @@ export function AdminSidebar({ mobileOpen, onCloseMobile }: AdminSidebarProps) {
               onClick={onCloseMobile}
               className={`group flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all ${
                 isActive
-                  ? "bg-[#F29935] text-white shadow-sm shadow-[#F29935]/20"
+                  ? "bg-[#2563EB] text-white shadow-sm shadow-[#2563EB]/20"
                   : "text-neutral-300 hover:bg-white/10 hover:text-white"
               }`}
             >
@@ -119,7 +119,7 @@ export function AdminSidebar({ mobileOpen, onCloseMobile }: AdminSidebarProps) {
                 className={`h-4 w-4 shrink-0 ${
                   isActive
                     ? "text-white"
-                    : "text-neutral-400 group-hover:text-[#F29935]"
+                    : "text-neutral-400 group-hover:text-[#2563EB]"
                 }`}
               />
               <span className="truncate">{item.label}</span>
@@ -145,7 +145,7 @@ export function AdminSidebar({ mobileOpen, onCloseMobile }: AdminSidebarProps) {
   return (
     <>
       {/* Desktop Fixed Charcoal Sidebar */}
-      <aside className="hidden lg:block w-56 shrink-0 border-r border-neutral-200 bg-[#252525]">
+      <aside className="hidden lg:block w-56 shrink-0 border-r border-neutral-200 bg-[#1E293B]">
         <div className="sticky top-0 h-screen">{navContent}</div>
       </aside>
 
