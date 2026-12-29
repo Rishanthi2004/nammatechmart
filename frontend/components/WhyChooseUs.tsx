@@ -5,8 +5,8 @@ import { InteractiveCard, RevealOnScroll } from "./MotionPrimitives";
 const FEATURES = [
   {
     icon: ShieldCheck,
-    title: "Quality Checked Products",
-    description: "Every device is tested by technicians before listing.",
+    title: "Quality Checked",
+    tagline: "Technician tested",
     bgImage: "/images/prod-dell-latitude.jpg",
     overlay: "from-white/95 via-[#F8FAFC]/88 to-[#E2E8F0]/72",
     borderClass: "border-slate-200 hover:border-[#3B6486]/60",
@@ -14,8 +14,8 @@ const FEATURES = [
   },
   {
     icon: Layers,
-    title: "New & Refurbished Options",
-    description: "Factory-new, certified refurbished & pre-owned hardware.",
+    title: "New & Refurbished",
+    tagline: "All budget options",
     bgImage: "/images/refurbished-laptops.jpg",
     overlay: "from-white/95 via-[#F1F5F9]/88 to-[#E2E8F0]/72",
     borderClass: "border-slate-200 hover:border-[#3B6486]/60",
@@ -23,8 +23,8 @@ const FEATURES = [
   },
   {
     icon: FileCheck2,
-    title: "Transparent Product Info",
-    description: "Exact specs, condition grade & warranty listed clearly.",
+    title: "Transparent Specs",
+    tagline: "Grade & warranty",
     bgImage: "/images/prod-monitor.jpg",
     overlay: "from-white/95 via-[#F8FAFC]/88 to-[#E2E8F0]/72",
     borderClass: "border-slate-200 hover:border-[#3B6486]/60",
@@ -32,8 +32,8 @@ const FEATURES = [
   },
   {
     icon: MessageCircle,
-    title: "Direct WhatsApp Support",
-    description: "Fast answers & live stock photos from our team.",
+    title: "WhatsApp Support",
+    tagline: "Direct quick reply",
     bgImage: "/images/prod-keyboard-mouse.jpg",
     overlay: "from-white/95 via-[#F1F5F9]/88 to-[#E2E8F0]/72",
     borderClass: "border-slate-200 hover:border-[#3B6486]/60",
@@ -60,21 +60,19 @@ export function WhyChooseUs() {
           {FEATURES.map((feature, index) => {
             const Icon = feature.icon;
             return (
-              <RevealOnScroll key={feature.title} delayMs={index * 35}>
-                <InteractiveCard className="h-full rounded-2xl" maxTilt={5}>
+              <RevealOnScroll key={feature.title} delayMs={index * 80}>
+                <InteractiveCard className="h-full rounded-2xl" maxTilt={6}>
                   <div
-                    className={`group relative h-full min-h-[155px] sm:min-h-[215px] overflow-hidden rounded-2xl border-2 bg-white p-3.5 sm:p-6 flex flex-col justify-between shadow-sm transition-all duration-300 hover:shadow-[0_20px_40px_rgba(30,41,59,0.12)] ${feature.borderClass}`}
+                    className={`group relative h-full min-h-[135px] sm:min-h-[175px] overflow-hidden rounded-2xl border bg-white p-3.5 sm:p-6 flex flex-col justify-between shadow-sm transition-all duration-300 hover:shadow-[0_20px_40px_rgba(30,41,59,0.12)] ${feature.borderClass}`}
                   >
                     <span aria-hidden="true" className="shine-sweep" />
-                    {/* Crisp Bright Background Image */}
                     <Image
                       src={feature.bgImage}
                       alt={feature.title}
                       fill
                       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
-                      className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-110"
+                      className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-112"
                     />
-                    {/* Bright Luminous Colour Wash */}
                     <div
                       aria-hidden="true"
                       className={`absolute inset-0 bg-gradient-to-br ${feature.overlay} transition-opacity duration-300`}
@@ -82,15 +80,15 @@ export function WhyChooseUs() {
 
                     <div className="relative z-10">
                       <div
-                        className={`flex h-9 w-9 sm:h-12 sm:w-12 items-center justify-center rounded-xl shadow-md mb-2.5 sm:mb-4 transition-transform duration-300 group-hover:scale-110 ${feature.iconClass}`}
+                        className={`flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl shadow-md mb-2.5 sm:mb-4 transition-all duration-300 group-hover:scale-115 group-hover:-rotate-6 ${feature.iconClass}`}
                       >
                         <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                       </div>
-                      <h3 className="text-xs sm:text-lg font-black text-[#1E293B] leading-snug">
+                      <h3 className="text-xs sm:text-base font-black text-[#1E293B] leading-snug">
                         {feature.title}
                       </h3>
-                      <p className="hidden sm:block mt-2 text-xs sm:text-sm font-semibold leading-relaxed text-neutral-700">
-                        {feature.description}
+                      <p className="mt-1 text-[11px] sm:text-xs font-semibold text-neutral-600">
+                        {feature.tagline}
                       </p>
                     </div>
                   </div>

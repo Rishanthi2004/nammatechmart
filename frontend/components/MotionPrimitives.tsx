@@ -26,7 +26,7 @@ export function RevealOnScroll({
           setVisible(entry.isIntersecting);
         }
       },
-      { threshold: 0.05, rootMargin: "0px 0px -16px 0px" }
+      { threshold: 0.04, rootMargin: "0px 0px -12px 0px" }
     );
 
     observer.observe(el);
@@ -40,10 +40,10 @@ export function RevealOnScroll({
         transitionDelay: visible ? `${delayMs}ms` : "0ms",
         transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
       }}
-      className={`transition-[opacity,transform,filter] duration-500 will-change-transform ${
+      className={`transition-[opacity,transform,filter] duration-600 will-change-transform ${
         visible
           ? "opacity-100 translate-y-0 scale-100 blur-0"
-          : "opacity-0 translate-y-5 scale-[0.96] blur-[4px]"
+          : "opacity-0 translate-y-7 scale-[0.94] blur-[5px]"
       } ${className}`}
     >
       {children}
@@ -61,8 +61,8 @@ interface InteractiveCardProps {
 export function InteractiveCard({
   children,
   className = "",
-  glowColor = "rgba(59,100,134, 0.2)",
-  maxTilt = 5,
+  glowColor = "rgba(59,100,134,0.22)",
+  maxTilt = 6,
 }: InteractiveCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [transform, setTransform] = useState(
@@ -85,7 +85,7 @@ export function InteractiveCard({
     setTransform(
       `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(
         2
-      )}deg) translate3d(0px, -4px, 0px) scale3d(1.02, 1.02, 1.02)`
+      )}deg) translate3d(0px, -6px, 0px) scale3d(1.025, 1.025, 1.025)`
     );
     setGlow({
       x: Math.round(relX * 100),
@@ -117,7 +117,7 @@ export function InteractiveCard({
         aria-hidden="true"
         style={{
           opacity: glow.opacity,
-          background: `radial-gradient(320px circle at ${glow.x}% ${glow.y}%, ${glowColor}, transparent 70%)`,
+          background: `radial-gradient(340px circle at ${glow.x}% ${glow.y}%, ${glowColor}, transparent 72%)`,
         }}
         className="pointer-events-none absolute inset-0 z-20 rounded-[inherit] transition-opacity duration-300"
       />

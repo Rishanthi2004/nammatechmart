@@ -1,4 +1,5 @@
 import { HeroSection } from "@/components/HeroSection";
+import { TechMarquee } from "@/components/TechMarquee";
 import { CategorySection } from "@/components/CategorySection";
 import {
   LiveHomeOffersBand,
@@ -18,6 +19,7 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <TechMarquee />
       <LiveHomeOffersBand />
       <CategorySection />
       <FeaturedProducts />

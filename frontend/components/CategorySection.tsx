@@ -34,7 +34,7 @@ export function CategorySection() {
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-5">
           {categories.map((category, index) => (
-            <RevealOnScroll key={category.id} delayMs={(index % 4) * 30}>
+            <RevealOnScroll key={category.id} delayMs={(index % 4) * 75}>
               <CategoryCard category={category} />
             </RevealOnScroll>
           ))}

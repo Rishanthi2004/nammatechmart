@@ -93,9 +93,7 @@ export function Footer() {
               />
             </Link>
             <p className="text-sm leading-relaxed text-neutral-400">
-              Your trusted electronics destination for quality-checked new,
-              refurbished, and second-hand laptops, custom desktops, monitors,
-              and genuine computer upgrades.
+              Laptops, desktops, gaming rigs, monitors &amp; accessories.
             </p>
             <div className="flex items-center gap-3 pt-1">
               <a

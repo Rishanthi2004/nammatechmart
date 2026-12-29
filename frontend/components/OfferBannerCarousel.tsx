@@ -71,7 +71,7 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
           fill
           priority
           sizes="(max-width: 1280px) 100vw, 1280px"
-          className="object-cover object-center transition-transform duration-700 scale-105"
+          className="object-cover object-center animate-ken-burns"
         />
 
         {/* Colourful Rich Overlay */}
@@ -154,7 +154,7 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#3B6486] px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-md hover:bg-[#2D4F6C] active:scale-95 transition-all"
+                  className="btn-shimmer inline-flex items-center gap-1.5 rounded-xl bg-[#3B6486] px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-md hover:bg-[#2D4F6C] active:scale-95 transition-all"
                 >
                   <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   <span>Grab Offer</span>

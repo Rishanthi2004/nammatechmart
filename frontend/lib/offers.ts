@@ -47,8 +47,7 @@ export const HERO_OFFER_BANNERS: HeroOfferBanner[] = [
     eyebrow: "YEAR-END TECH UPGRADE EVENT",
     title: "SMART TECH SAVINGS.",
     highlight: "CERTIFIED QUALITY.",
-    subtitle:
-      "Upgrade to business-grade Dell Latitude, HP EliteBook, and ThinkPad laptops or custom workstations with instant WhatsApp consultation.",
+    subtitle: "Dell Latitude • HP EliteBook • ThinkPad",
     badgeTop: "EXCHANGE BONUS +",
     badgeBottom: "FLEXIBLE EMI OPTIONS*",
     termsNote: "Applicable on select New & Refurbished hardware. T&C Apply.",
@@ -64,8 +63,7 @@ export const HERO_OFFER_BANNERS: HeroOfferBanner[] = [
     eyebrow: "WINTER WORKSTATION & GAMING SPECIALS",
     title: "BUILD SMART.",
     highlight: "PERFORM MORE.",
-    subtitle:
-      "Bundle custom Desktop PCs or RTX Gaming Rigs with 27-inch QHD IPS monitors and NVMe Gen4 upgrades—checked and stress-tested by our engineers.",
+    subtitle: "Custom Desktops • RTX Gaming Rigs • QHD Monitors",
     badgeTop: "FREE ASSEMBLY &",
     badgeBottom: "EXTENDED SUPPORT*",
     termsNote: "Valid across Desktop PCs, Gaming Rigs & Monitors. T&C Apply.",
@@ -81,8 +79,7 @@ export const HERO_OFFER_BANNERS: HeroOfferBanner[] = [
     eyebrow: "TEAM, OFFICE & STUDENT DEALS",
     title: "BULK & STUDENT",
     highlight: "ADVANTAGE OFFERS",
-    subtitle:
-      "Equipping an office team, startup, or college setup? Get curated Grade-A refurbished laptops with dedicated hardware warranty and GST billing.",
+    subtitle: "Grade-A Laptops • Warranty • GST Billing",
     badgeTop: "VOLUME BENEFITS +",
     badgeBottom: "PRIORITY WARRANTY*",
     termsNote: "Direct specialist support via WhatsApp. T&C Apply.",
@@ -103,7 +100,7 @@ export const STRIP_OFFERS: StripOffer[] = [
     headlinePrefix: "Up to ",
     headlineHighlight: "10% Instant Benefits*",
     headlineSuffix: "",
-    subtext: "on Select Bank Cards, UPI & Exchange Upgrades",
+    subtext: "Select Cards, UPI & Exchange",
     validity: "Valid till 31st Dec'26",
     terms: "*T&C Apply.",
     whatsappMessage:
@@ -118,7 +115,7 @@ export const STRIP_OFFERS: StripOffer[] = [
     headlinePrefix: "Flexible ",
     headlineHighlight: "Zero-Hassle EMI*",
     headlineSuffix: " Options",
-    subtext: "Available on New Laptops, Gaming PCs & Studio Monitors",
+    subtext: "New Laptops & Gaming PCs",
     validity: "Valid till 31st Dec'26",
     terms: "*T&C Apply.",
     whatsappMessage:
@@ -133,7 +130,7 @@ export const STRIP_OFFERS: StripOffer[] = [
     headlinePrefix: "Complimentary ",
     headlineHighlight: "Setup & Health Check*",
     headlineSuffix: "",
-    subtext: "Includes OS optimization & upgrade compatibility support",
+    subtext: "OS Optimization & Health Check",
     validity: "Limited Time Offer",
     terms: "*T&C Apply.",
     whatsappMessage:
@@ -147,9 +144,8 @@ export const SPOTLIGHT_OFFERS: SpotlightOfferCard[] = [
   {
     id: "spot-windows-11-laptops",
     brandTag: "NEW ARRIVALS • WINDOWS 11",
-    title: "Speed you can feel. Built to go all day.",
-    subtitle:
-      "Explore ASUS Zenbook OLED, HP ProBook & Intel Core Ultra ultrabooks.",
+    title: "Speed you can feel.",
+    subtitle: "ASUS Zenbook • HP ProBook",
     badge: "New Models",
     image: "/images/prod-asus-laptop.jpg",
     ctaLabel: "Explore Now",
@@ -160,8 +156,7 @@ export const SPOTLIGHT_OFFERS: SpotlightOfferCard[] = [
     id: "spot-refurbished-enterprise",
     brandTag: "CERTIFIED REFURBISHED",
     title: "Enterprise Latitude & EliteBook Deals",
-    subtitle:
-      "40-point tested corporate laptops backed by 6-month hardware warranty.",
+    subtitle: "40-point tested • 6-month warranty",
     badge: "Best Value",
     image: "/images/prod-dell-latitude.jpg",
     ctaLabel: "Explore Now",
@@ -172,8 +167,7 @@ export const SPOTLIGHT_OFFERS: SpotlightOfferCard[] = [
     id: "spot-rtx-gaming-rigs",
     brandTag: "CUSTOM GAMING BUILDS",
     title: "Apex & Titan RTX Gaming Towers",
-    subtitle:
-      "High-airflow custom rigs with RTX 4060 / 4070 Super & DDR5 memory.",
+    subtitle: "RTX 4060 / 4070 Super • DDR5",
     badge: "Custom Built",
     image: "/images/prod-gaming-pc.jpg",
     ctaLabel: "Explore Now",
@@ -184,8 +178,7 @@ export const SPOTLIGHT_OFFERS: SpotlightOfferCard[] = [
     id: "spot-monitors-display",
     brandTag: "WORKSTATION DISPLAYS",
     title: "Borderless QHD & IPS Office Monitors",
-    subtitle:
-      "Single-cable USB-C charging displays and ergonomic dual-screen setups.",
+    subtitle: "QHD USB-C & IPS displays",
     badge: "In Stock",
     image: "/images/prod-monitor.jpg",
     ctaLabel: "Explore Now",
@@ -196,8 +189,7 @@ export const SPOTLIGHT_OFFERS: SpotlightOfferCard[] = [
     id: "spot-accessories-peripherals",
     brandTag: "DESK ESSENTIALS",
     title: "Wireless Mechanical Keyboards & Mice",
-    subtitle:
-      "Multi-device tactile peripherals for clean, productive workspaces.",
+    subtitle: "Wireless keyboards & mice",
     badge: "Desk Upgrade",
     image: "/images/prod-keyboard-mouse.jpg",
     ctaLabel: "Explore Now",
@@ -208,8 +200,7 @@ export const SPOTLIGHT_OFFERS: SpotlightOfferCard[] = [
     id: "spot-ssd-ram-upgrades",
     brandTag: "PERFORMANCE BOOST",
     title: "NVMe Gen4 SSD & DDR5 RAM Bundles",
-    subtitle:
-      "Instant speed upgrades for laptops and desktops with compatibility check.",
+    subtitle: "NVMe Gen4 SSD & DDR5 RAM",
     badge: "Upgrade Special",
     image: "/images/prod-ssd-ram.jpg",
     ctaLabel: "Explore Now",

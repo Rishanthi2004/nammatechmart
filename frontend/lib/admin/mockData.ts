@@ -647,7 +647,7 @@ export const INITIAL_CONTACT_SETTINGS: ContactSettingsData = {
   youtubeUrl: "https://youtube.com",
   linkedinUrl: "https://linkedin.com",
   announcementText:
-    "Welcome to NAMMA TECH MART — Quality-Checked New, Refurbished & Second-Hand Laptops, Desktops & Accessories",
+    "New & Refurbished Laptops • Desktops • Gaming PCs • Accessories",
 };
 
 export const INITIAL_ADMIN_USERS: AdminUser[] = [
@@ -711,8 +711,7 @@ export const INITIAL_ADMIN_OFFERS: AdminOffer[] = [
     badgeText: "YEAR-END TECH UPGRADE",
     title: "SMART TECH SAVINGS.",
     highlightText: "EXCHANGE BONUS + FLEXIBLE EMI*",
-    subtitle:
-      "Upgrade to certified Dell Latitude, HP EliteBook & ThinkPad laptops.",
+    subtitle: "Dell Latitude • HP EliteBook • ThinkPad",
     validityLabel: "Valid till 31st Dec'26",
     ctaLabel: "Explore Laptop Offers",
     ctaHref: "/laptops",
@@ -729,8 +728,7 @@ export const INITIAL_ADMIN_OFFERS: AdminOffer[] = [
     badgeText: "WINTER WORKSTATION",
     title: "BUILD SMART. PERFORM MORE.",
     highlightText: "FREE ASSEMBLY & EXTENDED SUPPORT*",
-    subtitle:
-      "Bundle custom Desktop PCs or RTX Gaming Rigs with 27-inch QHD monitors.",
+    subtitle: "Custom Desktops • RTX Gaming Rigs • QHD Monitors",
     validityLabel: "Valid till 31st Dec'26",
     ctaLabel: "Explore Gaming & Desktops",
     ctaHref: "/gaming-pcs",

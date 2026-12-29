@@ -86,7 +86,7 @@ export function ProductGrid({
       {products.map((product, index) => (
         <RevealOnScroll
           key={product.id}
-          delayMs={(index % columns) * 35}
+          delayMs={(index % columns) * 80}
           className={
             mobileHorizontal
               ? "w-[245px] shrink-0 snap-start sm:w-auto h-full"

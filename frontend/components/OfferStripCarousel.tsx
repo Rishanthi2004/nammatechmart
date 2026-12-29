@@ -86,7 +86,7 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
           alt={current.tag}
           fill
           sizes="(max-width: 1280px) 100vw, 1280px"
-          className="object-cover object-center transition-transform duration-700 scale-105"
+          className="object-cover object-center animate-ken-burns"
         />
 
         {/* Colourful Gradient Overlay */}
@@ -167,7 +167,7 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-black shadow-md active:scale-95 transition-all ${styles.ctaBtn}`}
+                  className={`btn-shimmer inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-black shadow-md active:scale-95 transition-all ${styles.ctaBtn}`}
                 >
                   <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   <span>Claim Offer</span>

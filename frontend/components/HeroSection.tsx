@@ -18,26 +18,22 @@ const HERO_THEMES = [
   {
     eyebrow: "BUY SMART. SAVE MORE.",
     word: "Technology",
-    subtitle:
-      "New, refurbished & second-hand laptops, desktops and accessories.",
+    subtitle: "New • Refurbished • Second-hand",
   },
   {
-    eyebrow: "40-POINT QUALITY CHECKED.",
+    eyebrow: "40-POINT TESTED.",
     word: "Laptop",
-    subtitle:
-      "Dell Latitude, HP EliteBook, Lenovo ThinkPad & ASUS ultrabooks.",
+    subtitle: "Dell • HP • Lenovo • ASUS",
   },
   {
-    eyebrow: "BUILT FOR PERFORMANCE.",
+    eyebrow: "CUSTOM PERFORMANCE.",
     word: "Gaming PC",
-    subtitle:
-      "Custom RTX gaming rigs & reliable commercial workstation towers.",
+    subtitle: "RTX Gaming & Workstation Rigs",
   },
   {
-    eyebrow: "DIRECT WHATSAPP SUPPORT.",
+    eyebrow: "DIRECT WHATSAPP.",
     word: "Workstation",
-    subtitle:
-      "QHD monitors, NVMe SSD upgrades & multi-device peripherals.",
+    subtitle: "Monitors • SSDs • Accessories",
   },
 ] as const;
 
@@ -139,7 +135,7 @@ export function HeroSection() {
             <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-0.5">
               <Link
                 href="/products"
-                className="group inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl bg-[#3B6486] px-4 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-[#3B6486]/25 hover:bg-[#2D4F6C] hover:-translate-y-0.5 active:scale-95 transition-all"
+                className="btn-shimmer group inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl bg-[#3B6486] px-4 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-[#3B6486]/25 hover:bg-[#2D4F6C] hover:-translate-y-0.5 active:scale-95 transition-all"
               >
                 <span>Explore Products</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -198,8 +194,8 @@ export function HeroSection() {
           <div className="lg:col-span-6 animate-fade-up">
             <div className="grid grid-cols-12 gap-2.5 sm:gap-4">
               <InteractiveCard
-                className="col-span-6 sm:col-span-7 rounded-2xl"
-                maxTilt={5}
+                className="col-span-6 sm:col-span-7 rounded-2xl animate-float-gentle"
+                maxTilt={6}
               >
                 <Link
                   href="/laptops"
@@ -212,15 +208,16 @@ export function HeroSection() {
                       fill
                       priority
                       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 30vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-110"
+                      className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
                     />
+                    <span aria-hidden="true" className="shine-sweep" />
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1E293B]/95 via-[#1E293B]/60 to-transparent p-2.5 sm:p-4 text-white">
                       <span className="inline-block rounded bg-[#3B6486] px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider">
                         Laptops
                       </span>
                       <p className="mt-1 text-xs sm:text-sm font-bold flex items-center justify-between">
                         <span className="truncate">New &amp; Refurbished</span>
-                        <ArrowRight className="hidden sm:block h-4 w-4 text-[#3B6486] transition-transform group-hover:translate-x-1" />
+                        <ArrowRight className="hidden sm:block h-4 w-4 text-[#93B8D4] transition-transform group-hover:translate-x-1" />
                       </p>
                     </div>
                   </div>
@@ -228,7 +225,7 @@ export function HeroSection() {
               </InteractiveCard>
 
               <div className="col-span-6 sm:col-span-5 grid grid-cols-1 gap-2.5 sm:gap-4">
-                <InteractiveCard className="rounded-2xl" maxTilt={6}>
+                <InteractiveCard className="rounded-2xl animate-float-delayed" maxTilt={6.5}>
                   <Link
                     href="/gaming-pcs"
                     className="group relative block overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-md hover:border-[#3B6486]/70 transition-all"
@@ -239,10 +236,11 @@ export function HeroSection() {
                         alt="Custom RTX Gaming PCs"
                         fill
                         sizes="(max-width: 1024px) 50vw, 20vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-110"
+                        className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
                       />
+                      <span aria-hidden="true" className="shine-sweep" />
                       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1E293B]/95 via-[#1E293B]/55 to-transparent p-2 sm:p-3 text-white">
-                        <span className="hidden sm:inline text-[10px] font-bold uppercase tracking-wider text-[#3B6486]">
+                        <span className="hidden sm:inline text-[10px] font-bold uppercase tracking-wider text-[#93B8D4]">
                           Custom Rigs
                         </span>
                         <p className="text-xs sm:text-sm font-bold">
@@ -253,7 +251,7 @@ export function HeroSection() {
                   </Link>
                 </InteractiveCard>
 
-                <InteractiveCard className="rounded-2xl" maxTilt={6}>
+                <InteractiveCard className="rounded-2xl animate-float-gentle" maxTilt={6.5}>
                   <Link
                     href="/products?category=Monitors"
                     className="group relative block overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-md hover:border-[#3B6486]/70 transition-all"
@@ -264,10 +262,11 @@ export function HeroSection() {
                         alt="QHD Monitors and Accessories"
                         fill
                         sizes="(max-width: 1024px) 50vw, 20vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-110"
+                        className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
                       />
+                      <span aria-hidden="true" className="shine-sweep" />
                       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1E293B]/95 via-[#1E293B]/55 to-transparent p-2 sm:p-3 text-white">
-                        <span className="hidden sm:inline text-[10px] font-bold uppercase tracking-wider text-[#3B6486]">
+                        <span className="hidden sm:inline text-[10px] font-bold uppercase tracking-wider text-[#93B8D4]">
                           Displays
                         </span>
                         <p className="text-xs sm:text-sm font-bold">

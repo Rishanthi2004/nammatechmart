@@ -35,12 +35,10 @@ export default function OffersPage() {
                 <span>NAMMA TECH MART Exclusives</span>
               </div>
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#1E293B]">
-                Current Offers &amp; Tech Campaigns
+                Current Offers &amp; Deals
               </h1>
-              <p className="mt-2 max-w-2xl text-sm sm:text-base text-neutral-600">
-                Save smarter on certified refurbished business laptops, new
-                ultrabooks, custom RTX gaming rigs, monitors, and storage
-                upgrades. Enquire on WhatsApp for today&apos;s best quote.
+              <p className="mt-1.5 text-sm text-neutral-600">
+                Laptops • Gaming PCs • Custom Upgrades
               </p>
             </div>
             <Link
