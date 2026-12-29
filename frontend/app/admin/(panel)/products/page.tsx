@@ -62,7 +62,7 @@ export default function AdminProductsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <span className="text-xs font-extrabold uppercase tracking-widest text-[#2563EB]">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#3B6486]">
             Catalogue
           </span>
           <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E293B]">
@@ -71,7 +71,7 @@ export default function AdminProductsPage() {
         </div>
         <Link
           href="/admin/products/add"
-          className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#1D4ED8] transition-colors self-start sm:self-auto"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#3B6486] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#2D4F6C] transition-colors self-start sm:self-auto"
         >
           <Plus className="h-4 w-4" />
           <span>Add Product</span>
@@ -87,7 +87,7 @@ export default function AdminProductsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by product name, SKU, brand, model..."
-            className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] pl-10 pr-3 text-sm text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+            className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] pl-10 pr-3 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
           />
         </div>
 
@@ -95,7 +95,7 @@ export default function AdminProductsPage() {
           value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value)}
           aria-label="Filter by category"
-          className="h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3 text-xs sm:text-sm font-semibold text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+          className="h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3 text-xs sm:text-sm font-semibold text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
         >
           <option value="All">All Categories</option>
           {categories.map((c) => (
@@ -109,7 +109,7 @@ export default function AdminProductsPage() {
           value={conditionFilter}
           onChange={(e) => setConditionFilter(e.target.value)}
           aria-label="Filter by condition"
-          className="h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3 text-xs sm:text-sm font-semibold text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+          className="h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3 text-xs sm:text-sm font-semibold text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
         >
           <option value="All">All Conditions</option>
           <option value="New">New</option>
@@ -121,7 +121,7 @@ export default function AdminProductsPage() {
           value={availabilityFilter}
           onChange={(e) => setAvailabilityFilter(e.target.value)}
           aria-label="Filter by availability"
-          className="h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3 text-xs sm:text-sm font-semibold text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+          className="h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3 text-xs sm:text-sm font-semibold text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
         >
           <option value="All">All Availability</option>
           <option value="In Stock">In Stock</option>
@@ -135,7 +135,7 @@ export default function AdminProductsPage() {
       <div className="rounded-2xl border border-neutral-200 bg-white shadow-xs overflow-hidden">
         {filteredProducts.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-14 px-6 text-center">
-            <PackageX className="h-10 w-10 text-[#2563EB] mb-3" />
+            <PackageX className="h-10 w-10 text-[#3B6486] mb-3" />
             <h2 className="text-base font-bold text-[#1E293B]">
               No Products Match Your Filters
             </h2>
@@ -150,7 +150,7 @@ export default function AdminProductsPage() {
                 setConditionFilter("All");
                 setAvailabilityFilter("All");
               }}
-              className="mt-4 rounded-xl bg-[#1E293B] px-4 py-2 text-xs font-bold text-white hover:bg-[#2563EB] cursor-pointer"
+              className="mt-4 rounded-xl bg-[#1E293B] px-4 py-2 text-xs font-bold text-white hover:bg-[#3B6486] cursor-pointer"
             >
               Reset Filters
             </button>
@@ -210,7 +210,7 @@ export default function AdminProductsPage() {
                           product.condition === "New"
                             ? "bg-[#1E293B] text-white"
                             : product.condition === "Refurbished"
-                            ? "bg-[#2563EB] text-white"
+                            ? "bg-[#3B6486] text-white"
                             : "bg-neutral-600 text-white"
                         }`}
                       >
@@ -272,8 +272,8 @@ export default function AdminProductsPage() {
                         <Star
                           className={`h-4 w-4 ${
                             product.featured
-                              ? "fill-[#2563EB] text-[#2563EB]"
-                              : "text-neutral-300 hover:text-[#2563EB]"
+                              ? "fill-[#3B6486] text-[#3B6486]"
+                              : "text-neutral-300 hover:text-[#3B6486]"
                           }`}
                         />
                       </button>
@@ -284,7 +284,7 @@ export default function AdminProductsPage() {
                         <Link
                           href={`/admin/products/edit/${product.id}`}
                           aria-label={`Edit ${product.name}`}
-                          className="rounded-lg border border-neutral-200 bg-white p-2 text-neutral-700 hover:border-[#2563EB] hover:text-[#2563EB] transition-colors"
+                          className="rounded-lg border border-neutral-200 bg-white p-2 text-neutral-700 hover:border-[#3B6486] hover:text-[#3B6486] transition-colors"
                         >
                           <Edit3 className="h-3.5 w-3.5" />
                         </Link>

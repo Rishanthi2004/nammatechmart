@@ -38,7 +38,7 @@ export default function AdminAnalyticsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <span className="text-xs font-extrabold uppercase tracking-widest text-[#2563EB]">
+        <span className="text-xs font-extrabold uppercase tracking-widest text-[#3B6486]">
           Insights
         </span>
         <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E293B]">
@@ -47,8 +47,8 @@ export default function AdminAnalyticsPage() {
       </div>
 
       {/* Explicit Clarity Disclaimer */}
-      <div className="rounded-2xl border border-[#2563EB]/40 bg-[#2563EB]/10 p-4 flex items-start gap-3">
-        <Info className="h-5 w-5 text-[#2563EB] shrink-0 mt-0.5" />
+      <div className="rounded-2xl border border-[#3B6486]/40 bg-[#3B6486]/10 p-4 flex items-start gap-3">
+        <Info className="h-5 w-5 text-[#3B6486] shrink-0 mt-0.5" />
         <p className="text-xs sm:text-sm font-semibold text-[#1E293B] leading-relaxed">
           Note: These analytics measure{" "}
           <strong>WhatsApp CTA button clicks only</strong> (outbound click
@@ -63,7 +63,7 @@ export default function AdminAnalyticsPage() {
             <span className="text-xs font-bold uppercase tracking-wider text-neutral-500">
               Total WhatsApp Button Clicks
             </span>
-            <MousePointerClick className="h-5 w-5 text-[#2563EB]" />
+            <MousePointerClick className="h-5 w-5 text-[#3B6486]" />
           </div>
           <p className="mt-2 text-3xl font-extrabold text-[#1E293B]">
             {totalClicks}
@@ -78,12 +78,12 @@ export default function AdminAnalyticsPage() {
             <span className="text-xs font-bold uppercase tracking-wider text-neutral-500">
               Top Enquired Product
             </span>
-            <Award className="h-5 w-5 text-[#2563EB]" />
+            <Award className="h-5 w-5 text-[#3B6486]" />
           </div>
           <p className="mt-2 text-base font-extrabold text-[#1E293B] line-clamp-1">
             {mostEnquired[0]?.name ?? "N/A"}
           </p>
-          <p className="text-xs font-semibold text-[#2563EB] mt-1">
+          <p className="text-xs font-semibold text-[#3B6486] mt-1">
             {mostEnquired[0]?.whatsappClicks ?? 0} button clicks
           </p>
         </div>
@@ -93,7 +93,7 @@ export default function AdminAnalyticsPage() {
             <span className="text-xs font-bold uppercase tracking-wider text-neutral-500">
               Top Category by Clicks
             </span>
-            <TrendingUp className="h-5 w-5 text-[#2563EB]" />
+            <TrendingUp className="h-5 w-5 text-[#3B6486]" />
           </div>
           <p className="mt-2 text-base font-extrabold text-[#1E293B]">
             {categoryBreakdown[0]?.category ?? "N/A"}
@@ -119,7 +119,7 @@ export default function AdminAnalyticsPage() {
                 onClick={() => setPeriod("daily")}
                 className={`rounded-lg px-3 py-1 text-xs font-bold transition-colors cursor-pointer ${
                   period === "daily"
-                    ? "bg-[#2563EB] text-white"
+                    ? "bg-[#3B6486] text-white"
                     : "text-neutral-600 hover:text-[#1E293B]"
                 }`}
               >
@@ -130,7 +130,7 @@ export default function AdminAnalyticsPage() {
                 onClick={() => setPeriod("monthly")}
                 className={`rounded-lg px-3 py-1 text-xs font-bold transition-colors cursor-pointer ${
                   period === "monthly"
-                    ? "bg-[#2563EB] text-white"
+                    ? "bg-[#3B6486] text-white"
                     : "text-neutral-600 hover:text-[#1E293B]"
                 }`}
               >
@@ -150,13 +150,13 @@ export default function AdminAnalyticsPage() {
                   key={item.label}
                   className="flex-1 min-w-0 flex flex-col items-center gap-2 group"
                 >
-                  <span className="text-xs font-bold text-[#1E293B] tabular-nums group-hover:text-[#2563EB]">
+                  <span className="text-xs font-bold text-[#1E293B] tabular-nums group-hover:text-[#3B6486]">
                     {item.clicks}
                   </span>
                   <div className="w-full max-w-[44px] h-[176px] flex items-end justify-center rounded-t-lg bg-neutral-100/70">
                     <div
                       style={{ height: `${barPx}px` }}
-                      className="w-full rounded-t-lg bg-[#1E293B] group-hover:bg-[#2563EB] transition-colors"
+                      className="w-full rounded-t-lg bg-[#1E293B] group-hover:bg-[#3B6486] transition-colors"
                     />
                   </div>
                   <span className="text-xs font-semibold text-neutral-500">
@@ -190,7 +190,7 @@ export default function AdminAnalyticsPage() {
                   <div className="h-2.5 w-full rounded-full bg-neutral-100 overflow-hidden">
                     <div
                       style={{ width: `${pct}%` }}
-                      className="h-full rounded-full bg-[#2563EB]"
+                      className="h-full rounded-full bg-[#3B6486]"
                     />
                   </div>
                 </div>
@@ -221,7 +221,7 @@ export default function AdminAnalyticsPage() {
             <tbody className="divide-y divide-neutral-100">
               {mostEnquired.map((p, idx) => (
                 <tr key={p.id} className="hover:bg-[#F8FAFC]/70">
-                  <td className="py-3 px-4 font-mono text-xs font-bold text-[#2563EB]">
+                  <td className="py-3 px-4 font-mono text-xs font-bold text-[#3B6486]">
                     #{idx + 1}
                   </td>
                   <td className="py-3 px-4 font-bold text-[#1E293B]">

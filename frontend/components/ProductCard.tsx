@@ -16,7 +16,7 @@ function getConditionStyles(condition: Product["condition"]) {
     case "New":
       return "bg-[#1E293B] text-white";
     case "Refurbished":
-      return "bg-[#2563EB] text-white";
+      return "bg-[#3B6486] text-white";
     case "Second-hand":
       return "bg-neutral-700 text-white";
   }
@@ -42,7 +42,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <InteractiveCard className="h-full rounded-2xl animate-card-pop" maxTilt={4}>
-      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200/90 bg-white transition-all duration-300 hover:border-[#2563EB]/70 hover:shadow-[0_20px_42px_rgba(30,41,59,0.12)]">
+      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200/90 bg-white transition-all duration-300 hover:border-[#3B6486]/70 hover:shadow-[0_20px_42px_rgba(30,41,59,0.12)]">
         {/* Product Image Stage */}
         <Link
           href={`/product/${product.id}`}
@@ -90,7 +90,7 @@ export function ProductCard({ product }: ProductCardProps) {
             </div>
 
             <Link href={`/product/${product.id}`} className="block mt-1.5">
-              <h3 className="text-sm sm:text-base font-bold text-[#1E293B] leading-snug line-clamp-2 group-hover:text-[#2563EB] transition-colors">
+              <h3 className="text-sm sm:text-base font-bold text-[#1E293B] leading-snug line-clamp-2 group-hover:text-[#3B6486] transition-colors">
                 {product.name}
               </h3>
             </Link>
@@ -98,17 +98,17 @@ export function ProductCard({ product }: ProductCardProps) {
             {/* Concise Specs Strip */}
             <dl className="mt-3 space-y-1.5 rounded-xl bg-[#F8FAFC] p-2.5 text-xs text-neutral-700 border border-neutral-100">
               <div className="flex items-center gap-2">
-                <Cpu className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
+                <Cpu className="h-3.5 w-3.5 text-[#3B6486] shrink-0" />
                 <dt className="sr-only">Processor</dt>
                 <dd className="truncate font-medium">{product.processor}</dd>
               </div>
               <div className="flex items-center gap-2">
-                <MemoryStick className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
+                <MemoryStick className="h-3.5 w-3.5 text-[#3B6486] shrink-0" />
                 <dt className="sr-only">RAM</dt>
                 <dd className="truncate font-medium">{product.ram}</dd>
               </div>
               <div className="flex items-center gap-2">
-                <HardDrive className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
+                <HardDrive className="h-3.5 w-3.5 text-[#3B6486] shrink-0" />
                 <dt className="sr-only">Storage</dt>
                 <dd className="truncate font-medium">{product.storage}</dd>
               </div>
@@ -135,7 +135,7 @@ export function ProductCard({ product }: ProductCardProps) {
               }
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#2563EB] px-2.5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#1D4ED8] active:scale-95 transition-all"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#3B6486] px-2.5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#2D4F6C] active:scale-95 transition-all"
             >
               <MessageCircle className="h-3.5 w-3.5 shrink-0" />
               <span>WhatsApp</span>

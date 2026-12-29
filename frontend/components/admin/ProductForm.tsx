@@ -389,7 +389,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
         <div>
           <Link
             href="/admin/products"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-500 hover:text-[#2563EB] mb-1.5"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-500 hover:text-[#3B6486] mb-1.5"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Products</span>
@@ -408,7 +408,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
           </Link>
           <button
             type="submit"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-md hover:bg-[#1D4ED8] cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#3B6486] px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-md hover:bg-[#2D4F6C] cursor-pointer"
           >
             <CheckCircle2 className="h-4 w-4" />
             <span>{existingProduct ? "Save Changes" : "Save Product"}</span>
@@ -436,7 +436,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g., Dell Latitude 5430 Business Laptop"
-                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -450,7 +450,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                   value={sku}
                   onChange={(e) => setSku(e.target.value)}
                   placeholder="e.g., NTM-DEL-5430-RF"
-                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 font-mono text-sm text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 font-mono text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -463,7 +463,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                   onChange={(e) =>
                     setCondition(e.target.value as AdminProductCondition)
                   }
-                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm font-semibold text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm font-semibold text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
                 >
                   <option value="New">New</option>
                   <option value="Refurbished">Refurbished</option>
@@ -481,7 +481,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                   value={brand}
                   onChange={(e) => setBrand(e.target.value)}
                   placeholder="e.g., Dell, HP, Lenovo, ASUS"
-                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -494,7 +494,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                   value={model}
                   onChange={(e) => setModel(e.target.value)}
                   placeholder="e.g., Latitude 5430"
-                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -508,7 +508,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                     setCategory(e.target.value);
                     setSubcategory("");
                   }}
-                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm font-semibold text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm font-semibold text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
                 >
                   {categories.map((c) => (
                     <option key={c.id} value={c.name}>
@@ -528,7 +528,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                   value={subcategory}
                   onChange={(e) => setSubcategory(e.target.value)}
                   placeholder="Select or type subcategory"
-                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
                 />
                 <datalist id="subcat-suggestions">
                   {selectedCategoryObj?.subcategories.map((sub) => (
@@ -546,7 +546,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Describe condition, testing highlights, and ideal use cases..."
-                  className="w-full rounded-xl border border-neutral-200 bg-[#F8FAFC] p-3.5 text-sm text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-neutral-200 bg-[#F8FAFC] p-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
@@ -574,7 +574,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                   value={purchasePrice}
                   onChange={(e) => setPurchasePrice(e.target.value)}
                   placeholder="28500"
-                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm font-semibold text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm font-semibold text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
@@ -587,7 +587,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                   value={sellingPrice}
                   onChange={(e) => setSellingPrice(e.target.value)}
                   placeholder="37500"
-                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm font-semibold text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm font-semibold text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
@@ -600,7 +600,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                   value={offerPrice}
                   onChange={(e) => setOfferPrice(e.target.value)}
                   placeholder="35900"
-                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm font-semibold text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm font-semibold text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
                 />
               </div>
               <div className="rounded-xl bg-[#F8FAFC] border border-neutral-200 p-2.5 flex flex-col justify-center">
@@ -624,7 +624,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
               <h2 className="text-base font-extrabold text-[#1E293B]">
                 3. Product Images
               </h2>
-              <label className="inline-flex items-center gap-1.5 rounded-xl bg-[#1E293B] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#2563EB] transition-colors cursor-pointer">
+              <label className="inline-flex items-center gap-1.5 rounded-xl bg-[#1E293B] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#3B6486] transition-colors cursor-pointer">
                 <Upload className="h-3.5 w-3.5" />
                 <span>Upload Image(s)</span>
                 <input
@@ -644,12 +644,12 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                 value={customImageUrl}
                 onChange={(e) => setCustomImageUrl(e.target.value)}
                 placeholder="Paste image path or URL (e.g., /images/prod-dell-latitude.jpg)"
-                className="flex-1 h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                className="flex-1 h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
               />
               <button
                 type="button"
                 onClick={handleAddUrlImage}
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-neutral-200 bg-white px-4 h-10 text-xs font-bold text-[#1E293B] hover:border-[#2563EB] hover:text-[#2563EB] cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-neutral-200 bg-white px-4 h-10 text-xs font-bold text-[#1E293B] hover:border-[#3B6486] hover:text-[#3B6486] cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Add URL</span>
@@ -665,7 +665,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                   key={preset.url}
                   type="button"
                   onClick={() => setImages((prev) => [...prev, preset.url])}
-                  className="rounded-lg border border-neutral-200 bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-semibold text-neutral-700 hover:border-[#2563EB] hover:text-[#2563EB] cursor-pointer"
+                  className="rounded-lg border border-neutral-200 bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-semibold text-neutral-700 hover:border-[#3B6486] hover:text-[#3B6486] cursor-pointer"
                 >
                   + {preset.label}
                 </button>
@@ -678,7 +678,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                 <div
                   key={`${img.slice(0, 32)}-${idx}`}
                   className={`rounded-xl border p-2.5 bg-[#F8FAFC] space-y-2 ${
-                    idx === 0 ? "border-[#2563EB] ring-2 ring-[#2563EB]/15" : "border-neutral-200"
+                    idx === 0 ? "border-[#3B6486] ring-2 ring-[#3B6486]/15" : "border-neutral-200"
                   }`}
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-white">
@@ -689,7 +689,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                       className="h-full w-full object-cover"
                     />
                     {idx === 0 && (
-                      <span className="absolute top-2 left-2 rounded bg-[#2563EB] px-2 py-0.5 text-[10px] font-bold uppercase text-white">
+                      <span className="absolute top-2 left-2 rounded bg-[#3B6486] px-2 py-0.5 text-[10px] font-bold uppercase text-white">
                         Main Image
                       </span>
                     )}
@@ -719,7 +719,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                         <button
                           type="button"
                           onClick={() => setAsMainImage(idx)}
-                          className="rounded-lg border border-neutral-200 bg-white px-2 py-1 text-[11px] font-bold text-[#1E293B] hover:border-[#2563EB] cursor-pointer"
+                          className="rounded-lg border border-neutral-200 bg-white px-2 py-1 text-[11px] font-bold text-[#1E293B] hover:border-[#3B6486] cursor-pointer"
                         >
                           Set Main
                         </button>
@@ -747,7 +747,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                 4. Technical Specifications
               </h2>
               <span className="inline-flex items-center gap-1 rounded-full bg-[#F8FAFC] border border-neutral-200 px-3 py-1 text-[11px] font-semibold text-neutral-600">
-                <Info className="h-3.5 w-3.5 text-[#2563EB]" />
+                <Info className="h-3.5 w-3.5 text-[#3B6486]" />
                 <span>Tailored for {category}</span>
               </span>
             </div>
@@ -770,7 +770,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                         }))
                       }
                       placeholder={meta.placeholder}
-                      className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                      className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
                     />
                   </div>
                 );
@@ -796,7 +796,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                 onChange={(e) =>
                   setPublishStatus(e.target.value as AdminPublishStatus)
                 }
-                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm font-semibold text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm font-semibold text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
               >
                 <option value="Published">Published</option>
                 <option value="Draft">Draft</option>
@@ -807,7 +807,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
               <div className="flex items-center gap-2">
                 <Star
                   className={`h-4 w-4 ${
-                    featured ? "fill-[#2563EB] text-[#2563EB]" : "text-neutral-400"
+                    featured ? "fill-[#3B6486] text-[#3B6486]" : "text-neutral-400"
                   }`}
                 />
                 <span className="text-sm font-bold text-[#1E293B]">
@@ -818,7 +818,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                 type="checkbox"
                 checked={featured}
                 onChange={(e) => setFeatured(e.target.checked)}
-                className="h-4 w-4 accent-[#2563EB]"
+                className="h-4 w-4 accent-[#3B6486]"
               />
             </label>
 
@@ -830,7 +830,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                 type="checkbox"
                 checked={active}
                 onChange={(e) => setActive(e.target.checked)}
-                className="h-4 w-4 accent-[#2563EB]"
+                className="h-4 w-4 accent-[#3B6486]"
               />
             </label>
           </section>
@@ -854,7 +854,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                   setStockQuantity(String(val));
                   if (val === 0) setAvailability("Out of Stock");
                 }}
-                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm font-bold text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm font-bold text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -867,7 +867,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                 onChange={(e) =>
                   setAvailability(e.target.value as AdminProductAvailability)
                 }
-                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm font-semibold text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm font-semibold text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
               >
                 <option value="In Stock">In Stock</option>
                 <option value="Limited Stock">Limited Stock</option>
@@ -885,7 +885,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                 value={storageLocation}
                 onChange={(e) => setStorageLocation(e.target.value)}
                 placeholder="e.g., Rack A1 - Shelf 2"
-                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -898,7 +898,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                 value={serialNumber}
                 onChange={(e) => setSerialNumber(e.target.value)}
                 placeholder="e.g., SN-DL5430-88412"
-                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 font-mono text-sm text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 font-mono text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
               />
             </div>
           </section>
@@ -917,7 +917,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                 type="text"
                 value={warrantyType}
                 onChange={(e) => setWarrantyType(e.target.value)}
-                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -930,7 +930,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                 value={warrantyDuration}
                 onChange={(e) => setWarrantyDuration(e.target.value)}
                 placeholder="e.g., 6 Months / 1 Year"
-                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -943,7 +943,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                 value={warrantyProvider}
                 onChange={(e) => setWarrantyProvider(e.target.value)}
                 placeholder="e.g., NAMMA TECH MART / Dell India"
-                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -956,7 +956,7 @@ export function ProductForm({ existingProduct }: ProductFormProps) {
                 value={warrantyDescription}
                 onChange={(e) => setWarrantyDescription(e.target.value)}
                 placeholder="What components are covered..."
-                className="w-full rounded-xl border border-neutral-200 bg-[#F8FAFC] p-3 text-sm text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-neutral-200 bg-[#F8FAFC] p-3 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
               />
             </div>
           </section>

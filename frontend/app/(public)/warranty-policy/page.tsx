@@ -15,7 +15,7 @@ export default function WarrantyPolicyPage() {
           aria-label="Breadcrumb"
           className="flex items-center gap-1.5 text-xs font-medium text-neutral-500 mb-4"
         >
-          <Link href="/" className="hover:text-[#2563EB]">
+          <Link href="/" className="hover:text-[#3B6486]">
             Home
           </Link>
           <ChevronRight className="h-3.5 w-3.5 text-neutral-400" />
@@ -62,7 +62,7 @@ export default function WarrantyPolicyPage() {
               warranty. Contact our support team on WhatsApp or at{" "}
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
-                className="font-semibold text-[#2563EB] hover:underline"
+                className="font-semibold text-[#3B6486] hover:underline"
               >
                 {SITE_CONFIG.email}
               </a>{" "}

@@ -28,7 +28,7 @@ export function FeaturedProducts() {
         <RevealOnScroll>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-4 mb-5 sm:mb-9">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#2563EB]">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#3B6486]">
                 Top Hardware
               </span>
               <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E293B]">
@@ -54,7 +54,7 @@ export function FeaturedProducts() {
                       onClick={() => setActiveCondition(tab)}
                       className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                         isActive
-                          ? "bg-[#2563EB] text-white shadow-sm"
+                          ? "bg-[#3B6486] text-white shadow-sm"
                           : "text-neutral-600 hover:text-[#1E293B] hover:bg-[#F8FAFC]"
                       }`}
                     >
@@ -66,7 +66,7 @@ export function FeaturedProducts() {
 
               <Link
                 href="/products"
-                className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#1E293B] hover:text-[#2563EB] transition-colors"
+                className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#1E293B] hover:text-[#3B6486] transition-colors"
               >
                 <span>View All</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

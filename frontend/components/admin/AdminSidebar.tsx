@@ -88,7 +88,7 @@ export function AdminSidebar({ mobileOpen, onCloseMobile }: AdminSidebarProps) {
       </div>
 
       <div className="px-4 pt-3 pb-1.5">
-        <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#2563EB]">
+        <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#3B6486]">
           Admin Console
         </span>
       </div>
@@ -111,7 +111,7 @@ export function AdminSidebar({ mobileOpen, onCloseMobile }: AdminSidebarProps) {
               onClick={onCloseMobile}
               className={`group flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all ${
                 isActive
-                  ? "bg-[#2563EB] text-white shadow-sm shadow-[#2563EB]/20"
+                  ? "bg-[#3B6486] text-white shadow-sm shadow-[#3B6486]/20"
                   : "text-neutral-300 hover:bg-white/10 hover:text-white"
               }`}
             >
@@ -119,7 +119,7 @@ export function AdminSidebar({ mobileOpen, onCloseMobile }: AdminSidebarProps) {
                 className={`h-4 w-4 shrink-0 ${
                   isActive
                     ? "text-white"
-                    : "text-neutral-400 group-hover:text-[#2563EB]"
+                    : "text-neutral-400 group-hover:text-[#3B6486]"
                 }`}
               />
               <span className="truncate">{item.label}</span>

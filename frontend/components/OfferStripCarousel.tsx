@@ -15,30 +15,30 @@ function getThemeOverlay(theme: StripOffer["colorTheme"]) {
     case "blue":
       return {
         gradient:
-          "from-[#0f2b6b]/95 via-[#1d4ed8]/88 to-[#0d9488]/90",
-        accentText: "text-amber-300",
-        badgeBg: "bg-white text-[#1d4ed8]",
+          "from-[#1E293B]/95 via-[#2D4F6C]/90 to-[#3B6486]/90",
+        accentText: "text-sky-200",
+        badgeBg: "bg-white text-[#2D4F6C]",
         ctaBtn:
-          "bg-amber-300 text-[#1e293b] hover:bg-white hover:text-[#1d4ed8]",
+          "bg-white text-[#1E293B] hover:bg-sky-50 hover:text-[#2D4F6C]",
       };
     case "purple":
       return {
         gradient:
-          "from-[#4c1d95]/95 via-[#7e22ce]/88 to-[#c2410c]/90",
-        accentText: "text-amber-300",
-        badgeBg: "bg-white text-[#6b21a8]",
+          "from-[#262F44]/95 via-[#3B4A6B]/90 to-[#2D4F6C]/90",
+        accentText: "text-slate-200",
+        badgeBg: "bg-white text-[#262F44]",
         ctaBtn:
-          "bg-amber-300 text-[#1E293B] hover:bg-white hover:text-[#6b21a8]",
+          "bg-white text-[#1E293B] hover:bg-slate-100 hover:text-[#262F44]",
       };
     case "amber":
     default:
       return {
         gradient:
-          "from-[#1E3A8A]/95 via-[#2563EB]/90 to-[#1E293B]/95",
-        accentText: "text-[#7DD3FC]",
-        badgeBg: "bg-white text-[#1D4ED8]",
+          "from-[#243B53]/95 via-[#3B6486]/90 to-[#1E293B]/95",
+        accentText: "text-[#BFDBFE]",
+        badgeBg: "bg-white text-[#2D4F6C]",
         ctaBtn:
-          "bg-white text-[#1E293B] hover:bg-[#1E293B] hover:text-white",
+          "bg-white text-[#1E293B] hover:bg-slate-100 hover:text-[#2D4F6C]",
       };
   }
 }
@@ -79,7 +79,7 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
       onFocusCapture={() => setIsPaused(true)}
       onBlurCapture={() => setIsPaused(false)}
     >
-      <div className="relative overflow-hidden rounded-2xl border-2 border-[#2563EB]/70 shadow-[0_14px_32px_rgba(37,99,235,0.2)]">
+      <div className="relative overflow-hidden rounded-2xl border border-white/15 shadow-[0_14px_32px_rgba(15,23,42,0.28)]">
         {/* Full-Bleed Background Image */}
         <Image
           src={current.bgImage}
@@ -202,7 +202,7 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
               aria-label={`View offer ${idx + 1}: ${offer.tag}`}
               className={`h-2.5 rounded-full transition-all cursor-pointer ${
                 isCurrent
-                  ? "w-7 bg-[#2563EB]"
+                  ? "w-7 bg-[#3B6486]"
                   : "w-2.5 bg-neutral-300 hover:bg-neutral-400"
               }`}
             />

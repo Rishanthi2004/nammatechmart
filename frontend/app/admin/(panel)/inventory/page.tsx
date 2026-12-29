@@ -71,7 +71,7 @@ export default function AdminInventoryPage() {
   return (
     <div className="space-y-6">
       <div>
-        <span className="text-xs font-extrabold uppercase tracking-widest text-[#2563EB]">
+        <span className="text-xs font-extrabold uppercase tracking-widest text-[#3B6486]">
           Warehouse &amp; Stock
         </span>
         <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E293B]">
@@ -83,7 +83,7 @@ export default function AdminInventoryPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 flex items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <AlertTriangle className="h-5 w-5 text-[#2563EB] shrink-0 mt-0.5" />
+            <AlertTriangle className="h-5 w-5 text-[#3B6486] shrink-0 mt-0.5" />
             <div>
               <p className="text-sm font-extrabold text-[#1E293B]">
                 Low-Stock Alerts ({lowStockItems.length})
@@ -100,7 +100,7 @@ export default function AdminInventoryPage() {
                 prev === "Low Stock" ? "All" : "Low Stock"
               )
             }
-            className="rounded-lg bg-white border border-amber-300 px-3 py-1.5 text-xs font-bold text-[#1E293B] hover:bg-[#2563EB] hover:text-white transition-colors shrink-0 cursor-pointer"
+            className="rounded-lg bg-white border border-amber-300 px-3 py-1.5 text-xs font-bold text-[#1E293B] hover:bg-[#3B6486] hover:text-white transition-colors shrink-0 cursor-pointer"
           >
             {filterMode === "Low Stock" ? "Show All" : "Filter Low Stock"}
           </button>
@@ -203,7 +203,7 @@ export default function AdminInventoryPage() {
                       <button
                         type="button"
                         onClick={() => openAdjustModal(p, "Adjustment")}
-                        className="inline-flex items-center gap-1 rounded-lg border border-neutral-200 bg-white px-2.5 py-1.5 text-xs font-bold text-[#1E293B] hover:border-[#2563EB] hover:text-[#2563EB] transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-lg border border-neutral-200 bg-white px-2.5 py-1.5 text-xs font-bold text-[#1E293B] hover:border-[#3B6486] hover:text-[#3B6486] transition-colors cursor-pointer"
                       >
                         <SlidersHorizontal className="h-3.5 w-3.5" />
                         <span>Adjust</span>
@@ -220,7 +220,7 @@ export default function AdminInventoryPage() {
       {/* Stock Movement History */}
       <div className="rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6 shadow-xs space-y-4">
         <div className="flex items-center gap-2">
-          <History className="h-4 w-4 text-[#2563EB]" />
+          <History className="h-4 w-4 text-[#3B6486]" />
           <h2 className="text-base font-extrabold text-[#1E293B]">
             Stock Movement History
           </h2>
@@ -331,7 +331,7 @@ export default function AdminInventoryPage() {
                   setFormError("");
                   setAdjustQty(e.target.value);
                 }}
-                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm font-bold text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm font-bold text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -344,7 +344,7 @@ export default function AdminInventoryPage() {
                 value={adjustReason}
                 onChange={(e) => setAdjustReason(e.target.value)}
                 placeholder="e.g., Supplier restock / Customer dispatch / Physical audit"
-                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -364,7 +364,7 @@ export default function AdminInventoryPage() {
               </button>
               <button
                 type="submit"
-                className="rounded-xl bg-[#2563EB] px-5 py-2 text-xs font-bold text-white hover:bg-[#1D4ED8] cursor-pointer"
+                className="rounded-xl bg-[#3B6486] px-5 py-2 text-xs font-bold text-white hover:bg-[#2D4F6C] cursor-pointer"
               >
                 Update Stock
               </button>

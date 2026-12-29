@@ -61,7 +61,7 @@ interface InteractiveCardProps {
 export function InteractiveCard({
   children,
   className = "",
-  glowColor = "rgba(37, 99, 235, 0.2)",
+  glowColor = "rgba(59,100,134, 0.2)",
   maxTilt = 5,
 }: InteractiveCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);

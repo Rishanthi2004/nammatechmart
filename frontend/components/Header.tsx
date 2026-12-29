@@ -67,7 +67,7 @@ export function Header() {
               }
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-[#1D4ED8] transition-all"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#3B6486] px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-[#2D4F6C] transition-all"
               aria-label="Enquire on WhatsApp"
             >
               <MessageCircle className="h-4 w-4 shrink-0" />
@@ -108,18 +108,18 @@ export function Header() {
                     href={link.href}
                     className={`relative inline-flex items-center gap-1.5 py-2.5 text-sm font-semibold transition-colors ${
                       isActive
-                        ? "text-[#2563EB]"
-                        : "text-[#1E293B] hover:text-[#2563EB]"
+                        ? "text-[#3B6486]"
+                        : "text-[#1E293B] hover:text-[#3B6486]"
                     }`}
                   >
                     <span>{link.label}</span>
                     {link.badge && (
-                      <span className="rounded bg-[#2563EB] px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none text-white">
+                      <span className="rounded bg-[#3B6486] px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none text-white">
                         {link.badge}
                       </span>
                     )}
                     {isActive && (
-                      <span className="absolute inset-x-0 -bottom-[1px] h-0.5 bg-[#2563EB] rounded-full" />
+                      <span className="absolute inset-x-0 -bottom-[1px] h-0.5 bg-[#3B6486] rounded-full" />
                     )}
                   </Link>
                 </li>
@@ -129,21 +129,21 @@ export function Header() {
           <div className="flex items-center gap-4 text-xs text-neutral-500">
             <Link
               href="/laptops?condition=Refurbished"
-              className="hover:text-[#2563EB] font-medium transition-colors"
+              className="hover:text-[#3B6486] font-medium transition-colors"
             >
               Certified Refurbished
             </Link>
             <span className="text-neutral-300">•</span>
             <Link
               href="/products?category=Monitors"
-              className="hover:text-[#2563EB] font-medium transition-colors"
+              className="hover:text-[#3B6486] font-medium transition-colors"
             >
               Monitors
             </Link>
             <span className="text-neutral-300">•</span>
             <Link
               href="/products?category=Computer+Components"
-              className="hover:text-[#2563EB] font-medium transition-colors"
+              className="hover:text-[#3B6486] font-medium transition-colors"
             >
               SSD &amp; RAM Upgrades
             </Link>
@@ -170,13 +170,13 @@ export function Header() {
                   onClick={() => setMobileOpen(false)}
                   className={`flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-semibold transition-colors ${
                     isActive
-                      ? "bg-[#2563EB]/10 text-[#2563EB]"
+                      ? "bg-[#3B6486]/10 text-[#3B6486]"
                       : "text-[#1E293B] hover:bg-[#F8FAFC]"
                   }`}
                 >
                   <span>{link.label}</span>
                   {link.badge && (
-                    <span className="rounded bg-[#2563EB] px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">
+                    <span className="rounded bg-[#3B6486] px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">
                       {link.badge}
                     </span>
                   )}

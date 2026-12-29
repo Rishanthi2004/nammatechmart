@@ -3,8 +3,8 @@
 :root {
   --background: #ffffff;
   --foreground: #1e293b;
-  --brand-orange: #2563eb;
-  --brand-orange-hover: #1d4ed8;
+  --brand-orange: #3B6486;
+  --brand-orange-hover: #2D4F6C;
   --brand-charcoal: #1e293b;
   --brand-surface: #f8fafc;
 }
@@ -12,8 +12,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-brand-orange: #2563eb;
-  --color-brand-orange-dark: #1d4ed8;
+  --color-brand-orange: #3B6486;
+  --color-brand-orange-dark: #2D4F6C;
   --color-brand-charcoal: #1e293b;
   --color-brand-surface: #f8fafc;
   --font-sans: "Inter", "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -125,7 +125,7 @@ body {
 }
 
 .text-gradient-flow {
-  background: linear-gradient(120deg, #2563eb 0%, #0ea5e9 50%, #1d4ed8 100%);
+  background: linear-gradient(120deg, #3B6486 0%, #648DAE 50%, #2D4F6C 100%);
   background-size: 200% 200%;
   -webkit-background-clip: text;
   background-clip: text;

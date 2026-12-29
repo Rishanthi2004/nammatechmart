@@ -153,7 +153,7 @@ export function ProductCatalogue({
             aria-label="Breadcrumb"
             className="flex items-center gap-1.5 text-xs font-medium text-neutral-500 mb-3"
           >
-            <Link href="/" className="hover:text-[#2563EB] transition-colors">
+            <Link href="/" className="hover:text-[#3B6486] transition-colors">
               Home
             </Link>
             <ChevronRight className="h-3.5 w-3.5 text-neutral-400" />
@@ -216,9 +216,9 @@ export function ProductCatalogue({
                 <button
                   type="button"
                   onClick={() => setMobileFiltersOpen(true)}
-                  className="lg:hidden inline-flex items-center gap-2 h-10 rounded-lg border border-neutral-200 bg-[#F8FAFC] px-3.5 text-xs font-bold text-[#1E293B] hover:border-[#2563EB]"
+                  className="lg:hidden inline-flex items-center gap-2 h-10 rounded-lg border border-neutral-200 bg-[#F8FAFC] px-3.5 text-xs font-bold text-[#1E293B] hover:border-[#3B6486]"
                 >
-                  <SlidersHorizontal className="h-4 w-4 text-[#2563EB]" />
+                  <SlidersHorizontal className="h-4 w-4 text-[#3B6486]" />
                   <span>Filters</span>
                 </button>
 
@@ -235,7 +235,7 @@ export function ProductCatalogue({
                     onChange={(e) =>
                       handleFilterChange("sort", e.target.value as SortOption)
                     }
-                    className="w-full sm:w-auto h-10 rounded-lg border border-neutral-200 bg-[#F8FAFC] px-3 text-xs sm:text-sm font-semibold text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none cursor-pointer"
+                    className="w-full sm:w-auto h-10 rounded-lg border border-neutral-200 bg-[#F8FAFC] px-3 text-xs sm:text-sm font-semibold text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none cursor-pointer"
                   >
                     <option value="latest">Latest Products</option>
                     <option value="name-asc">Name A–Z</option>
@@ -258,7 +258,7 @@ export function ProductCatalogue({
                         chip.key === "search" ? "" : "All"
                       )
                     }
-                    className="inline-flex items-center gap-1.5 rounded-full bg-white border border-neutral-200 px-3 py-1 text-xs font-semibold text-[#1E293B] hover:border-[#2563EB] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white border border-neutral-200 px-3 py-1 text-xs font-semibold text-[#1E293B] hover:border-[#3B6486] transition-colors cursor-pointer"
                   >
                     <span className="text-neutral-400">{chip.label}:</span>
                     <span>{chip.value}</span>
@@ -268,7 +268,7 @@ export function ProductCatalogue({
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="text-xs font-bold text-[#2563EB] hover:underline px-2 py-1 cursor-pointer"
+                  className="text-xs font-bold text-[#3B6486] hover:underline px-2 py-1 cursor-pointer"
                 >
                   Clear all
                 </button>

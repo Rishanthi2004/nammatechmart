@@ -52,7 +52,7 @@ function FilterSelectGroup({
         value={value}
         onChange={(e) => onSelect(e.target.value)}
         aria-label={`Filter by ${label}`}
-        className="w-full h-10 rounded-lg border border-neutral-200 bg-white px-3 text-sm font-medium text-[#1E293B] transition-colors focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 cursor-pointer"
+        className="w-full h-10 rounded-lg border border-neutral-200 bg-white px-3 text-sm font-medium text-[#1E293B] transition-colors focus:border-[#3B6486] focus:outline-none focus:ring-2 focus:ring-[#3B6486]/20 cursor-pointer"
       >
         <option value="All">All {label}</option>
         {items.map((item) => (
@@ -81,13 +81,13 @@ export function FilterSidebar({
     <div className="space-y-5">
       <div className="flex items-center justify-between pb-3 border-b border-neutral-200">
         <div className="flex items-center gap-2 text-sm font-extrabold text-[#1E293B]">
-          <SlidersHorizontal className="h-4 w-4 text-[#2563EB]" />
+          <SlidersHorizontal className="h-4 w-4 text-[#3B6486]" />
           <span>Filter Hardware</span>
         </div>
         <button
           type="button"
           onClick={onReset}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-neutral-500 hover:text-[#2563EB] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-neutral-500 hover:text-[#3B6486] transition-colors cursor-pointer"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           <span>Reset</span>
@@ -109,8 +109,8 @@ export function FilterSidebar({
                 onClick={() => onChange("condition", cond)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#2563EB] text-white shadow-sm"
-                    : "bg-[#F8FAFC] text-[#1E293B] border border-neutral-200 hover:border-[#2563EB]"
+                    ? "bg-[#3B6486] text-white shadow-sm"
+                    : "bg-[#F8FAFC] text-[#1E293B] border border-neutral-200 hover:border-[#3B6486]"
                 }`}
               >
                 {cond}
@@ -210,7 +210,7 @@ export function FilterSidebar({
             <button
               type="button"
               onClick={onCloseMobile}
-              className="mt-6 w-full rounded-lg bg-[#1E293B] py-3 text-sm font-bold text-white hover:bg-[#2563EB] transition-colors"
+              className="mt-6 w-full rounded-lg bg-[#1E293B] py-3 text-sm font-bold text-white hover:bg-[#3B6486] transition-colors"
             >
               Show Results
             </button>

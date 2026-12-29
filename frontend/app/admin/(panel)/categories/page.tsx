@@ -104,7 +104,7 @@ export default function AdminCategoriesPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <span className="text-xs font-extrabold uppercase tracking-widest text-[#2563EB]">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#3B6486]">
             Taxonomy
           </span>
           <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E293B]">
@@ -114,7 +114,7 @@ export default function AdminCategoriesPage() {
         <button
           type="button"
           onClick={openAddModal}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#1D4ED8] transition-colors self-start sm:self-auto cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#3B6486] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#2D4F6C] transition-colors self-start sm:self-auto cursor-pointer"
         >
           <Plus className="h-4 w-4" />
           <span>Add Category</span>
@@ -124,7 +124,7 @@ export default function AdminCategoriesPage() {
       <div className="rounded-2xl border border-neutral-200 bg-white shadow-xs overflow-hidden">
         {sortedCategories.length === 0 ? (
           <div className="py-14 text-center px-4">
-            <FolderTree className="h-10 w-10 text-[#2563EB] mx-auto mb-3" />
+            <FolderTree className="h-10 w-10 text-[#3B6486] mx-auto mb-3" />
             <p className="font-bold text-[#1E293B]">No Categories Added</p>
           </div>
         ) : (
@@ -155,7 +155,7 @@ export default function AdminCategoriesPage() {
                           disabled={idx === 0}
                           onClick={() => moveCategoryOrder(cat.id, "up")}
                           aria-label={`Move ${cat.name} up`}
-                          className="rounded-lg border border-neutral-200 bg-white p-1 text-neutral-600 hover:border-[#2563EB] disabled:opacity-35 cursor-pointer"
+                          className="rounded-lg border border-neutral-200 bg-white p-1 text-neutral-600 hover:border-[#3B6486] disabled:opacity-35 cursor-pointer"
                         >
                           <ArrowUp className="h-3.5 w-3.5" />
                         </button>
@@ -164,7 +164,7 @@ export default function AdminCategoriesPage() {
                           disabled={idx === sortedCategories.length - 1}
                           onClick={() => moveCategoryOrder(cat.id, "down")}
                           aria-label={`Move ${cat.name} down`}
-                          className="rounded-lg border border-neutral-200 bg-white p-1 text-neutral-600 hover:border-[#2563EB] disabled:opacity-35 cursor-pointer"
+                          className="rounded-lg border border-neutral-200 bg-white p-1 text-neutral-600 hover:border-[#3B6486] disabled:opacity-35 cursor-pointer"
                         >
                           <ArrowDown className="h-3.5 w-3.5" />
                         </button>
@@ -228,7 +228,7 @@ export default function AdminCategoriesPage() {
                           type="button"
                           onClick={() => openEditModal(cat)}
                           aria-label={`Edit ${cat.name}`}
-                          className="rounded-lg border border-neutral-200 bg-white p-2 text-neutral-700 hover:border-[#2563EB] hover:text-[#2563EB] cursor-pointer"
+                          className="rounded-lg border border-neutral-200 bg-white p-2 text-neutral-700 hover:border-[#3B6486] hover:text-[#3B6486] cursor-pointer"
                         >
                           <Edit3 className="h-3.5 w-3.5" />
                         </button>
@@ -288,7 +288,7 @@ export default function AdminCategoriesPage() {
                 value={catName}
                 onChange={(e) => setCatName(e.target.value)}
                 placeholder="e.g., Workstation Laptops"
-                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -297,7 +297,7 @@ export default function AdminCategoriesPage() {
                 <label className="block text-xs font-bold uppercase tracking-wider text-neutral-500">
                   Category Image
                 </label>
-                <label className="inline-flex items-center gap-1.5 rounded-lg bg-[#1E293B] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-[#2563EB] cursor-pointer">
+                <label className="inline-flex items-center gap-1.5 rounded-lg bg-[#1E293B] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-[#3B6486] cursor-pointer">
                   <Upload className="h-3 w-3" />
                   <span>Upload Image</span>
                   <input
@@ -313,7 +313,7 @@ export default function AdminCategoriesPage() {
                 value={catImage}
                 onChange={(e) => setCatImage(e.target.value)}
                 placeholder="/images/prod-dell-latitude.jpg"
-                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
               />
               {catImage && (
                 <div className="h-28 w-40 rounded-xl overflow-hidden border border-neutral-200 bg-[#F8FAFC]">
@@ -343,12 +343,12 @@ export default function AdminCategoriesPage() {
                     }
                   }}
                   placeholder="Add subcategory name..."
-                  className="flex-1 h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                  className="flex-1 h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={handleAddSub}
-                  className="rounded-xl bg-[#1E293B] px-4 text-xs font-bold text-white hover:bg-[#2563EB] cursor-pointer"
+                  className="rounded-xl bg-[#1E293B] px-4 text-xs font-bold text-white hover:bg-[#3B6486] cursor-pointer"
                 >
                   Add
                 </button>
@@ -384,7 +384,7 @@ export default function AdminCategoriesPage() {
                 type="checkbox"
                 checked={catEnabled}
                 onChange={(e) => setCatEnabled(e.target.checked)}
-                className="h-4 w-4 accent-[#2563EB]"
+                className="h-4 w-4 accent-[#3B6486]"
               />
             </label>
 
@@ -398,7 +398,7 @@ export default function AdminCategoriesPage() {
               </button>
               <button
                 type="submit"
-                className="rounded-xl bg-[#2563EB] px-5 py-2 text-xs font-bold text-white hover:bg-[#1D4ED8] cursor-pointer"
+                className="rounded-xl bg-[#3B6486] px-5 py-2 text-xs font-bold text-white hover:bg-[#2D4F6C] cursor-pointer"
               >
                 {editing ? "Save Changes" : "Create Category"}
               </button>

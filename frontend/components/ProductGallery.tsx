@@ -48,7 +48,7 @@ export function ProductGallery({
             condition === "New"
               ? "bg-[#1E293B]"
               : condition === "Refurbished"
-              ? "bg-[#2563EB]"
+              ? "bg-[#3B6486]"
               : "bg-neutral-700"
           }`}
         >
@@ -61,7 +61,7 @@ export function ProductGallery({
               type="button"
               onClick={handlePrev}
               aria-label="Previous product image"
-              className="absolute left-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#1E293B] shadow-md hover:bg-[#2563EB] hover:text-white transition-colors cursor-pointer"
+              className="absolute left-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#1E293B] shadow-md hover:bg-[#3B6486] hover:text-white transition-colors cursor-pointer"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -69,7 +69,7 @@ export function ProductGallery({
               type="button"
               onClick={handleNext}
               aria-label="Next product image"
-              className="absolute right-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#1E293B] shadow-md hover:bg-[#2563EB] hover:text-white transition-colors cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#1E293B] shadow-md hover:bg-[#3B6486] hover:text-white transition-colors cursor-pointer"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -90,7 +90,7 @@ export function ProductGallery({
                 aria-label={`Select image ${idx + 1}`}
                 className={`relative aspect-[4/3] overflow-hidden rounded-xl border-2 bg-[#F8FAFC] transition-all cursor-pointer ${
                   isSelected
-                    ? "border-[#2563EB] ring-2 ring-[#2563EB]/20"
+                    ? "border-[#3B6486] ring-2 ring-[#3B6486]/20"
                     : "border-neutral-200 hover:border-neutral-400 opacity-80 hover:opacity-100"
                 }`}
               >

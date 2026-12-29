@@ -13,14 +13,14 @@ interface WatchOutOffersGridProps {
 function getCardBackdrop(accent: SpotlightOfferCard["accentColor"]) {
   switch (accent) {
     case "blue":
-      return "from-[#0e2d52] via-[#133b6c] to-[#1a1f2b]";
+      return "from-[#1E293B] via-[#28425B] to-[#0F172A]";
     case "emerald":
-      return "from-[#14332b] via-[#1c4439] to-[#1c1f22]";
+      return "from-[#1E2E35] via-[#264148] to-[#0F172A]";
     case "amber":
-      return "from-[#4a280c] via-[#312214] to-[#1c1c1c]";
+      return "from-[#273142] via-[#323F54] to-[#0F172A]";
     case "orange":
     default:
-      return "from-[#1E3A8A] via-[#1E293B] to-[#0F172A]";
+      return "from-[#243B53] via-[#1E293B] to-[#0F172A]";
   }
 }
 
@@ -29,10 +29,10 @@ export function WatchOutOffersGrid({ cards }: WatchOutOffersGridProps) {
 
   return (
     <RevealOnScroll>
-      <section className="rounded-2xl sm:rounded-3xl bg-[#0F172A] text-white p-4 sm:p-9 shadow-2xl border-2 border-[#2563EB]/40">
+      <section className="rounded-2xl sm:rounded-3xl bg-[#0F172A] text-white p-4 sm:p-9 shadow-xl border border-slate-700/70">
         <div className="flex items-end justify-between gap-3 mb-4 sm:mb-6">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2563EB] px-2.5 sm:px-3 py-0.5 text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-white">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#3B6486] px-2.5 sm:px-3 py-0.5 text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-white">
               <Flame className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
               <span>Spotlight Deals</span>
             </span>
@@ -42,7 +42,7 @@ export function WatchOutOffersGrid({ cards }: WatchOutOffersGridProps) {
           </div>
           <Link
             href="/offers"
-            className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-[#2563EB] hover:text-[#60A5FA] transition-colors shrink-0"
+            className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-[#3B6486] hover:text-[#93B8D4] transition-colors shrink-0"
           >
             <span>All Offers</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -61,11 +61,11 @@ export function WatchOutOffersGrid({ cards }: WatchOutOffersGridProps) {
                   href={card.href}
                   className={`group relative overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-r ${getCardBackdrop(
                     card.accentColor
-                  )} p-4 sm:p-5 h-full flex items-center justify-between gap-3 sm:gap-4 transition-all duration-300 hover:border-[#2563EB] hover:shadow-[0_16px_36px_rgba(37,99,235,0.25)]`}
+                  )} p-4 sm:p-5 h-full flex items-center justify-between gap-3 sm:gap-4 transition-all duration-300 hover:border-[#3B6486] hover:shadow-[0_16px_36px_rgba(59,100,134,0.25)]`}
                 >
                   <span aria-hidden="true" className="shine-sweep" />
                   <div className="flex-1 space-y-2 z-10">
-                    <span className="inline-block rounded-md bg-[#2563EB] px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
+                    <span className="inline-block rounded-md bg-[#3B6486] px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
                       {card.badge}
                     </span>
 
@@ -74,7 +74,7 @@ export function WatchOutOffersGrid({ cards }: WatchOutOffersGridProps) {
                     </h3>
 
                     <div className="pt-0.5">
-                      <span className="inline-flex items-center gap-1 rounded-lg bg-white px-3 py-1.5 text-[11px] sm:text-xs font-extrabold text-[#1E293B] group-hover:bg-[#2563EB] group-hover:text-white transition-colors">
+                      <span className="inline-flex items-center gap-1 rounded-lg bg-white px-3 py-1.5 text-[11px] sm:text-xs font-extrabold text-[#1E293B] group-hover:bg-[#3B6486] group-hover:text-white transition-colors">
                         <span>{card.ctaLabel}</span>
                         <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                       </span>
