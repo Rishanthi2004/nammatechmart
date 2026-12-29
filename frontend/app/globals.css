@@ -143,6 +143,19 @@ body {
   }
 }
 
+@keyframes slideFromLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-72px, 0, 0);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0px);
+  }
+}
+
 .animate-fade-up {
   animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -179,6 +192,10 @@ body {
 
 .animate-ken-burns {
   animation: kenBurnsSlow 14s ease-in-out infinite;
+}
+
+.animate-slide-from-left {
+  animation: slideFromLeft 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .text-gradient-flow {
@@ -242,6 +259,7 @@ body {
   .animate-word-spring,
   .animate-marquee,
   .animate-ken-burns,
+  .animate-slide-from-left,
   .text-gradient-flow,
   .shine-sweep,
   .btn-shimmer::after {

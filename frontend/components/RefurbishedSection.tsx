@@ -36,9 +36,9 @@ export function RefurbishedSection() {
   const { getGeneralWhatsAppHref, recordWhatsAppClick } = useStorefront();
 
   return (
-    <section className="py-8 sm:py-14 bg-white">
+    <section className="overflow-x-hidden py-8 sm:py-14 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <RevealOnScroll>
+        <RevealOnScroll direction="left">
           <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-[#1E293B] text-white shadow-xl">
             <div className="h-1.5 w-full bg-[#3B6486]" />
 

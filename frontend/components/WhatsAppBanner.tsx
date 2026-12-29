@@ -8,9 +8,9 @@ export function WhatsAppBanner() {
   const { getGeneralWhatsAppHref, recordWhatsAppClick } = useStorefront();
 
   return (
-    <section className="py-7 sm:py-12 bg-white">
+    <section className="overflow-x-hidden py-7 sm:py-12 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <RevealOnScroll>
+        <RevealOnScroll direction="left">
           <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl bg-[#1E293B] px-5 py-7 sm:px-12 sm:py-12 text-white shadow-xl">
             <div
               aria-hidden="true"

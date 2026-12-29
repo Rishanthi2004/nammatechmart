@@ -28,7 +28,7 @@ export function WatchOutOffersGrid({ cards }: WatchOutOffersGridProps) {
   if (cards.length === 0) return null;
 
   return (
-    <RevealOnScroll>
+    <RevealOnScroll direction="left">
       <section className="rounded-2xl sm:rounded-3xl bg-[#0F172A] text-white p-4 sm:p-9 shadow-xl border border-slate-700/70">
         <div className="flex items-end justify-between gap-3 mb-4 sm:mb-6">
           <div>

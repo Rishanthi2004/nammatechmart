@@ -16,7 +16,7 @@ export function LiveHomeOffersBand() {
   }
 
   return (
-    <section className="py-7 sm:py-12 bg-[#1E293B] border-y border-slate-700/80">
+    <section className="overflow-x-hidden py-7 sm:py-12 bg-[#1E293B] border-y border-slate-700/80">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-4 sm:space-y-6">
         <RevealOnScroll>
           <div className="flex items-end justify-between gap-3">
@@ -40,12 +40,12 @@ export function LiveHomeOffersBand() {
         </RevealOnScroll>
 
         {heroBanners.length > 0 && (
-          <RevealOnScroll delayMs={60}>
+          <RevealOnScroll direction="left" delayMs={60}>
             <OfferBannerCarousel banners={heroBanners} />
           </RevealOnScroll>
         )}
         {stripOffers.length > 0 && (
-          <RevealOnScroll delayMs={120}>
+          <RevealOnScroll direction="left" delayMs={140}>
             <OfferStripCarousel offers={stripOffers} />
           </RevealOnScroll>
         )}

@@ -113,7 +113,7 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
 
           <div
             key={current.id}
-            className="flex-1 flex flex-col md:flex-row items-center justify-center gap-2.5 md:gap-8 px-2 sm:px-3 text-center md:text-left animate-card-pop"
+            className="flex-1 flex flex-col md:flex-row items-center justify-center gap-2.5 md:gap-8 px-2 sm:px-3 text-center md:text-left animate-slide-from-left"
           >
             {/* Left Bold Badge Pill */}
             <div className="flex items-center gap-2 sm:gap-3 shrink-0">

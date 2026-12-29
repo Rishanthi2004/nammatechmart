@@ -102,7 +102,7 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
 
         <div
           key={active.id}
-          className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-4 sm:gap-6 px-11 sm:px-16 py-6 sm:py-12 animate-card-pop"
+          className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-4 sm:gap-6 px-11 sm:px-16 py-6 sm:py-12 animate-slide-from-left"
         >
           {/* Left Bold Copy */}
           <div className="lg:col-span-7 space-y-2 sm:space-y-3.5 text-center sm:text-left">

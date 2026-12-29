@@ -6,6 +6,7 @@ import { useLiveOffers } from "@/hooks/useLiveOffers";
 import { OfferBannerCarousel } from "./OfferBannerCarousel";
 import { OfferStripCarousel } from "./OfferStripCarousel";
 import { WatchOutOffersGrid } from "./WatchOutOffersGrid";
+import { RevealOnScroll } from "./MotionPrimitives";
 
 export function LiveOffersPageBody() {
   const { heroBanners, stripOffers, spotlightCards } = useLiveOffers();
@@ -37,8 +38,16 @@ export function LiveOffersPageBody() {
 
   return (
     <>
-      {heroBanners.length > 0 && <OfferBannerCarousel banners={heroBanners} />}
-      {stripOffers.length > 0 && <OfferStripCarousel offers={stripOffers} />}
+      {heroBanners.length > 0 && (
+        <RevealOnScroll direction="left">
+          <OfferBannerCarousel banners={heroBanners} />
+        </RevealOnScroll>
+      )}
+      {stripOffers.length > 0 && (
+        <RevealOnScroll direction="left" delayMs={120}>
+          <OfferStripCarousel offers={stripOffers} />
+        </RevealOnScroll>
+      )}
       {spotlightCards.length > 0 && (
         <WatchOutOffersGrid cards={spotlightCards} />
       )}

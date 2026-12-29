@@ -6,12 +6,14 @@ interface RevealOnScrollProps {
   children: React.ReactNode;
   className?: string;
   delayMs?: number;
+  direction?: "up" | "left" | "right";
 }
 
 export function RevealOnScroll({
   children,
   className = "",
   delayMs = 0,
+  direction = "up",
 }: RevealOnScrollProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -33,6 +35,18 @@ export function RevealOnScroll({
     return () => observer.disconnect();
   }, []);
 
+  const hiddenClass =
+    direction === "left"
+      ? "opacity-0 -translate-x-16 sm:-translate-x-24 scale-[0.98] blur-[4px]"
+      : direction === "right"
+      ? "opacity-0 translate-x-16 sm:translate-x-24 scale-[0.98] blur-[4px]"
+      : "opacity-0 translate-y-7 scale-[0.94] blur-[5px]";
+
+  const visibleClass =
+    direction === "left" || direction === "right"
+      ? "opacity-100 translate-x-0 scale-100 blur-0"
+      : "opacity-100 translate-y-0 scale-100 blur-0";
+
   return (
     <div
       ref={ref}
@@ -40,10 +54,8 @@ export function RevealOnScroll({
         transitionDelay: visible ? `${delayMs}ms` : "0ms",
         transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
       }}
-      className={`transition-[opacity,transform,filter] duration-600 will-change-transform ${
-        visible
-          ? "opacity-100 translate-y-0 scale-100 blur-0"
-          : "opacity-0 translate-y-7 scale-[0.94] blur-[5px]"
+      className={`transition-[opacity,transform,filter] duration-700 will-change-transform ${
+        visible ? visibleClass : hiddenClass
       } ${className}`}
     >
       {children}
