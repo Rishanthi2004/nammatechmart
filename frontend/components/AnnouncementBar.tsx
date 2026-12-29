@@ -33,7 +33,7 @@ export function AnnouncementBar() {
             href="/offers"
             className="text-xs font-extrabold uppercase tracking-wide text-sky-300 hover:text-white transition-colors"
           >
-            View Deals &rarr;
+            See Offers &rarr;
           </Link>
           <span className="text-white/40">|</span>
           <a

@@ -16,7 +16,7 @@ export function CategorySection() {
           <RevealOnScroll direction="left">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-[#3B6486]">
-                Categories
+                Shop by Category
               </span>
               <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E293B]">
                 Explore Our Categories
@@ -28,7 +28,7 @@ export function CategorySection() {
               href="/products"
               className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#1E293B] hover:text-[#3B6486] transition-colors self-start sm:self-auto"
             >
-              <span>All Products</span>
+              <span>View Products</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </RevealOnScroll>

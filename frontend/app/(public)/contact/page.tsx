@@ -168,11 +168,11 @@ export default function ContactPage() {
           <RevealOnScroll direction="right" delayMs={80} once className="lg:col-span-7">
             <div className="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8 shadow-xs">
               <h2 className="text-xl font-extrabold text-[#1E293B]">
-                Send a Product Enquiry
+                Send Us a Message
               </h2>
               <p className="mt-1 text-sm text-neutral-500">
-                Share your requirements below and we will open a pre-filled
-                WhatsApp chat with our specialist.
+                Tell us what you need and we will open a quick WhatsApp chat
+                with our team.
               </p>
 
               <form onSubmit={handleSubmit} className="mt-6 space-y-5">
@@ -277,7 +277,7 @@ export default function ContactPage() {
                   className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#3B6486] px-7 py-3.5 text-sm font-bold text-white shadow-md hover:bg-[#2D4F6C] transition-colors cursor-pointer"
                 >
                   <Send className="h-4 w-4" />
-                  <span>Send Enquiry via WhatsApp</span>
+                  <span>Send Message on WhatsApp</span>
                 </button>
               </form>
             </div>

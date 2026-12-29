@@ -11,7 +11,7 @@ export const SITE_CONFIG = {
   address: "SP Road Tech Plaza, Bengaluru, Karnataka 560002",
   workingHours: "Mon – Sat: 10:00 AM – 8:00 PM",
   announcementText:
-    "New & Refurbished Laptops • Desktops • Gaming PCs • Accessories",
+    "New, refurbished & used laptops, desktops, and accessories.",
   social: {
     instagram: "https://instagram.com",
     facebook: "https://facebook.com",

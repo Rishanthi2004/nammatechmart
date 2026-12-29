@@ -23,13 +23,13 @@ export function WhatsAppBanner() {
           <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <RevealOnScroll direction="left" className="max-w-xl space-y-1.5">
               <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#93B8D4]">
-                Direct Support
+                Need Help?
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
                 Looking for the Right Computer?
               </h2>
               <p className="text-sm sm:text-base text-neutral-300">
-                Chat directly with our team.
+                Talk to our team for honest advice and today&apos;s best price.
               </p>
             </RevealOnScroll>
 
@@ -47,7 +47,7 @@ export function WhatsAppBanner() {
                 className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#3B6486] px-7 py-4 text-sm sm:text-base font-bold text-white shadow-lg shadow-[#3B6486]/25 hover:bg-[#2D4F6C] hover:-translate-y-0.5 transition-all"
               >
                 <MessageCircle className="h-5 w-5" />
-                <span>Chat With Us</span>
+                <span>Contact Us</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
             </RevealOnScroll>

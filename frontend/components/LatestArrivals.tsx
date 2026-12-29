@@ -44,7 +44,7 @@ export function LatestArrivals({ products: initialProducts }: LatestArrivalsProp
           <RevealOnScroll direction="left">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-[#3B6486]">
-                Just Added
+                New Stock
               </span>
               <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E293B]">
                 Latest Arrivals

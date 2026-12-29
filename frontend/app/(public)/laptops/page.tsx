@@ -4,9 +4,9 @@ import { ProductCatalogue } from "@/components/ProductCatalogue";
 import { CatalogueSkeleton } from "@/components/CatalogueSkeleton";
 
 export const metadata: Metadata = {
-  title: "New, Refurbished & Second-Hand Laptops",
+  title: "New, Refurbished & Used Laptops",
   description:
-    "Shop Dell Latitude, HP EliteBook, Lenovo ThinkPad, and ASUS laptops across New, Refurbished, and Second-hand conditions at NAMMA TECH MART.",
+    "Browse Dell, HP, Lenovo, and ASUS laptops in New, Refurbished, and Used condition at NAMMA TECH MART.",
 };
 
 export default function LaptopsPage() {
@@ -15,7 +15,7 @@ export default function LaptopsPage() {
       <ProductCatalogue
         title="Laptops"
         breadcrumbLabel="Laptops"
-        description="Compare factory-new ultrabooks, 40-point certified refurbished Dell Latitude, HP EliteBook & Lenovo ThinkPad models, and verified second-hand laptops."
+        description="Compare new, refurbished, and budget-friendly used laptops checked by our team."
         lockedCategory="Laptops"
         categoryOptionsOverride={[
           "New Laptops",

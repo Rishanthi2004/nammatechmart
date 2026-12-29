@@ -21,10 +21,10 @@ export function LiveOfferPicksSection() {
         <RevealOnScroll direction="left">
           <div>
             <span className="text-xs font-bold uppercase tracking-widest text-[#3B6486]">
-              Highlighted Hardware
+              Top Deals
             </span>
             <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E293B]">
-              Top Offer Picks
+              Popular Offer Picks
             </h2>
           </div>
         </RevealOnScroll>
@@ -33,7 +33,7 @@ export function LiveOfferPicksSection() {
             href="/products"
             className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1E293B] hover:text-[#3B6486] transition-colors self-start sm:self-auto"
           >
-            <span>View All Products</span>
+            <span>View Products</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
         </RevealOnScroll>

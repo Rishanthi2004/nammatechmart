@@ -10,8 +10,8 @@ import {
 const FEATURES = [
   {
     icon: ShieldCheck,
-    title: "Quality Checked",
-    tagline: "Technician tested",
+    title: "Tested Before Sale",
+    tagline: "Checked for speed & battery",
     bgImage: "/images/prod-dell-latitude.jpg",
     overlay: "from-white/95 via-[#F8FAFC]/88 to-[#E2E8F0]/72",
     borderClass: "border-slate-200 hover:border-[#3B6486]/60",
@@ -19,8 +19,8 @@ const FEATURES = [
   },
   {
     icon: Layers,
-    title: "New & Refurbished",
-    tagline: "All budget options",
+    title: "New & Used Options",
+    tagline: "Choices for every budget",
     bgImage: "/images/refurbished-laptops.jpg",
     overlay: "from-white/95 via-[#F1F5F9]/88 to-[#E2E8F0]/72",
     borderClass: "border-slate-200 hover:border-[#3B6486]/60",
@@ -28,8 +28,8 @@ const FEATURES = [
   },
   {
     icon: FileCheck2,
-    title: "Transparent Specs",
-    tagline: "Grade & warranty",
+    title: "Clear Details",
+    tagline: "Real condition & warranty",
     bgImage: "/images/prod-monitor.jpg",
     overlay: "from-white/95 via-[#F8FAFC]/88 to-[#E2E8F0]/72",
     borderClass: "border-slate-200 hover:border-[#3B6486]/60",
@@ -37,8 +37,8 @@ const FEATURES = [
   },
   {
     icon: MessageCircle,
-    title: "WhatsApp Support",
-    tagline: "Direct quick reply",
+    title: "Fast Support",
+    tagline: "Direct help on WhatsApp",
     bgImage: "/images/prod-keyboard-mouse.jpg",
     overlay: "from-white/95 via-[#F1F5F9]/88 to-[#E2E8F0]/72",
     borderClass: "border-slate-200 hover:border-[#3B6486]/60",
@@ -53,10 +53,10 @@ export function WhyChooseUs() {
         <RevealOnScroll direction="left">
           <div className="text-center max-w-xl mx-auto mb-6 sm:mb-11">
             <span className="inline-block rounded-full bg-[#3B6486] px-3 py-0.5 text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-white">
-              Our Promise
+              Why NAMMA TECH MART
             </span>
             <h2 className="mt-1.5 sm:mt-2 text-xl sm:text-3xl font-black uppercase tracking-tight text-[#1E293B]">
-              Why Choose Us?
+              Why Buy From Us?
             </h2>
           </div>
         </RevealOnScroll>

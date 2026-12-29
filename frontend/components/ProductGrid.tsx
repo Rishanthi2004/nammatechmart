@@ -64,11 +64,11 @@ export function ProductGrid({
           <SearchX className="h-7 w-7" />
         </div>
         <h3 className="text-lg font-bold text-[#1E293B]">
-          No Matching Products Found
+          No Products Found
         </h3>
         <p className="mt-1.5 max-w-md text-sm text-neutral-600">
-          Try adjusting your search keywords or clearing one or more hardware
-          filters to explore more products.
+          Try a different search word or clear your filters to see more
+          products.
         </p>
         {onResetFilters && (
           <button
@@ -76,7 +76,7 @@ export function ProductGrid({
             onClick={onResetFilters}
             className="mt-5 inline-flex items-center justify-center rounded-lg bg-[#1E293B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#3B6486] transition-colors cursor-pointer"
           >
-            Reset All Filters
+            Clear Filters
           </button>
         )}
       </div>

@@ -276,7 +276,7 @@ export function LiveProductDetailClient({
               {/* Description */}
               <div className="space-y-2 pt-2 border-t border-neutral-100">
                 <h2 className="text-sm font-bold uppercase tracking-wider text-[#1E293B]">
-                  Product Overview
+                  About This Product
                 </h2>
                 <p className="text-sm leading-relaxed text-neutral-600">
                   {product.description}
@@ -311,14 +311,14 @@ export function LiveProductDetailClient({
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-500">
                   <span className="inline-flex items-center gap-1.5">
                     <CheckCircle2 className="h-3.5 w-3.5 text-[#3B6486]" />
-                    Instant WhatsApp enquiry with pre-filled Product ID
+                    Ask us for stock status and best price on WhatsApp
                   </span>
                   <Link
                     href="/products"
                     className="inline-flex items-center gap-1 font-semibold text-[#1E293B] hover:text-[#3B6486] transition-colors"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" />
-                    <span>Back to Catalogue</span>
+                    <span>View Products</span>
                   </Link>
                 </div>
               </div>
@@ -341,7 +341,7 @@ export function LiveProductDetailClient({
                     More Options
                   </span>
                   <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#1E293B]">
-                    Similar Hardware
+                    Similar Products
                   </h2>
                 </div>
               </RevealOnScroll>
@@ -350,7 +350,7 @@ export function LiveProductDetailClient({
                   href="/products"
                   className="text-sm font-bold text-[#1E293B] hover:text-[#3B6486] transition-colors"
                 >
-                  View All Products &rarr;
+                  View Products &rarr;
                 </Link>
               </RevealOnScroll>
             </div>

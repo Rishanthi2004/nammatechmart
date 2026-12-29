@@ -16,19 +16,19 @@ import { useStorefront } from "./StorefrontProvider";
 const HIGHLIGHTS = [
   {
     icon: CheckCircle2,
-    title: "40-Point Tested",
+    title: "Checked by Experts",
   },
   {
     icon: Sparkles,
-    title: "Graded Quality",
+    title: "Clean Condition",
   },
   {
     icon: ShieldCheck,
-    title: "6-Month Warranty",
+    title: "With Warranty",
   },
   {
     icon: BadgeCheck,
-    title: "Smart Value",
+    title: "Budget Friendly",
   },
 ];
 
@@ -50,7 +50,7 @@ export function RefurbishedSection() {
 
               <h2 className="text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
                 Tested Business Laptops.{" "}
-                <span className="text-[#93B8D4]">Ready to Work.</span>
+                <span className="text-[#93B8D4]">Great Prices.</span>
               </h2>
 
               <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 pt-0.5">
@@ -74,14 +74,14 @@ export function RefurbishedSection() {
                   href="/laptops?condition=Refurbished"
                   className="group inline-flex items-center gap-2 rounded-xl bg-[#3B6486] px-5 py-3 text-sm font-bold text-white hover:bg-[#2D4F6C] transition-all"
                 >
-                    <span>Refurbished Laptops</span>
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </Link>
+                  <span>View Laptops</span>
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </Link>
                   <Link
                     href="/laptops?condition=Second-hand"
                     className="inline-flex items-center gap-2 rounded-xl border border-white/25 px-5 py-3 text-sm font-bold text-white hover:bg-white/10 active:scale-95 transition-all"
                   >
-                    <span>Second-hand Laptops</span>
+                    <span>Used Laptops</span>
                   </Link>
                   <a
                     href={getGeneralWhatsAppHref(
@@ -98,7 +98,7 @@ export function RefurbishedSection() {
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#93B8D4] hover:underline px-2 py-2"
                   >
                     <MessageCircle className="h-4 w-4" />
-                    <span>Ask on WhatsApp</span>
+                    <span>Get a Quote</span>
                   </a>
                 </div>
               </RevealOnScroll>

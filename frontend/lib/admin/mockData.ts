@@ -631,12 +631,12 @@ export const INITIAL_WHATSAPP_SETTINGS: WhatsAppSettingsData = {
 };
 
 export const INITIAL_CONTACT_SETTINGS: ContactSettingsData = {
-  pageTitle: "Contact NAMMA TECH MART",
+  pageTitle: "Contact Us",
   pageSubtitle:
-    "Have a question about specifications, bulk office orders, custom gaming builds, or refurbished laptop availability? Reach out directly to our team.",
-  supportTitle: "Direct WhatsApp Support",
+    "Have a question about a laptop, desktop PC, or price? Send us a message and our team will help you.",
+  supportTitle: "Talk to Us on WhatsApp",
   supportDescription:
-    "Chat with our hardware specialists for live stock confirmation, real product photos, and best available pricing.",
+    "Message our team for stock availability, real photos, and the best price.",
   email: "sales@nammatechmart.com",
   phoneDisplay: "+91 98XXX XXXXX",
   address: "SP Road Tech Plaza, Bengaluru, Karnataka 560002",
@@ -647,7 +647,7 @@ export const INITIAL_CONTACT_SETTINGS: ContactSettingsData = {
   youtubeUrl: "https://youtube.com",
   linkedinUrl: "https://linkedin.com",
   announcementText:
-    "New & Refurbished Laptops • Desktops • Gaming PCs • Accessories",
+    "New, refurbished & used laptops, desktops, and accessories.",
 };
 
 export const INITIAL_ADMIN_USERS: AdminUser[] = [
@@ -708,15 +708,15 @@ export const INITIAL_ADMIN_OFFERS: AdminOffer[] = [
   {
     id: "off-1",
     type: "Hero Offer Banner",
-    badgeText: "YEAR-END TECH UPGRADE",
-    title: "SMART TECH SAVINGS.",
-    highlightText: "EXCHANGE BONUS + FLEXIBLE EMI*",
-    subtitle: "Dell Latitude • HP EliteBook • ThinkPad",
-    validityLabel: "Valid till 31st Dec'26",
-    ctaLabel: "Explore Laptop Offers",
+    badgeText: "LAPTOP DEALS",
+    title: "SAVE ON QUALITY LAPTOPS.",
+    highlightText: "EXCHANGE OFFER + EASY EMI*",
+    subtitle: "Tested Dell, HP & Lenovo laptops ready to use.",
+    validityLabel: "Limited Time",
+    ctaLabel: "View Products",
     ctaHref: "/laptops",
     whatsappMessage:
-      "Hi NAMMA TECH MART, I would like to know about the Year-End Tech Upgrade offers on laptops.",
+      "Hi NAMMA TECH MART, I want to check your current laptop offers.",
     image: "/images/refurbished-laptops.jpg",
     colorTheme: "orange",
     displayOrder: 1,
@@ -725,15 +725,15 @@ export const INITIAL_ADMIN_OFFERS: AdminOffer[] = [
   {
     id: "off-2",
     type: "Hero Offer Banner",
-    badgeText: "WINTER WORKSTATION",
-    title: "BUILD SMART. PERFORM MORE.",
-    highlightText: "FREE ASSEMBLY & EXTENDED SUPPORT*",
-    subtitle: "Custom Desktops • RTX Gaming Rigs • QHD Monitors",
-    validityLabel: "Valid till 31st Dec'26",
-    ctaLabel: "Explore Gaming & Desktops",
+    badgeText: "PC & MONITOR DEALS",
+    title: "BUILD YOUR CUSTOM PC.",
+    highlightText: "FREE SETUP & FULL SUPPORT*",
+    subtitle: "Desktop PCs, gaming rigs & clear QHD monitors.",
+    validityLabel: "Limited Time",
+    ctaLabel: "View Products",
     ctaHref: "/gaming-pcs",
     whatsappMessage:
-      "Hi NAMMA TECH MART, please share details on your Winter Workstation and Gaming PC bundle offers.",
+      "Hi NAMMA TECH MART, please share details on your PC and monitor offers.",
     image: "/images/hero-tech.jpg",
     colorTheme: "blue",
     displayOrder: 2,

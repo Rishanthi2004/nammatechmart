@@ -4,9 +4,9 @@ import { ProductCatalogue } from "@/components/ProductCatalogue";
 import { CatalogueSkeleton } from "@/components/CatalogueSkeleton";
 
 export const metadata: Metadata = {
-  title: "All Products Catalogue",
+  title: "All Products",
   description:
-    "Browse new, refurbished, and second-hand laptops, desktop PCs, gaming rigs, monitors, accessories, and computer components at NAMMA TECH MART.",
+    "Browse new, refurbished, and used laptops, desktop PCs, gaming PCs, monitors, and accessories at NAMMA TECH MART.",
 };
 
 export default function ProductsPage() {
@@ -15,7 +15,7 @@ export default function ProductsPage() {
       <ProductCatalogue
         title="All Products"
         breadcrumbLabel="All Products"
-        description="Explore our complete inventory of quality-checked laptops, commercial desktops, gaming PCs, monitors, accessories, and components."
+        description="Browse our checked new, refurbished, and used laptops, desktops, monitors, and accessories."
       />
     </Suspense>
   );

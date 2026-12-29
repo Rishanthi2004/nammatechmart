@@ -93,7 +93,8 @@ export function Footer() {
               />
             </Link>
             <p className="text-sm leading-relaxed text-neutral-400">
-              Laptops, desktops, gaming rigs, monitors &amp; accessories.
+              Your local shop for new, refurbished, and used laptops, desktops,
+              and accessories.
             </p>
             <div className="flex items-center gap-3 pt-1">
               <a

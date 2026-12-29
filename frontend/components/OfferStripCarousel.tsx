@@ -177,7 +177,7 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
                   className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-black shadow-md transition-all ${styles.ctaBtn}`}
                 >
                   <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                  <span>Claim Offer</span>
+                  <span>Get a Quote</span>
                 </a>
                 <span className="hidden sm:inline text-[10px] font-semibold text-white/80">
                   {current.terms}

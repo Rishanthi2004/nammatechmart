@@ -39,10 +39,10 @@ export function WatchOutOffersGrid({ cards }: WatchOutOffersGridProps) {
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#3B6486] px-2.5 sm:px-3 py-0.5 text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-white">
               <Flame className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-              <span>Spotlight Deals</span>
+              <span>Top Picks</span>
             </span>
             <h2 className="mt-1.5 sm:mt-2 text-xl sm:text-3xl font-black uppercase tracking-tight text-white">
-              Watch Out For This
+              Deals Worth Checking
             </h2>
           </div>
         </RevealOnScroll>
@@ -51,7 +51,7 @@ export function WatchOutOffersGrid({ cards }: WatchOutOffersGridProps) {
             href="/offers"
             className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-[#93B8D4] hover:text-white transition-colors shrink-0"
           >
-            <span>All Offers</span>
+            <span>View Offers</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </RevealOnScroll>

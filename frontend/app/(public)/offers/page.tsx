@@ -34,13 +34,13 @@ export default function OffersPage() {
               <div>
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#3B6486] mb-1.5">
                   <Sparkles className="h-3.5 w-3.5" />
-                  <span>NAMMA TECH MART Exclusives</span>
+                  <span>Special Deals</span>
                 </div>
                 <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#1E293B]">
-                  Current Offers &amp; Deals
+                  Current Offers
                 </h1>
                 <p className="mt-1.5 text-sm text-neutral-600">
-                  Laptops • Gaming PCs • Custom Upgrades
+                  Save on laptops, custom PCs, and upgrades.
                 </p>
               </div>
             </RevealOnScroll>
@@ -49,7 +49,7 @@ export default function OffersPage() {
                 href="/products"
                 className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1E293B] hover:text-[#3B6486] transition-colors shrink-0"
               >
-                <span>Browse Full Catalogue</span>
+                <span>View Products</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </RevealOnScroll>

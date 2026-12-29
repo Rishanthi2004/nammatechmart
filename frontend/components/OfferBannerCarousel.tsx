@@ -164,7 +164,7 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
                   className="inline-flex items-center gap-1.5 rounded-xl bg-[#3B6486] px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-md hover:bg-[#2D4F6C] transition-all"
                 >
                   <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                  <span>Grab Offer</span>
+                  <span>Get a Quote</span>
                 </a>
               </div>
             </div>

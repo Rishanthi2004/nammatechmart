@@ -26,7 +26,7 @@ export function LiveHomeOffersBand() {
                 <span>Live Offers</span>
               </span>
               <h2 className="mt-1.5 sm:mt-2 text-xl sm:text-4xl font-black uppercase tracking-tight text-white">
-                Special Tech Deals
+                Today&apos;s Offers
               </h2>
             </div>
           </RevealOnScroll>
@@ -35,7 +35,7 @@ export function LiveHomeOffersBand() {
               href="/offers"
               className="group inline-flex items-center gap-1.5 rounded-xl bg-white/10 border border-white/20 px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-extrabold text-sky-300 hover:bg-[#3B6486] hover:text-white hover:border-[#3B6486] transition-all shrink-0"
             >
-              <span>View All</span>
+              <span>View Offers</span>
               <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </RevealOnScroll>

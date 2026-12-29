@@ -120,7 +120,7 @@ export function ProductCard({ product }: ProductCardProps) {
               href={`/product/${product.id}`}
               className="inline-flex items-center justify-center gap-1 rounded-lg border border-neutral-300 bg-white px-2.5 py-2.5 text-xs font-bold text-[#1E293B] hover:border-[#1E293B] hover:bg-[#F8FAFC] active:scale-95 transition-all"
             >
-              <span>Details</span>
+              <span>View Details</span>
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
             <a
@@ -137,7 +137,7 @@ export function ProductCard({ product }: ProductCardProps) {
               className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#3B6486] px-2.5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#2D4F6C] active:scale-95 transition-all"
             >
               <MessageCircle className="h-3.5 w-3.5 shrink-0" />
-              <span>WhatsApp</span>
+              <span>Get a Quote</span>
             </a>
           </div>
         </div>

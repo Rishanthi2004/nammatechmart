@@ -19,7 +19,7 @@ export function ProductWhatsAppButton({
     useStorefront();
   const fallbackHref = getProductWhatsAppHref(product);
   const buttonLabel =
-    whatsappConfig?.buttonText?.trim() || "Enquire on WhatsApp";
+    whatsappConfig?.buttonText?.trim() || "Get a Quote on WhatsApp";
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();

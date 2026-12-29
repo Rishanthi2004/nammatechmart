@@ -22,23 +22,23 @@ import { useStorefront } from "./StorefrontProvider";
 const HERO_THEMES = [
   {
     eyebrow: "BUY SMART. SAVE MORE.",
-    word: "Technology",
-    subtitle: "New • Refurbished • Second-hand",
+    word: "Computer",
+    subtitle: "New, refurbished, and used laptops, desktops & accessories.",
   },
   {
-    eyebrow: "40-POINT TESTED.",
+    eyebrow: "TESTED BY EXPERTS.",
     word: "Laptop",
-    subtitle: "Dell • HP • Lenovo • ASUS",
+    subtitle: "Dell, HP, Lenovo & ASUS laptops ready for work or study.",
   },
   {
-    eyebrow: "CUSTOM PERFORMANCE.",
+    eyebrow: "BUILT FOR YOU.",
     word: "Gaming PC",
-    subtitle: "RTX Gaming & Workstation Rigs",
+    subtitle: "Custom PCs for smooth gaming and video editing.",
   },
   {
-    eyebrow: "DIRECT WHATSAPP.",
-    word: "Workstation",
-    subtitle: "Monitors • SSDs • Accessories",
+    eyebrow: "EASY UPGRADES.",
+    word: "Accessory",
+    subtitle: "Monitors, keyboards, SSD storage & RAM.",
   },
 ] as const;
 
@@ -171,7 +171,7 @@ export function HeroSection() {
                 href="/products"
                 className="group inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl bg-[#3B6486] px-4 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-[#3B6486]/20 hover:bg-[#2D4F6C] hover:-translate-y-0.5 transition-all"
               >
-                <span>Explore Products</span>
+                <span>View Products</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <a
@@ -187,7 +187,7 @@ export function HeroSection() {
                 className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl border-2 border-[#1E293B] bg-white px-3.5 sm:px-6 py-2.5 sm:py-3.5 text-xs sm:text-sm font-bold text-[#1E293B] hover:bg-[#1E293B] hover:text-white transition-all"
               >
                 <MessageCircle className="h-4 w-4 text-[#3B6486] shrink-0" />
-                <span>WhatsApp</span>
+                <span>Contact Us</span>
               </a>
             </div>
 

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.brandName}`,
   },
   description:
-    "Explore new, refurbished and second-hand laptops, desktops, gaming PCs, monitors and computer accessories at NAMMA TECH MART. Quality checked hardware with direct WhatsApp support.",
+    "Browse checked new, refurbished, and used laptops, desktop PCs, gaming PCs, monitors, and accessories at NAMMA TECH MART.",
 };
 
 export default function RootLayout({
