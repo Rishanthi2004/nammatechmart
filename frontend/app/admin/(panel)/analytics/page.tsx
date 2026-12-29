@@ -38,18 +38,18 @@ export default function AdminAnalyticsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <span className="text-xs font-extrabold uppercase tracking-widest text-[#3B6486]">
+        <span className="text-xs font-extrabold uppercase tracking-widest text-[#3478C8]">
           Insights
         </span>
-        <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E293B]">
+        <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#24364B]">
           WhatsApp Enquiry Analytics
         </h1>
       </div>
 
       {/* Explicit Clarity Disclaimer */}
-      <div className="rounded-2xl border border-[#3B6486]/40 bg-[#3B6486]/10 p-4 flex items-start gap-3">
-        <Info className="h-5 w-5 text-[#3B6486] shrink-0 mt-0.5" />
-        <p className="text-xs sm:text-sm font-semibold text-[#1E293B] leading-relaxed">
+      <div className="rounded-2xl border border-[#3478C8]/40 bg-[#3478C8]/10 p-4 flex items-start gap-3">
+        <Info className="h-5 w-5 text-[#3478C8] shrink-0 mt-0.5" />
+        <p className="text-xs sm:text-sm font-semibold text-[#24364B] leading-relaxed">
           Note: These analytics measure{" "}
           <strong>WhatsApp CTA button clicks only</strong> (outbound click
           intent), not confirmed WhatsApp chats sent or completed sales.
@@ -58,14 +58,14 @@ export default function AdminAnalyticsPage() {
 
       {/* Summary KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-xs">
+        <div className="rounded-2xl border border-[#D9E1EA] bg-white p-5 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-neutral-500">
               Total WhatsApp Button Clicks
             </span>
-            <MousePointerClick className="h-5 w-5 text-[#3B6486]" />
+            <MousePointerClick className="h-5 w-5 text-[#3478C8]" />
           </div>
-          <p className="mt-2 text-3xl font-extrabold text-[#1E293B]">
+          <p className="mt-2 text-3xl font-extrabold text-[#24364B]">
             {totalClicks}
           </p>
           <p className="text-xs text-neutral-500 mt-1">
@@ -73,29 +73,29 @@ export default function AdminAnalyticsPage() {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-xs">
+        <div className="rounded-2xl border border-[#D9E1EA] bg-white p-5 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-neutral-500">
               Top Enquired Product
             </span>
-            <Award className="h-5 w-5 text-[#3B6486]" />
+            <Award className="h-5 w-5 text-[#3478C8]" />
           </div>
-          <p className="mt-2 text-base font-extrabold text-[#1E293B] line-clamp-1">
+          <p className="mt-2 text-base font-extrabold text-[#24364B] line-clamp-1">
             {mostEnquired[0]?.name ?? "N/A"}
           </p>
-          <p className="text-xs font-semibold text-[#3B6486] mt-1">
+          <p className="text-xs font-semibold text-[#3478C8] mt-1">
             {mostEnquired[0]?.whatsappClicks ?? 0} button clicks
           </p>
         </div>
 
-        <div className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-xs">
+        <div className="rounded-2xl border border-[#D9E1EA] bg-white p-5 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-neutral-500">
               Top Category by Clicks
             </span>
-            <TrendingUp className="h-5 w-5 text-[#3B6486]" />
+            <TrendingUp className="h-5 w-5 text-[#3478C8]" />
           </div>
-          <p className="mt-2 text-base font-extrabold text-[#1E293B]">
+          <p className="mt-2 text-base font-extrabold text-[#24364B]">
             {categoryBreakdown[0]?.category ?? "N/A"}
           </p>
           <p className="text-xs font-semibold text-neutral-600 mt-1">
@@ -106,21 +106,21 @@ export default function AdminAnalyticsPage() {
 
       {/* Daily / Monthly Chart + Category Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6 shadow-xs">
+        <div className="lg:col-span-7 rounded-2xl border border-[#D9E1EA] bg-white p-5 sm:p-6 shadow-xs">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-            <h2 className="text-base font-extrabold text-[#1E293B]">
+            <h2 className="text-base font-extrabold text-[#24364B]">
               {period === "daily"
                 ? "Daily WhatsApp Button Clicks"
                 : "Monthly WhatsApp Button Clicks"}
             </h2>
-            <div className="inline-flex rounded-xl border border-neutral-200 bg-[#F8FAFC] p-1">
+            <div className="inline-flex rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] p-1">
               <button
                 type="button"
                 onClick={() => setPeriod("daily")}
                 className={`rounded-lg px-3 py-1 text-xs font-bold transition-colors cursor-pointer ${
                   period === "daily"
-                    ? "bg-[#3B6486] text-white"
-                    : "text-neutral-600 hover:text-[#1E293B]"
+                    ? "bg-[#3478C8] text-white"
+                    : "text-neutral-600 hover:text-[#24364B]"
                 }`}
               >
                 Daily
@@ -130,8 +130,8 @@ export default function AdminAnalyticsPage() {
                 onClick={() => setPeriod("monthly")}
                 className={`rounded-lg px-3 py-1 text-xs font-bold transition-colors cursor-pointer ${
                   period === "monthly"
-                    ? "bg-[#3B6486] text-white"
-                    : "text-neutral-600 hover:text-[#1E293B]"
+                    ? "bg-[#3478C8] text-white"
+                    : "text-neutral-600 hover:text-[#24364B]"
                 }`}
               >
                 Monthly
@@ -150,13 +150,13 @@ export default function AdminAnalyticsPage() {
                   key={item.label}
                   className="flex-1 min-w-0 flex flex-col items-center gap-2 group"
                 >
-                  <span className="text-xs font-bold text-[#1E293B] tabular-nums group-hover:text-[#3B6486]">
+                  <span className="text-xs font-bold text-[#24364B] tabular-nums group-hover:text-[#3478C8]">
                     {item.clicks}
                   </span>
                   <div className="w-full max-w-[44px] h-[176px] flex items-end justify-center rounded-t-lg bg-neutral-100/70">
                     <div
                       style={{ height: `${barPx}px` }}
-                      className="w-full rounded-t-lg bg-[#1E293B] group-hover:bg-[#3B6486] transition-colors"
+                      className="w-full rounded-t-lg bg-[#24364B] group-hover:bg-[#3478C8] transition-colors"
                     />
                   </div>
                   <span className="text-xs font-semibold text-neutral-500">
@@ -169,8 +169,8 @@ export default function AdminAnalyticsPage() {
         </div>
 
         {/* Category-wise Clicks */}
-        <div className="lg:col-span-5 rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6 shadow-xs space-y-4">
-          <h2 className="text-base font-extrabold text-[#1E293B]">
+        <div className="lg:col-span-5 rounded-2xl border border-[#D9E1EA] bg-white p-5 sm:p-6 shadow-xs space-y-4">
+          <h2 className="text-base font-extrabold text-[#24364B]">
             Category-Wise Button Clicks
           </h2>
           <div className="space-y-3.5">
@@ -182,7 +182,7 @@ export default function AdminAnalyticsPage() {
               return (
                 <div key={item.category} className="space-y-1">
                   <div className="flex items-center justify-between text-xs font-semibold">
-                    <span className="text-[#1E293B]">{item.category}</span>
+                    <span className="text-[#24364B]">{item.category}</span>
                     <span className="text-neutral-500">
                       {item.clicks} clicks ({pct}%)
                     </span>
@@ -190,7 +190,7 @@ export default function AdminAnalyticsPage() {
                   <div className="h-2.5 w-full rounded-full bg-neutral-100 overflow-hidden">
                     <div
                       style={{ width: `${pct}%` }}
-                      className="h-full rounded-full bg-[#3B6486]"
+                      className="h-full rounded-full bg-[#3478C8]"
                     />
                   </div>
                 </div>
@@ -201,16 +201,16 @@ export default function AdminAnalyticsPage() {
       </div>
 
       {/* Product-wise Clicks & Most Enquired Ranking */}
-      <div className="rounded-2xl border border-neutral-200 bg-white shadow-xs overflow-hidden">
+      <div className="rounded-2xl border border-[#D9E1EA] bg-white shadow-xs overflow-hidden">
         <div className="p-5 border-b border-neutral-100">
-          <h2 className="text-base font-extrabold text-[#1E293B]">
+          <h2 className="text-base font-extrabold text-[#24364B]">
             Product-Wise WhatsApp Button Clicks (Most Enquired)
           </h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="border-b border-neutral-200 bg-[#F8FAFC] text-[11px] font-extrabold uppercase tracking-wider text-neutral-500">
+              <tr className="border-b border-[#D9E1EA] bg-[#F5F7FA] text-[11px] font-extrabold uppercase tracking-wider text-neutral-500">
                 <th className="py-3 px-4">Rank</th>
                 <th className="py-3 px-4">Product Name</th>
                 <th className="py-3 px-4">Category</th>
@@ -220,11 +220,11 @@ export default function AdminAnalyticsPage() {
             </thead>
             <tbody className="divide-y divide-neutral-100">
               {mostEnquired.map((p, idx) => (
-                <tr key={p.id} className="hover:bg-[#F8FAFC]/70">
-                  <td className="py-3 px-4 font-mono text-xs font-bold text-[#3B6486]">
+                <tr key={p.id} className="hover:bg-[#F5F7FA]/70">
+                  <td className="py-3 px-4 font-mono text-xs font-bold text-[#3478C8]">
                     #{idx + 1}
                   </td>
-                  <td className="py-3 px-4 font-bold text-[#1E293B]">
+                  <td className="py-3 px-4 font-bold text-[#24364B]">
                     {p.name}
                   </td>
                   <td className="py-3 px-4 text-xs text-neutral-600">
@@ -233,7 +233,7 @@ export default function AdminAnalyticsPage() {
                   <td className="py-3 px-4 text-xs font-semibold text-neutral-600">
                     {p.condition}
                   </td>
-                  <td className="py-3 px-4 text-right font-extrabold text-[#1E293B]">
+                  <td className="py-3 px-4 text-right font-extrabold text-[#24364B]">
                     {p.whatsappClicks}
                   </td>
                 </tr>

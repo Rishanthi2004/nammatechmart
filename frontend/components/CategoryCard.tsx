@@ -15,9 +15,9 @@ export function CategoryCard({ category }: CategoryCardProps) {
     <InteractiveCard className="rounded-2xl">
       <Link
         href={category.href}
-        className="group flex flex-col overflow-hidden rounded-2xl border border-neutral-200/90 bg-white transition-all duration-300 hover:border-[#3B6486]/70 hover:shadow-[0_18px_36px_rgba(30,41,59,0.1)]"
+        className="group flex flex-col overflow-hidden rounded-2xl border border-[#D9E1EA] bg-white transition-all duration-300 hover:border-[#3478C8]/70 hover:shadow-[0_18px_36px_rgba(36,54,75,0.1)]"
       >
-        <div className="relative aspect-[16/10] sm:aspect-[4/3] w-full overflow-hidden bg-[#F8FAFC]">
+        <div className="relative aspect-[16/10] sm:aspect-[4/3] w-full overflow-hidden bg-[#F5F7FA]">
           <Image
             src={category.image}
             alt={category.name}
@@ -27,10 +27,10 @@ export function CategoryCard({ category }: CategoryCardProps) {
           />
         </div>
         <div className="flex items-center justify-between gap-2 p-3 sm:px-5 sm:py-4">
-          <h3 className="text-xs sm:text-base font-bold text-[#1E293B] group-hover:text-[#3B6486] transition-colors truncate">
+          <h3 className="text-xs sm:text-base font-bold text-[#24364B] group-hover:text-[#3478C8] transition-colors truncate">
             {category.name}
           </h3>
-          <span className="inline-flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full bg-[#F8FAFC] text-[#3B6486] group-hover:bg-[#3B6486] group-hover:text-white transition-all duration-300">
+          <span className="inline-flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full bg-[#F5F7FA] text-[#3478C8] group-hover:bg-[#3478C8] group-hover:text-white transition-all duration-300">
             <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
           </span>
         </div>

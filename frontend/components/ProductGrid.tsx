@@ -37,7 +37,7 @@ export function ProductGrid({
         {Array.from({ length: columns === 3 ? 6 : 4 }).map((_, index) => (
           <div
             key={index}
-            className={`flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white animate-pulse ${
+            className={`flex flex-col overflow-hidden rounded-2xl border border-[#D9E1EA] bg-white animate-pulse ${
               mobileHorizontal ? "w-[245px] shrink-0 snap-start sm:w-auto" : ""
             }`}
           >
@@ -59,11 +59,11 @@ export function ProductGrid({
 
   if (products.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-neutral-300 bg-[#F8FAFC] px-6 py-12 sm:py-16 text-center">
-        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#3B6486]/15 text-[#3B6486] mb-4">
+      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-neutral-300 bg-[#F5F7FA] px-6 py-12 sm:py-16 text-center">
+        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#3478C8]/15 text-[#3478C8] mb-4">
           <SearchX className="h-7 w-7" />
         </div>
-        <h3 className="text-lg font-bold text-[#1E293B]">
+        <h3 className="text-lg font-bold text-[#24364B]">
           No Products Found
         </h3>
         <p className="mt-1.5 max-w-md text-sm text-neutral-600">
@@ -74,7 +74,7 @@ export function ProductGrid({
           <button
             type="button"
             onClick={onResetFilters}
-            className="mt-5 inline-flex items-center justify-center rounded-lg bg-[#1E293B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#3B6486] transition-colors cursor-pointer"
+            className="mt-5 inline-flex items-center justify-center rounded-lg bg-[#24364B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#3478C8] transition-colors cursor-pointer"
           >
             Clear Filters
           </button>

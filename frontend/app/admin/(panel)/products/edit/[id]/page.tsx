@@ -10,7 +10,7 @@ export default function EditProductPage() {
   return (
     <Suspense
       fallback={
-        <div className="rounded-2xl border border-neutral-200 bg-white p-10 text-center text-sm text-neutral-500">
+        <div className="rounded-2xl border border-[#D9E1EA] bg-white p-10 text-center text-sm text-neutral-500">
           Loading product editor...
         </div>
       }

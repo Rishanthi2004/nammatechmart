@@ -36,21 +36,21 @@ export function ConfirmModal({
         className="fixed inset-0 bg-black/50 backdrop-blur-xs"
         onClick={onCancel}
       />
-      <div className="relative z-10 w-full max-w-md rounded-2xl border border-neutral-200 bg-white p-6 shadow-2xl animate-card-pop">
+      <div className="relative z-10 w-full max-w-md rounded-2xl border border-[#D9E1EA] bg-white p-6 shadow-2xl animate-card-pop">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
             <div
               className={`flex h-10 w-10 items-center justify-center rounded-xl shrink-0 ${
                 tone === "danger"
                   ? "bg-red-50 text-red-600"
-                  : "bg-[#3B6486]/15 text-[#3B6486]"
+                  : "bg-[#3478C8]/15 text-[#3478C8]"
               }`}
             >
               <AlertTriangle className="h-5 w-5" />
             </div>
             <h3
               id="confirm-modal-title"
-              className="text-base font-extrabold text-[#1E293B]"
+              className="text-base font-extrabold text-[#24364B]"
             >
               {title}
             </h3>
@@ -59,7 +59,7 @@ export function ConfirmModal({
             type="button"
             onClick={onCancel}
             aria-label="Close modal"
-            className="rounded-lg p-1 text-neutral-400 hover:bg-neutral-100 hover:text-[#1E293B] cursor-pointer"
+            className="rounded-lg p-1 text-neutral-400 hover:bg-neutral-100 hover:text-[#24364B] cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -73,7 +73,7 @@ export function ConfirmModal({
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-xl border border-neutral-200 bg-white px-4 py-2 text-xs sm:text-sm font-bold text-[#1E293B] hover:bg-neutral-50 transition-colors cursor-pointer"
+            className="rounded-xl border border-[#D9E1EA] bg-white px-4 py-2 text-xs sm:text-sm font-bold text-[#24364B] hover:bg-neutral-50 transition-colors cursor-pointer"
           >
             {cancelLabel}
           </button>
@@ -83,7 +83,7 @@ export function ConfirmModal({
             className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-sm transition-colors cursor-pointer ${
               tone === "danger"
                 ? "bg-red-600 hover:bg-red-700"
-                : "bg-[#3B6486] hover:bg-[#2D4F6C]"
+                : "bg-[#3478C8] hover:bg-[#2862A8]"
             }`}
           >
             {confirmLabel}

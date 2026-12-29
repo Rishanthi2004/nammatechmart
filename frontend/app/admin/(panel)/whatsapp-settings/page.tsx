@@ -51,10 +51,10 @@ export default function AdminWhatsAppSettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <span className="text-xs font-extrabold uppercase tracking-widest text-[#3B6486]">
+        <span className="text-xs font-extrabold uppercase tracking-widest text-[#3478C8]">
           Integrations
         </span>
-        <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E293B]">
+        <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#24364B]">
           WhatsApp Settings
         </h1>
       </div>
@@ -62,7 +62,7 @@ export default function AdminWhatsAppSettingsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <form
           onSubmit={handleSave}
-          className="lg:col-span-7 rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6 shadow-xs space-y-5"
+          className="lg:col-span-7 rounded-2xl border border-[#D9E1EA] bg-white p-5 sm:p-6 shadow-xs space-y-5"
         >
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
@@ -75,7 +75,7 @@ export default function AdminWhatsAppSettingsPage() {
                 value={countryCode}
                 onChange={(e) => setCountryCode(e.target.value)}
                 placeholder="91"
-                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 font-mono text-sm font-bold text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] px-3.5 font-mono text-sm font-bold text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -89,7 +89,7 @@ export default function AdminWhatsAppSettingsPage() {
                 value={businessNumber}
                 onChange={(e) => setBusinessNumber(e.target.value)}
                 placeholder="98XXXXXXXX"
-                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 font-mono text-sm font-bold text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] px-3.5 font-mono text-sm font-bold text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -103,7 +103,7 @@ export default function AdminWhatsAppSettingsPage() {
               required
               value={buttonText}
               onChange={(e) => setButtonText(e.target.value)}
-              className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm font-semibold text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
+              className="w-full h-10 rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] px-3.5 text-sm font-semibold text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -115,7 +115,7 @@ export default function AdminWhatsAppSettingsPage() {
               rows={4}
               value={defaultMessage}
               onChange={(e) => setDefaultMessage(e.target.value)}
-              className="w-full rounded-xl border border-neutral-200 bg-[#F8FAFC] p-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] p-3.5 text-sm text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -132,7 +132,7 @@ export default function AdminWhatsAppSettingsPage() {
                     onClick={() =>
                       setProductTemplate((prev) => `${prev} ${token}`)
                     }
-                    className="rounded-md bg-[#F8FAFC] border border-neutral-200 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#1E293B] hover:border-[#3B6486] hover:text-[#3B6486] cursor-pointer"
+                    className="rounded-md bg-[#F5F7FA] border border-[#D9E1EA] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#24364B] hover:border-[#3478C8] hover:text-[#3478C8] cursor-pointer"
                   >
                     + {token}
                   </button>
@@ -143,13 +143,13 @@ export default function AdminWhatsAppSettingsPage() {
               rows={7}
               value={productTemplate}
               onChange={(e) => setProductTemplate(e.target.value)}
-              className="w-full rounded-xl border border-neutral-200 bg-[#F8FAFC] p-3.5 font-mono text-xs sm:text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] p-3.5 font-mono text-xs sm:text-sm text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
             />
           </div>
 
           <button
             type="submit"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#3B6486] px-6 py-3 text-sm font-bold text-white shadow-md hover:bg-[#2D4F6C] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#3478C8] px-6 py-3 text-sm font-bold text-white shadow-md hover:bg-[#2862A8] transition-colors cursor-pointer"
           >
             <CheckCircle2 className="h-4 w-4" />
             <span>Save WhatsApp Configuration</span>
@@ -157,21 +157,21 @@ export default function AdminWhatsAppSettingsPage() {
         </form>
 
         {/* Live Outgoing Preview */}
-        <div className="lg:col-span-5 rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="lg:col-span-5 rounded-2xl border border-[#D9E1EA] bg-white p-5 sm:p-6 shadow-xs space-y-4">
           <div className="flex items-center gap-2 border-b border-neutral-100 pb-3">
-            <MessageCircle className="h-4 w-4 text-[#3B6486]" />
-            <h2 className="text-base font-extrabold text-[#1E293B]">
+            <MessageCircle className="h-4 w-4 text-[#3478C8]" />
+            <h2 className="text-base font-extrabold text-[#24364B]">
               Live WhatsApp Link Preview
             </h2>
           </div>
 
-          <div className="rounded-xl bg-[#F8FAFC] border border-neutral-200 p-3 text-xs font-mono text-neutral-600 break-all">
+          <div className="rounded-xl bg-[#F5F7FA] border border-[#D9E1EA] p-3 text-xs font-mono text-neutral-600 break-all">
             https://wa.me/{countryCode.replace(/\D/g, "") || "91"}
             {businessNumber.replace(/\s+/g, "")}
           </div>
 
-          <div className="rounded-2xl bg-[#1E293B] p-5 text-white space-y-3">
-            <span className="inline-block rounded-full bg-[#3B6486] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+          <div className="rounded-2xl bg-[#24364B] p-5 text-white space-y-3">
+            <span className="inline-block rounded-full bg-[#3478C8] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">
               Sample Customer Message
             </span>
             <pre className="whitespace-pre-wrap font-sans text-xs sm:text-sm leading-relaxed text-neutral-100">
@@ -183,7 +183,7 @@ export default function AdminWhatsAppSettingsPage() {
             <p className="text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2">
               Button Preview
             </p>
-            <span className="inline-flex items-center gap-2 rounded-xl bg-[#3B6486] px-5 py-3 text-sm font-bold text-white shadow-sm">
+            <span className="inline-flex items-center gap-2 rounded-xl bg-[#3478C8] px-5 py-3 text-sm font-bold text-white shadow-sm">
               <MessageCircle className="h-4 w-4" />
               <span>{buttonText}</span>
             </span>

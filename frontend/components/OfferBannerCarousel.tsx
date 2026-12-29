@@ -9,7 +9,8 @@ import {
   ChevronRight,
   MessageCircle,
   ArrowRight,
-  Flame,
+  Clock,
+  Sparkles,
 } from "lucide-react";
 import type { HeroOfferBanner } from "@/lib/offers";
 import { SMOOTH_EASE } from "./MotionPrimitives";
@@ -17,18 +18,6 @@ import { useStorefront } from "./StorefrontProvider";
 
 interface OfferBannerCarouselProps {
   banners: HeroOfferBanner[];
-}
-
-function getBannerOverlay(theme: HeroOfferBanner["theme"]) {
-  switch (theme) {
-    case "warm-light":
-      return "from-[#1E293B]/95 via-[#28425B]/88 to-[#0F172A]/82";
-    case "slate":
-      return "from-[#1E293B]/95 via-[#2E4057]/88 to-[#0F172A]/82";
-    case "charcoal":
-    default:
-      return "from-[#243B53]/95 via-[#1E293B]/90 to-[#0F172A]/82";
-  }
 }
 
 export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
@@ -43,7 +32,7 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
     if (banners.length <= 1 || isPaused) return;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev >= banners.length - 1 ? 0 : prev + 1));
-    }, 2800);
+    }, 3600);
     return () => clearInterval(timer);
   }, [banners.length, isPaused]);
 
@@ -65,42 +54,31 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
       onFocusCapture={() => setIsPaused(true)}
       onBlurCapture={() => setIsPaused(false)}
     >
-      <div className="relative overflow-hidden rounded-3xl border border-white/15 text-white shadow-[0_18px_42px_rgba(15,23,42,0.35)]">
-        {/* Full-Bleed Background Photography */}
-        <Image
-          src={active.image}
-          alt={active.eyebrow}
-          fill
-          priority
-          sizes="(max-width: 1280px) 100vw, 1280px"
-          className="object-cover object-center transition-opacity duration-500"
-        />
+      <div className="relative overflow-hidden rounded-3xl border border-[#D9E1EA] bg-white shadow-[0_14px_38px_rgba(36,54,75,0.08)]">
+        {/* Subtle Ice Blue Top Accent Bar */}
+        <div className="h-1.5 w-full bg-gradient-to-r from-[#3478C8] via-[#6AA6EA] to-[#3478C8]" />
 
-        {/* Colourful Rich Overlay */}
-        <div
-          aria-hidden="true"
-          className={`absolute inset-0 bg-gradient-to-r ${getBannerOverlay(
-            active.theme
-          )} transition-colors duration-500`}
-        />
-
-        {/* Left/Right Slider Arrows */}
-        <button
-          type="button"
-          onClick={handlePrev}
-          aria-label="Previous offer banner"
-          className="absolute left-3 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#1E293B] shadow-lg hover:bg-[#3B6486] hover:text-white active:scale-95 transition-all cursor-pointer"
-        >
-          <ChevronLeft className="h-5 w-5" />
-        </button>
-        <button
-          type="button"
-          onClick={handleNext}
-          aria-label="Next offer banner"
-          className="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#1E293B] shadow-lg hover:bg-[#3B6486] hover:text-white active:scale-95 transition-all cursor-pointer"
-        >
-          <ChevronRight className="h-5 w-5" />
-        </button>
+        {/* Left / Right Slider Controls */}
+        {banners.length > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous offer banner"
+              className="absolute left-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-[#D9E1EA] bg-white/95 text-[#24364B] shadow-md hover:bg-[#3478C8] hover:text-white hover:border-[#3478C8] transition-all cursor-pointer"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next offer banner"
+              className="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-[#D9E1EA] bg-white/95 text-[#24364B] shadow-md hover:bg-[#3478C8] hover:text-white hover:border-[#3478C8] transition-all cursor-pointer"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </>
+        )}
 
         <AnimatePresence mode="wait">
           <motion.div
@@ -109,47 +87,59 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 36 }}
             transition={{ duration: 0.42, ease: SMOOTH_EASE }}
-            className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-4 sm:gap-6 px-11 sm:px-16 py-6 sm:py-12"
+            className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 px-12 sm:px-16 py-6 sm:py-10"
           >
-          {/* Left Bold Copy */}
-          <div className="lg:col-span-7 space-y-2 sm:space-y-3.5 text-center sm:text-left">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#3B6486] px-3 py-0.5 sm:px-3.5 sm:py-1 text-[10px] sm:text-xs font-black uppercase tracking-wider text-white shadow-md">
-              <Flame className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-              <span>{active.eyebrow}</span>
-            </span>
+            {/* Left Offer Copy & Highlight Box */}
+            <div className="lg:col-span-7 space-y-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF3FC] border border-[#3478C8]/25 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#3478C8]">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  <span>{active.eyebrow}</span>
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#F5F7FA] border border-[#D9E1EA] px-2.5 py-1 text-[11px] font-semibold text-[#24364B]">
+                  <Clock className="h-3 w-3 text-[#3478C8]" />
+                  <span>Limited Time Offer</span>
+                </span>
+              </div>
 
-            <h2 className="text-xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.08] text-white uppercase drop-shadow-sm">
-              {active.title}{" "}
-              <span className="text-sky-300 block sm:inline">
-                {active.highlight}
-              </span>
-            </h2>
+              <div className="space-y-2">
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight text-[#24364B]">
+                  {active.title}{" "}
+                  <span className="text-[#3478C8]">{active.highlight}</span>
+                </h3>
+                <p className="max-w-xl text-sm sm:text-base text-[#24364B]/75 leading-relaxed">
+                  {active.subtitle}
+                </p>
+              </div>
 
-            <p className="hidden sm:block max-w-xl text-sm sm:text-base font-medium leading-relaxed text-white/95">
-              {active.subtitle}
-            </p>
-          </div>
+              {/* Highlighted Savings & Offer Callout */}
+              <div className="inline-flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 rounded-2xl bg-[#EAF3FC] border border-[#D9E1EA] px-4 py-3">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#24364B]/70">
+                    {active.badgeTop}
+                  </p>
+                  <p className="text-base sm:text-lg font-extrabold text-[#3478C8]">
+                    {active.badgeBottom}
+                  </p>
+                </div>
+                <span className="hidden sm:block h-8 w-px bg-[#D9E1EA]" />
+                <p className="text-xs text-[#24364B]/70">{active.termsNote}</p>
+              </div>
 
-          {/* Right High-Impact Offer Callout Box */}
-          <div className="lg:col-span-5">
-            <div className="rounded-2xl border-2 border-[#3B6486] bg-white p-4 sm:p-6 text-[#1E293B] shadow-2xl">
-              <p className="text-[11px] sm:text-xs font-black uppercase tracking-widest text-[#1E293B]">
-                {active.badgeTop}
-              </p>
-              <p className="mt-0.5 sm:mt-1 text-lg sm:text-3xl font-black text-[#3B6486] leading-tight uppercase">
-                {active.badgeBottom}
-              </p>
-              <p className="hidden sm:block mt-2 text-xs font-medium text-neutral-500">
-                {active.termsNote}
-              </p>
-
-              <div className="mt-3 sm:mt-5 flex flex-wrap items-center gap-2">
+              {/* Action Buttons */}
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   href={active.ctaHref}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#1E293B] px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-extrabold text-white hover:bg-[#3B6486] active:scale-95 transition-all"
+                  className="group inline-flex items-center gap-2 rounded-xl bg-[#3478C8] px-5 py-3 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#2862A8] transition-all"
                 >
-                  <span>{active.ctaLabel}</span>
-                  <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                  <span>Shop Offer</span>
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+                <Link
+                  href={active.ctaHref}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] px-4 py-3 text-xs sm:text-sm font-bold text-[#24364B] hover:border-[#3478C8] hover:text-[#3478C8] transition-all"
+                >
+                  <span>View Deal</span>
                 </Link>
                 <a
                   href={getGeneralWhatsAppHref(active.whatsappMessage)}
@@ -161,37 +151,57 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#3B6486] px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-md hover:bg-[#2D4F6C] transition-all"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#3478C8]/30 bg-white px-4 py-3 text-xs sm:text-sm font-bold text-[#3478C8] hover:bg-[#EAF3FC] transition-all"
                 >
-                  <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                  <MessageCircle className="h-4 w-4 shrink-0" />
                   <span>Get a Quote</span>
                 </a>
               </div>
             </div>
-          </div>
+
+            {/* Right Clean Product Showcase Stage */}
+            <div className="lg:col-span-5">
+              <Link
+                href={active.ctaHref}
+                className="group relative block overflow-hidden rounded-2xl border border-[#D9E1EA] bg-[#F5F7FA] p-2.5 shadow-sm hover:border-[#3478C8]/60 transition-all"
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-white">
+                  <Image
+                    src={active.image}
+                    alt={active.title}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                </div>
+              </Link>
+            </div>
           </motion.div>
         </AnimatePresence>
       </div>
 
       {/* Pagination Dots */}
-      <div className="flex items-center justify-center gap-2">
-        {banners.map((banner, idx) => {
-          const isCurrent = idx === safeIndex;
-          return (
-            <button
-              key={banner.id}
-              type="button"
-              onClick={() => setActiveIndex(idx)}
-              aria-label={`View offer banner ${idx + 1}: ${banner.eyebrow}`}
-              className={`h-2.5 rounded-full transition-all cursor-pointer ${
-                isCurrent
-                  ? "w-8 bg-[#3B6486]"
-                  : "w-2.5 bg-neutral-300 hover:bg-neutral-400"
-              }`}
-            />
-          );
-        })}
-      </div>
+      {banners.length > 1 && (
+        <div className="flex items-center justify-center gap-2">
+          {banners.map((banner, idx) => {
+            const isCurrent = idx === safeIndex;
+            return (
+              <button
+                key={banner.id}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                aria-label={`View offer banner ${idx + 1}: ${banner.eyebrow}`}
+                className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                  isCurrent
+                    ? "w-8 bg-[#3478C8]"
+                    : "w-2.5 bg-[#D9E1EA] hover:bg-[#3478C8]/50"
+                }`}
+              />
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

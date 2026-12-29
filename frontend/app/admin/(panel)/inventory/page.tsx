@@ -71,10 +71,10 @@ export default function AdminInventoryPage() {
   return (
     <div className="space-y-6">
       <div>
-        <span className="text-xs font-extrabold uppercase tracking-widest text-[#3B6486]">
+        <span className="text-xs font-extrabold uppercase tracking-widest text-[#3478C8]">
           Warehouse &amp; Stock
         </span>
-        <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E293B]">
+        <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#24364B]">
           Inventory Management
         </h1>
       </div>
@@ -83,9 +83,9 @@ export default function AdminInventoryPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 flex items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <AlertTriangle className="h-5 w-5 text-[#3B6486] shrink-0 mt-0.5" />
+            <AlertTriangle className="h-5 w-5 text-[#3478C8] shrink-0 mt-0.5" />
             <div>
-              <p className="text-sm font-extrabold text-[#1E293B]">
+              <p className="text-sm font-extrabold text-[#24364B]">
                 Low-Stock Alerts ({lowStockItems.length})
               </p>
               <p className="text-xs text-neutral-600 mt-0.5">
@@ -100,7 +100,7 @@ export default function AdminInventoryPage() {
                 prev === "Low Stock" ? "All" : "Low Stock"
               )
             }
-            className="rounded-lg bg-white border border-amber-300 px-3 py-1.5 text-xs font-bold text-[#1E293B] hover:bg-[#3B6486] hover:text-white transition-colors shrink-0 cursor-pointer"
+            className="rounded-lg bg-white border border-amber-300 px-3 py-1.5 text-xs font-bold text-[#24364B] hover:bg-[#3478C8] hover:text-white transition-colors shrink-0 cursor-pointer"
           >
             {filterMode === "Low Stock" ? "Show All" : "Filter Low Stock"}
           </button>
@@ -110,7 +110,7 @@ export default function AdminInventoryPage() {
           <div className="flex items-start gap-3">
             <XCircle className="h-5 w-5 text-red-600 shrink-0 mt-0.5" />
             <div>
-              <p className="text-sm font-extrabold text-[#1E293B]">
+              <p className="text-sm font-extrabold text-[#24364B]">
                 Out of Stock ({outOfStockItems.length})
               </p>
               <p className="text-xs text-neutral-600 mt-0.5">
@@ -133,11 +133,11 @@ export default function AdminInventoryPage() {
       </div>
 
       {/* Stock Table */}
-      <div className="rounded-2xl border border-neutral-200 bg-white shadow-xs overflow-hidden">
+      <div className="rounded-2xl border border-[#D9E1EA] bg-white shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-neutral-200 bg-[#F8FAFC] text-[11px] font-extrabold uppercase tracking-wider text-neutral-500">
+              <tr className="border-b border-[#D9E1EA] bg-[#F5F7FA] text-[11px] font-extrabold uppercase tracking-wider text-neutral-500">
                 <th className="py-3.5 px-4">Product &amp; SKU</th>
                 <th className="py-3.5 px-4">Location</th>
                 <th className="py-3.5 px-4">Current Stock</th>
@@ -149,10 +149,10 @@ export default function AdminInventoryPage() {
               {visibleProducts.map((p) => (
                 <tr
                   key={p.id}
-                  className="hover:bg-[#F8FAFC]/70 transition-colors"
+                  className="hover:bg-[#F5F7FA]/70 transition-colors"
                 >
                   <td className="py-3.5 px-4">
-                    <p className="font-bold text-[#1E293B]">{p.name}</p>
+                    <p className="font-bold text-[#24364B]">{p.name}</p>
                     <p className="font-mono text-[11px] text-neutral-400">
                       {p.sku} • {p.serialNumber}
                     </p>
@@ -161,7 +161,7 @@ export default function AdminInventoryPage() {
                     {p.storageLocation}
                   </td>
                   <td className="py-3.5 px-4 whitespace-nowrap">
-                    <span className="text-base font-extrabold text-[#1E293B]">
+                    <span className="text-base font-extrabold text-[#24364B]">
                       {p.stockQuantity}
                     </span>
                     <span className="text-xs text-neutral-400 ml-1">units</span>
@@ -203,7 +203,7 @@ export default function AdminInventoryPage() {
                       <button
                         type="button"
                         onClick={() => openAdjustModal(p, "Adjustment")}
-                        className="inline-flex items-center gap-1 rounded-lg border border-neutral-200 bg-white px-2.5 py-1.5 text-xs font-bold text-[#1E293B] hover:border-[#3B6486] hover:text-[#3B6486] transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#D9E1EA] bg-white px-2.5 py-1.5 text-xs font-bold text-[#24364B] hover:border-[#3478C8] hover:text-[#3478C8] transition-colors cursor-pointer"
                       >
                         <SlidersHorizontal className="h-3.5 w-3.5" />
                         <span>Adjust</span>
@@ -218,10 +218,10 @@ export default function AdminInventoryPage() {
       </div>
 
       {/* Stock Movement History */}
-      <div className="rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6 shadow-xs space-y-4">
+      <div className="rounded-2xl border border-[#D9E1EA] bg-white p-5 sm:p-6 shadow-xs space-y-4">
         <div className="flex items-center gap-2">
-          <History className="h-4 w-4 text-[#3B6486]" />
-          <h2 className="text-base font-extrabold text-[#1E293B]">
+          <History className="h-4 w-4 text-[#3478C8]" />
+          <h2 className="text-base font-extrabold text-[#24364B]">
             Stock Movement History
           </h2>
         </div>
@@ -229,7 +229,7 @@ export default function AdminInventoryPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr className="border-b border-neutral-200 text-[11px] font-extrabold uppercase tracking-wider text-neutral-500">
+              <tr className="border-b border-[#D9E1EA] text-[11px] font-extrabold uppercase tracking-wider text-neutral-500">
                 <th className="py-2.5 pr-4">Time</th>
                 <th className="py-2.5 pr-4">Product</th>
                 <th className="py-2.5 pr-4">Type</th>
@@ -244,11 +244,11 @@ export default function AdminInventoryPage() {
                   <td className="py-3 pr-4 text-xs text-neutral-500 whitespace-nowrap">
                     {mov.timestamp}
                   </td>
-                  <td className="py-3 pr-4 font-bold text-[#1E293B]">
+                  <td className="py-3 pr-4 font-bold text-[#24364B]">
                     {mov.productName}
                   </td>
                   <td className="py-3 pr-4">
-                    <span className="rounded bg-[#F8FAFC] border border-neutral-200 px-2 py-0.5 text-[11px] font-bold">
+                    <span className="rounded bg-[#F5F7FA] border border-[#D9E1EA] px-2 py-0.5 text-[11px] font-bold">
                       {mov.type}
                     </span>
                   </td>
@@ -268,7 +268,7 @@ export default function AdminInventoryPage() {
                   </td>
                   <td className="py-3 text-xs text-neutral-600">
                     {mov.reason} •{" "}
-                    <span className="font-semibold text-[#1E293B]">
+                    <span className="font-semibold text-[#24364B]">
                       {mov.performedBy}
                     </span>
                   </td>
@@ -292,11 +292,11 @@ export default function AdminInventoryPage() {
           />
           <form
             onSubmit={handleAdjustSubmit}
-            className="relative z-10 w-full max-w-md rounded-2xl border border-neutral-200 bg-white p-6 shadow-2xl space-y-4 animate-card-pop"
+            className="relative z-10 w-full max-w-md rounded-2xl border border-[#D9E1EA] bg-white p-6 shadow-2xl space-y-4 animate-card-pop"
           >
             <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
               <div>
-                <h2 className="text-base font-extrabold text-[#1E293B]">
+                <h2 className="text-base font-extrabold text-[#24364B]">
                   {adjustType === "Add"
                     ? "Add Stock"
                     : adjustType === "Reduce"
@@ -310,7 +310,7 @@ export default function AdminInventoryPage() {
               <button
                 type="button"
                 onClick={() => setModalProduct(null)}
-                className="rounded-lg p-1 text-neutral-400 hover:text-[#1E293B] cursor-pointer"
+                className="rounded-lg p-1 text-neutral-400 hover:text-[#24364B] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -331,7 +331,7 @@ export default function AdminInventoryPage() {
                   setFormError("");
                   setAdjustQty(e.target.value);
                 }}
-                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm font-bold text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] px-3.5 text-sm font-bold text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -344,7 +344,7 @@ export default function AdminInventoryPage() {
                 value={adjustReason}
                 onChange={(e) => setAdjustReason(e.target.value)}
                 placeholder="e.g., Supplier restock / Customer dispatch / Physical audit"
-                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] px-3.5 text-sm text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -358,13 +358,13 @@ export default function AdminInventoryPage() {
               <button
                 type="button"
                 onClick={() => setModalProduct(null)}
-                className="rounded-xl border border-neutral-200 px-4 py-2 text-xs font-bold text-[#1E293B] cursor-pointer"
+                className="rounded-xl border border-[#D9E1EA] px-4 py-2 text-xs font-bold text-[#24364B] cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-xl bg-[#3B6486] px-5 py-2 text-xs font-bold text-white hover:bg-[#2D4F6C] cursor-pointer"
+                className="rounded-xl bg-[#3478C8] px-5 py-2 text-xs font-bold text-white hover:bg-[#2862A8] cursor-pointer"
               >
                 Update Stock
               </button>

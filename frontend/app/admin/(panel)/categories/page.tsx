@@ -104,34 +104,34 @@ export default function AdminCategoriesPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <span className="text-xs font-extrabold uppercase tracking-widest text-[#3B6486]">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#3478C8]">
             Taxonomy
           </span>
-          <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E293B]">
+          <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#24364B]">
             Category Management
           </h1>
         </div>
         <button
           type="button"
           onClick={openAddModal}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#3B6486] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#2D4F6C] transition-colors self-start sm:self-auto cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#3478C8] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#2862A8] transition-colors self-start sm:self-auto cursor-pointer"
         >
           <Plus className="h-4 w-4" />
           <span>Add Category</span>
         </button>
       </div>
 
-      <div className="rounded-2xl border border-neutral-200 bg-white shadow-xs overflow-hidden">
+      <div className="rounded-2xl border border-[#D9E1EA] bg-white shadow-xs overflow-hidden">
         {sortedCategories.length === 0 ? (
           <div className="py-14 text-center px-4">
-            <FolderTree className="h-10 w-10 text-[#3B6486] mx-auto mb-3" />
-            <p className="font-bold text-[#1E293B]">No Categories Added</p>
+            <FolderTree className="h-10 w-10 text-[#3478C8] mx-auto mb-3" />
+            <p className="font-bold text-[#24364B]">No Categories Added</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-neutral-200 bg-[#F8FAFC] text-[11px] font-extrabold uppercase tracking-wider text-neutral-500">
+                <tr className="border-b border-[#D9E1EA] bg-[#F5F7FA] text-[11px] font-extrabold uppercase tracking-wider text-neutral-500">
                   <th className="py-3.5 px-4">Order</th>
                   <th className="py-3.5 px-4">Category</th>
                   <th className="py-3.5 px-4">Subcategories</th>
@@ -143,7 +143,7 @@ export default function AdminCategoriesPage() {
                 {sortedCategories.map((cat, idx) => (
                   <tr
                     key={cat.id}
-                    className="hover:bg-[#F8FAFC]/70 transition-colors"
+                    className="hover:bg-[#F5F7FA]/70 transition-colors"
                   >
                     <td className="py-3.5 px-4 whitespace-nowrap">
                       <div className="inline-flex items-center gap-1.5">
@@ -155,7 +155,7 @@ export default function AdminCategoriesPage() {
                           disabled={idx === 0}
                           onClick={() => moveCategoryOrder(cat.id, "up")}
                           aria-label={`Move ${cat.name} up`}
-                          className="rounded-lg border border-neutral-200 bg-white p-1 text-neutral-600 hover:border-[#3B6486] disabled:opacity-35 cursor-pointer"
+                          className="rounded-lg border border-[#D9E1EA] bg-white p-1 text-neutral-600 hover:border-[#3478C8] disabled:opacity-35 cursor-pointer"
                         >
                           <ArrowUp className="h-3.5 w-3.5" />
                         </button>
@@ -164,7 +164,7 @@ export default function AdminCategoriesPage() {
                           disabled={idx === sortedCategories.length - 1}
                           onClick={() => moveCategoryOrder(cat.id, "down")}
                           aria-label={`Move ${cat.name} down`}
-                          className="rounded-lg border border-neutral-200 bg-white p-1 text-neutral-600 hover:border-[#3B6486] disabled:opacity-35 cursor-pointer"
+                          className="rounded-lg border border-[#D9E1EA] bg-white p-1 text-neutral-600 hover:border-[#3478C8] disabled:opacity-35 cursor-pointer"
                         >
                           <ArrowDown className="h-3.5 w-3.5" />
                         </button>
@@ -173,7 +173,7 @@ export default function AdminCategoriesPage() {
 
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-3 min-w-[180px]">
-                        <div className="h-11 w-14 rounded-lg overflow-hidden bg-[#F8FAFC] border border-neutral-200 shrink-0">
+                        <div className="h-11 w-14 rounded-lg overflow-hidden bg-[#F5F7FA] border border-[#D9E1EA] shrink-0">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={cat.image}
@@ -181,7 +181,7 @@ export default function AdminCategoriesPage() {
                             className="h-full w-full object-cover"
                           />
                         </div>
-                        <span className="font-bold text-[#1E293B]">
+                        <span className="font-bold text-[#24364B]">
                           {cat.name}
                         </span>
                       </div>
@@ -197,7 +197,7 @@ export default function AdminCategoriesPage() {
                           cat.subcategories.map((sub) => (
                             <span
                               key={sub}
-                              className="rounded-md bg-[#F8FAFC] border border-neutral-200 px-2 py-0.5 text-[11px] font-semibold text-neutral-700"
+                              className="rounded-md bg-[#F5F7FA] border border-[#D9E1EA] px-2 py-0.5 text-[11px] font-semibold text-neutral-700"
                             >
                               {sub}
                             </span>
@@ -228,7 +228,7 @@ export default function AdminCategoriesPage() {
                           type="button"
                           onClick={() => openEditModal(cat)}
                           aria-label={`Edit ${cat.name}`}
-                          className="rounded-lg border border-neutral-200 bg-white p-2 text-neutral-700 hover:border-[#3B6486] hover:text-[#3B6486] cursor-pointer"
+                          className="rounded-lg border border-[#D9E1EA] bg-white p-2 text-neutral-700 hover:border-[#3478C8] hover:text-[#3478C8] cursor-pointer"
                         >
                           <Edit3 className="h-3.5 w-3.5" />
                         </button>
@@ -263,16 +263,16 @@ export default function AdminCategoriesPage() {
           />
           <form
             onSubmit={handleSave}
-            className="relative z-10 w-full max-w-lg rounded-2xl border border-neutral-200 bg-white p-6 shadow-2xl space-y-4 animate-card-pop max-h-[90vh] overflow-y-auto"
+            className="relative z-10 w-full max-w-lg rounded-2xl border border-[#D9E1EA] bg-white p-6 shadow-2xl space-y-4 animate-card-pop max-h-[90vh] overflow-y-auto"
           >
             <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
-              <h2 className="text-lg font-extrabold text-[#1E293B]">
+              <h2 className="text-lg font-extrabold text-[#24364B]">
                 {editing ? "Edit Category" : "Add Category"}
               </h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1 text-neutral-400 hover:text-[#1E293B] cursor-pointer"
+                className="rounded-lg p-1 text-neutral-400 hover:text-[#24364B] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -288,7 +288,7 @@ export default function AdminCategoriesPage() {
                 value={catName}
                 onChange={(e) => setCatName(e.target.value)}
                 placeholder="e.g., Workstation Laptops"
-                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] px-3.5 text-sm text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -297,7 +297,7 @@ export default function AdminCategoriesPage() {
                 <label className="block text-xs font-bold uppercase tracking-wider text-neutral-500">
                   Category Image
                 </label>
-                <label className="inline-flex items-center gap-1.5 rounded-lg bg-[#1E293B] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-[#3B6486] cursor-pointer">
+                <label className="inline-flex items-center gap-1.5 rounded-lg bg-[#24364B] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-[#3478C8] cursor-pointer">
                   <Upload className="h-3 w-3" />
                   <span>Upload Image</span>
                   <input
@@ -313,10 +313,10 @@ export default function AdminCategoriesPage() {
                 value={catImage}
                 onChange={(e) => setCatImage(e.target.value)}
                 placeholder="/images/prod-dell-latitude.jpg"
-                className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] px-3.5 text-sm text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
               />
               {catImage && (
-                <div className="h-28 w-40 rounded-xl overflow-hidden border border-neutral-200 bg-[#F8FAFC]">
+                <div className="h-28 w-40 rounded-xl overflow-hidden border border-[#D9E1EA] bg-[#F5F7FA]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={catImage}
@@ -343,12 +343,12 @@ export default function AdminCategoriesPage() {
                     }
                   }}
                   placeholder="Add subcategory name..."
-                  className="flex-1 h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
+                  className="flex-1 h-10 rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] px-3.5 text-sm text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={handleAddSub}
-                  className="rounded-xl bg-[#1E293B] px-4 text-xs font-bold text-white hover:bg-[#3B6486] cursor-pointer"
+                  className="rounded-xl bg-[#24364B] px-4 text-xs font-bold text-white hover:bg-[#3478C8] cursor-pointer"
                 >
                   Add
                 </button>
@@ -357,7 +357,7 @@ export default function AdminCategoriesPage() {
                 {subcategories.map((sub) => (
                   <span
                     key={sub}
-                    className="inline-flex items-center gap-1 rounded-full bg-[#F8FAFC] border border-neutral-200 px-3 py-1 text-xs font-semibold text-[#1E293B]"
+                    className="inline-flex items-center gap-1 rounded-full bg-[#F5F7FA] border border-[#D9E1EA] px-3 py-1 text-xs font-semibold text-[#24364B]"
                   >
                     <span>{sub}</span>
                     <button
@@ -376,15 +376,15 @@ export default function AdminCategoriesPage() {
               </div>
             </div>
 
-            <label className="flex items-center justify-between rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 py-2.5 cursor-pointer">
-              <span className="text-sm font-bold text-[#1E293B]">
+            <label className="flex items-center justify-between rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] px-3.5 py-2.5 cursor-pointer">
+              <span className="text-sm font-bold text-[#24364B]">
                 Enable Category on Storefront
               </span>
               <input
                 type="checkbox"
                 checked={catEnabled}
                 onChange={(e) => setCatEnabled(e.target.checked)}
-                className="h-4 w-4 accent-[#3B6486]"
+                className="h-4 w-4 accent-[#3478C8]"
               />
             </label>
 
@@ -392,13 +392,13 @@ export default function AdminCategoriesPage() {
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-xl border border-neutral-200 px-4 py-2 text-xs font-bold text-[#1E293B] cursor-pointer"
+                className="rounded-xl border border-[#D9E1EA] px-4 py-2 text-xs font-bold text-[#24364B] cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-xl bg-[#3B6486] px-5 py-2 text-xs font-bold text-white hover:bg-[#2D4F6C] cursor-pointer"
+                className="rounded-xl bg-[#3478C8] px-5 py-2 text-xs font-bold text-white hover:bg-[#2862A8] cursor-pointer"
               >
                 {editing ? "Save Changes" : "Create Category"}
               </button>

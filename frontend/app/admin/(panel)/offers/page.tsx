@@ -35,7 +35,7 @@ const COLOR_THEMES: {
   label: string;
   swatch: string;
 }[] = [
-  { value: "orange", label: "Orange & Charcoal", swatch: "bg-[#3B6486]" },
+  { value: "orange", label: "Orange & Charcoal", swatch: "bg-[#3478C8]" },
   { value: "blue", label: "Cobalt Blue & Teal", swatch: "bg-blue-600" },
   { value: "emerald", label: "Emerald Teal", swatch: "bg-emerald-600" },
   { value: "purple", label: "Royal Violet & Orange", swatch: "bg-violet-600" },
@@ -172,10 +172,10 @@ export default function AdminOffersPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <span className="text-xs font-extrabold uppercase tracking-widest text-[#3B6486]">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#3478C8]">
             Campaigns &amp; Deals
           </span>
-          <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E293B]">
+          <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#24364B]">
             Offer Management
           </h1>
           <p className="text-xs sm:text-sm text-neutral-500 mt-0.5">
@@ -189,15 +189,15 @@ export default function AdminOffersPage() {
             href="/offers"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[#1E293B] hover:border-[#1E293B] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#D9E1EA] bg-white px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[#24364B] hover:border-[#24364B] transition-colors"
           >
             <span>Preview Live Offers</span>
-            <ExternalLink className="h-3.5 w-3.5 text-[#3B6486]" />
+            <ExternalLink className="h-3.5 w-3.5 text-[#3478C8]" />
           </Link>
           <button
             type="button"
             onClick={openAdd}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#3B6486] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#2D4F6C] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#3478C8] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#2862A8] transition-colors cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>Create Offer</span>
@@ -207,32 +207,32 @@ export default function AdminOffersPage() {
 
       {/* Summary Strip */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="rounded-xl border border-neutral-200 bg-white p-3.5 shadow-xs">
+        <div className="rounded-xl border border-[#D9E1EA] bg-white p-3.5 shadow-xs">
           <p className="text-xs font-bold text-neutral-500">Total Offers</p>
-          <p className="text-2xl font-extrabold text-[#1E293B] mt-1">
+          <p className="text-2xl font-extrabold text-[#24364B] mt-1">
             {offers.length}
           </p>
         </div>
-        <div className="rounded-xl border border-neutral-200 bg-white p-3.5 shadow-xs">
+        <div className="rounded-xl border border-[#D9E1EA] bg-white p-3.5 shadow-xs">
           <p className="text-xs font-bold text-neutral-500">Active Offers</p>
           <p className="text-2xl font-extrabold text-emerald-600 mt-1">
             {activeCount}
           </p>
         </div>
-        <div className="rounded-xl border border-neutral-200 bg-white p-3.5 shadow-xs">
+        <div className="rounded-xl border border-[#D9E1EA] bg-white p-3.5 shadow-xs">
           <p className="text-xs font-bold text-neutral-500">Inactive Offers</p>
           <p className="text-2xl font-extrabold text-neutral-500 mt-1">
             {offers.length - activeCount}
           </p>
         </div>
-        <div className="rounded-xl border border-neutral-200 bg-white p-3.5 shadow-xs">
+        <div className="rounded-xl border border-[#D9E1EA] bg-white p-3.5 shadow-xs">
           <p className="text-xs font-bold text-neutral-500">Offer Placements</p>
-          <p className="text-2xl font-extrabold text-[#3B6486] mt-1">3</p>
+          <p className="text-2xl font-extrabold text-[#3478C8] mt-1">3</p>
         </div>
       </div>
 
       {/* Filter & Search Bar */}
-      <div className="rounded-2xl border border-neutral-200 bg-white p-4 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div className="rounded-2xl border border-[#D9E1EA] bg-white p-4 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-1.5">
           {(["All", ...OFFER_TYPES] as const).map((t) => (
             <button
@@ -241,8 +241,8 @@ export default function AdminOffersPage() {
               onClick={() => setTypeFilter(t)}
               className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
                 typeFilter === t
-                  ? "bg-[#3B6486] text-white shadow-xs"
-                  : "bg-[#F8FAFC] text-neutral-600 hover:text-[#1E293B]"
+                  ? "bg-[#3478C8] text-white shadow-xs"
+                  : "bg-[#F5F7FA] text-neutral-600 hover:text-[#24364B]"
               }`}
             >
               {t}
@@ -257,7 +257,7 @@ export default function AdminOffersPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search offer title or badge..."
-            className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] pl-10 pr-3 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
+            className="w-full h-10 rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] pl-10 pr-3 text-sm text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
           />
         </div>
       </div>
@@ -265,9 +265,9 @@ export default function AdminOffersPage() {
       {/* Offers List */}
       <div className="space-y-3.5">
         {sortedOffers.length === 0 ? (
-          <div className="rounded-2xl border border-neutral-200 bg-white py-14 text-center px-4">
-            <Tag className="h-10 w-10 text-[#3B6486] mx-auto mb-3" />
-            <p className="text-base font-bold text-[#1E293B]">
+          <div className="rounded-2xl border border-[#D9E1EA] bg-white py-14 text-center px-4">
+            <Tag className="h-10 w-10 text-[#3478C8] mx-auto mb-3" />
+            <p className="text-base font-bold text-[#24364B]">
               No Matching Offers Found
             </p>
             <p className="text-xs text-neutral-500 mt-1">
@@ -280,7 +280,7 @@ export default function AdminOffersPage() {
             return (
               <div
                 key={offer.id}
-                className="rounded-2xl border border-neutral-200 bg-white p-4 sm:p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:border-[#3B6486]/50 transition-colors"
+                className="rounded-2xl border border-[#D9E1EA] bg-white p-4 sm:p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:border-[#3478C8]/50 transition-colors"
               >
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 flex-1 min-w-0">
                   {/* Reorder Controls */}
@@ -293,7 +293,7 @@ export default function AdminOffersPage() {
                       disabled={idx === 0}
                       onClick={() => moveOfferOrder(offer.id, "up")}
                       aria-label={`Move ${offer.title} up`}
-                      className="rounded-lg border border-neutral-200 p-1 text-neutral-600 hover:border-[#3B6486] disabled:opacity-35 cursor-pointer"
+                      className="rounded-lg border border-[#D9E1EA] p-1 text-neutral-600 hover:border-[#3478C8] disabled:opacity-35 cursor-pointer"
                     >
                       <ArrowUp className="h-3.5 w-3.5" />
                     </button>
@@ -302,14 +302,14 @@ export default function AdminOffersPage() {
                       disabled={idx === sortedOffers.length - 1}
                       onClick={() => moveOfferOrder(offer.id, "down")}
                       aria-label={`Move ${offer.title} down`}
-                      className="rounded-lg border border-neutral-200 p-1 text-neutral-600 hover:border-[#3B6486] disabled:opacity-35 cursor-pointer"
+                      className="rounded-lg border border-[#D9E1EA] p-1 text-neutral-600 hover:border-[#3478C8] disabled:opacity-35 cursor-pointer"
                     >
                       <ArrowDown className="h-3.5 w-3.5" />
                     </button>
                   </div>
 
                   {/* Thumbnail */}
-                  <div className="relative h-20 w-32 rounded-xl overflow-hidden border border-neutral-200 bg-[#F8FAFC] shrink-0">
+                  <div className="relative h-20 w-32 rounded-xl overflow-hidden border border-[#D9E1EA] bg-[#F5F7FA] shrink-0">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={offer.image}
@@ -325,21 +325,21 @@ export default function AdminOffersPage() {
                   {/* Copy & Metadata */}
                   <div className="min-w-0 space-y-1.5 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-md bg-[#1E293B] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                      <span className="rounded-md bg-[#24364B] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
                         {offer.type}
                       </span>
-                      <span className="rounded-md bg-[#3B6486]/15 border border-[#3B6486]/30 px-2 py-0.5 text-[10px] font-extrabold text-[#2D4F6C]">
+                      <span className="rounded-md bg-[#3478C8]/15 border border-[#3478C8]/30 px-2 py-0.5 text-[10px] font-extrabold text-[#2862A8]">
                         {offer.badgeText}
                       </span>
                       <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-neutral-500">
-                        <Calendar className="h-3 w-3 text-[#3B6486]" />
+                        <Calendar className="h-3 w-3 text-[#3478C8]" />
                         <span>{offer.validityLabel}</span>
                       </span>
                     </div>
 
-                    <h2 className="text-sm sm:text-base font-extrabold text-[#1E293B]">
+                    <h2 className="text-sm sm:text-base font-extrabold text-[#24364B]">
                       {offer.title}{" "}
-                      <span className="text-[#3B6486]">
+                      <span className="text-[#3478C8]">
                         — {offer.highlightText}
                       </span>
                     </h2>
@@ -349,7 +349,7 @@ export default function AdminOffersPage() {
                     </p>
 
                     <div className="flex flex-wrap items-center gap-2 text-[11px] text-neutral-500">
-                      <span className="font-semibold text-[#1E293B]">
+                      <span className="font-semibold text-[#24364B]">
                         CTA: {offer.ctaLabel}
                       </span>
                       <span>•</span>
@@ -377,7 +377,7 @@ export default function AdminOffersPage() {
                     type="button"
                     onClick={() => openEdit(offer)}
                     aria-label={`Edit ${offer.title}`}
-                    className="rounded-lg border border-neutral-200 p-2 text-neutral-700 hover:border-[#3B6486] hover:text-[#3B6486] cursor-pointer"
+                    className="rounded-lg border border-[#D9E1EA] p-2 text-neutral-700 hover:border-[#3478C8] hover:text-[#3478C8] cursor-pointer"
                   >
                     <Edit3 className="h-4 w-4" />
                   </button>
@@ -409,19 +409,19 @@ export default function AdminOffersPage() {
           />
           <form
             onSubmit={handleSave}
-            className="relative z-10 w-full max-w-2xl rounded-2xl border border-neutral-200 bg-white p-6 shadow-2xl space-y-4 animate-card-pop max-h-[90vh] overflow-y-auto"
+            className="relative z-10 w-full max-w-2xl rounded-2xl border border-[#D9E1EA] bg-white p-6 shadow-2xl space-y-4 animate-card-pop max-h-[90vh] overflow-y-auto"
           >
             <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
               <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-[#3B6486]" />
-                <h2 className="text-lg font-extrabold text-[#1E293B]">
+                <Sparkles className="h-4 w-4 text-[#3478C8]" />
+                <h2 className="text-lg font-extrabold text-[#24364B]">
                   {editing ? "Edit Promotional Offer" : "Create New Offer"}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1 text-neutral-400 hover:text-[#1E293B] cursor-pointer"
+                className="rounded-lg p-1 text-neutral-400 hover:text-[#24364B] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -435,7 +435,7 @@ export default function AdminOffersPage() {
                 <select
                   value={type}
                   onChange={(e) => setType(e.target.value as AdminOfferType)}
-                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm font-semibold text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] px-3.5 text-sm font-semibold text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
                 >
                   {OFFER_TYPES.map((t) => (
                     <option key={t} value={t}>
@@ -455,7 +455,7 @@ export default function AdminOffersPage() {
                   value={badgeText}
                   onChange={(e) => setBadgeText(e.target.value)}
                   placeholder="e.g., NTM+ / EMI / YEAR-END"
-                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm font-bold text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] px-3.5 text-sm font-bold text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -469,7 +469,7 @@ export default function AdminOffersPage() {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g., SMART TECH SAVINGS."
-                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] px-3.5 text-sm text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -483,7 +483,7 @@ export default function AdminOffersPage() {
                   value={highlightText}
                   onChange={(e) => setHighlightText(e.target.value)}
                   placeholder="e.g., Up to 10% Instant Benefits*"
-                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] px-3.5 text-sm text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -496,7 +496,7 @@ export default function AdminOffersPage() {
                   value={subtitle}
                   onChange={(e) => setSubtitle(e.target.value)}
                   placeholder="Short description of eligible hardware..."
-                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] px-3.5 text-sm text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -509,7 +509,7 @@ export default function AdminOffersPage() {
                   value={validityLabel}
                   onChange={(e) => setValidityLabel(e.target.value)}
                   placeholder="Valid till 31st Dec'26"
-                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] px-3.5 text-sm text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -522,7 +522,7 @@ export default function AdminOffersPage() {
                   onChange={(e) =>
                     setColorTheme(e.target.value as AdminOfferColorTheme)
                   }
-                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm font-semibold text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] px-3.5 text-sm font-semibold text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
                 >
                   {COLOR_THEMES.map((c) => (
                     <option key={c.value} value={c.value}>
@@ -540,7 +540,7 @@ export default function AdminOffersPage() {
                   type="text"
                   value={ctaLabel}
                   onChange={(e) => setCtaLabel(e.target.value)}
-                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] px-3.5 text-sm text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -552,7 +552,7 @@ export default function AdminOffersPage() {
                   type="text"
                   value={ctaHref}
                   onChange={(e) => setCtaHref(e.target.value)}
-                  className="w-full h-10 rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 font-mono text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] px-3.5 font-mono text-sm text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
@@ -562,7 +562,7 @@ export default function AdminOffersPage() {
                 <label className="text-xs font-bold uppercase tracking-wider text-neutral-500">
                   Offer Background Image
                 </label>
-                <label className="inline-flex items-center gap-1 rounded-lg bg-[#1E293B] px-3 py-1 text-[11px] font-bold text-white hover:bg-[#3B6486] cursor-pointer">
+                <label className="inline-flex items-center gap-1 rounded-lg bg-[#24364B] px-3 py-1 text-[11px] font-bold text-white hover:bg-[#3478C8] cursor-pointer">
                   <Upload className="h-3 w-3" />
                   <span>Upload Image</span>
                   <input
@@ -577,7 +577,7 @@ export default function AdminOffersPage() {
                 type="text"
                 value={image}
                 onChange={(e) => setImage(e.target.value)}
-                className="w-full h-9 rounded-lg border border-neutral-200 bg-[#F8FAFC] px-3 text-xs"
+                className="w-full h-9 rounded-lg border border-[#D9E1EA] bg-[#F5F7FA] px-3 text-xs"
               />
             </div>
 
@@ -589,19 +589,19 @@ export default function AdminOffersPage() {
                 rows={2}
                 value={whatsappMessage}
                 onChange={(e) => setWhatsappMessage(e.target.value)}
-                className="w-full rounded-xl border border-neutral-200 bg-[#F8FAFC] p-3 text-xs sm:text-sm text-[#1E293B] focus:border-[#3B6486] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] p-3 text-xs sm:text-sm text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
               />
             </div>
 
-            <label className="flex items-center justify-between rounded-xl border border-neutral-200 bg-[#F8FAFC] px-3.5 py-2.5 cursor-pointer">
-              <span className="text-sm font-bold text-[#1E293B]">
+            <label className="flex items-center justify-between rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] px-3.5 py-2.5 cursor-pointer">
+              <span className="text-sm font-bold text-[#24364B]">
                 Offer Active on Storefront
               </span>
               <input
                 type="checkbox"
                 checked={active}
                 onChange={(e) => setActive(e.target.checked)}
-                className="h-4 w-4 accent-[#3B6486]"
+                className="h-4 w-4 accent-[#3478C8]"
               />
             </label>
 
@@ -609,13 +609,13 @@ export default function AdminOffersPage() {
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-xl border border-neutral-200 px-4 py-2 text-xs font-bold text-[#1E293B] cursor-pointer"
+                className="rounded-xl border border-[#D9E1EA] px-4 py-2 text-xs font-bold text-[#24364B] cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-xl bg-[#3B6486] px-5 py-2 text-xs font-bold text-white hover:bg-[#2D4F6C] cursor-pointer"
+                className="rounded-xl bg-[#3478C8] px-5 py-2 text-xs font-bold text-white hover:bg-[#2862A8] cursor-pointer"
               >
                 {editing ? "Save Changes" : "Create Offer"}
               </button>
