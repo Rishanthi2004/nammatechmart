@@ -16,6 +16,7 @@ function mapHeroTheme(colorTheme: AdminOfferColorTheme): HeroOfferBanner["theme"
     case "blue":
       return "warm-light";
     case "emerald":
+      return "mint";
     case "purple":
       return "slate";
     case "orange":
@@ -27,8 +28,9 @@ function mapHeroTheme(colorTheme: AdminOfferColorTheme): HeroOfferBanner["theme"
 function mapStripTheme(colorTheme: AdminOfferColorTheme): StripOffer["colorTheme"] {
   switch (colorTheme) {
     case "blue":
-    case "emerald":
       return "blue";
+    case "emerald":
+      return "emerald";
     case "purple":
       return "purple";
     case "orange":
@@ -46,7 +48,7 @@ function mapSpotlightAccent(
     case "emerald":
       return "emerald";
     case "purple":
-      return "amber";
+      return "purple";
     case "orange":
     default:
       return "orange";

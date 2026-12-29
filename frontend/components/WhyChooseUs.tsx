@@ -13,49 +13,49 @@ const FEATURES = [
     title: "Tested Before Sale",
     tagline: "Checked for speed & battery",
     bgImage: "/images/prod-dell-latitude.jpg",
-    overlay: "from-white/95 via-[#F5F7FA]/88 to-[#D9E1EA]/72",
-    borderClass: "border-[#D9E1EA] hover:border-[#3478C8]/60",
-    iconClass: "bg-[#3478C8] text-white",
+    overlay: "from-[#E8F1FF]/96 via-[#E8F1FF]/88 to-[#DBEAFE]/76",
+    borderClass: "border-[#C6DAFC] hover:border-[#3478DB]",
+    iconClass: "bg-[#3478DB] text-white",
   },
   {
     icon: Layers,
     title: "New & Used Options",
     tagline: "Choices for every budget",
     bgImage: "/images/refurbished-laptops.jpg",
-    overlay: "from-white/95 via-[#EAF3FC]/88 to-[#D9E1EA]/72",
-    borderClass: "border-[#D9E1EA] hover:border-[#3478C8]/60",
-    iconClass: "bg-[#3478C8] text-white",
+    overlay: "from-[#E7F7F0]/96 via-[#E7F7F0]/88 to-[#D1FAE5]/76",
+    borderClass: "border-[#A7F3D0] hover:border-[#059669]",
+    iconClass: "bg-[#059669] text-white",
   },
   {
     icon: FileCheck2,
     title: "Clear Details",
     tagline: "Real condition & warranty",
     bgImage: "/images/prod-monitor.jpg",
-    overlay: "from-white/95 via-[#F5F7FA]/88 to-[#D9E1EA]/72",
-    borderClass: "border-[#D9E1EA] hover:border-[#3478C8]/60",
-    iconClass: "bg-[#2862A8] text-white",
+    overlay: "from-[#FFF4D9]/96 via-[#FFF4D9]/88 to-[#FEF3C7]/76",
+    borderClass: "border-[#FDE68A] hover:border-[#D97706]",
+    iconClass: "bg-[#D97706] text-white",
   },
   {
     icon: MessageCircle,
     title: "Fast Support",
     tagline: "Direct help on WhatsApp",
     bgImage: "/images/prod-keyboard-mouse.jpg",
-    overlay: "from-white/95 via-[#EAF3FC]/88 to-[#D9E1EA]/72",
-    borderClass: "border-[#D9E1EA] hover:border-[#3478C8]/60",
-    iconClass: "bg-[#2862A8] text-white",
+    overlay: "from-[#FFE8ED]/96 via-[#FFE8ED]/88 to-[#FFE4E6]/76",
+    borderClass: "border-[#FECDD3] hover:border-[#E11D48]",
+    iconClass: "bg-[#E11D48] text-white",
   },
 ];
 
 export function WhyChooseUs() {
   return (
-    <section className="relative overflow-hidden py-8 sm:py-16 bg-gradient-to-b from-white via-[#F5F7FA] to-[#EAF3FC] border-y border-[#D9E1EA]">
+    <section className="relative overflow-hidden py-8 sm:py-16 bg-white border-b border-[#E2E8F0]">
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealOnScroll direction="left">
           <div className="text-center max-w-xl mx-auto mb-6 sm:mb-11">
-            <span className="inline-block rounded-full bg-[#3478C8] px-3 py-0.5 text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-white">
+            <span className="inline-block rounded-full bg-[#E8F1FF] border border-[#C6DAFC] px-3.5 py-0.5 text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-[#3478DB]">
               Why NAMMA TECH MART
             </span>
-            <h2 className="mt-1.5 sm:mt-2 text-xl sm:text-3xl font-black uppercase tracking-tight text-[#24364B]">
+            <h2 className="mt-2 text-xl sm:text-3xl font-black uppercase tracking-tight text-[#1E293B]">
               Why Buy From Us?
             </h2>
           </div>
@@ -75,7 +75,7 @@ export function WhyChooseUs() {
               >
                 <InteractiveCard className="h-full rounded-2xl">
                   <div
-                    className={`group relative h-full min-h-[135px] sm:min-h-[175px] overflow-hidden rounded-2xl border bg-white p-3.5 sm:p-6 flex flex-col justify-between shadow-sm transition-all duration-300 hover:shadow-[0_18px_36px_rgba(36,54,75,0.1)] ${feature.borderClass}`}
+                    className={`group relative h-full min-h-[135px] sm:min-h-[175px] overflow-hidden rounded-2xl border bg-white p-3.5 sm:p-6 flex flex-col justify-between shadow-sm transition-all duration-300 hover:shadow-[0_18px_36px_rgba(30,41,59,0.1)] ${feature.borderClass}`}
                   >
                     <Image
                       src={feature.bgImage}
@@ -95,10 +95,10 @@ export function WhyChooseUs() {
                       >
                         <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                       </div>
-                      <h3 className="text-xs sm:text-base font-black text-[#24364B] leading-snug">
+                      <h3 className="text-xs sm:text-base font-black text-[#1E293B] leading-snug">
                         {feature.title}
                       </h3>
-                      <p className="mt-1 text-[11px] sm:text-xs font-semibold text-neutral-600">
+                      <p className="mt-1 text-[11px] sm:text-xs font-semibold text-slate-600">
                         {feature.tagline}
                       </p>
                     </div>

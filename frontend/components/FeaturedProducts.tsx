@@ -23,15 +23,15 @@ export function FeaturedProducts() {
   }, [activeCondition, products]);
 
   return (
-    <section className="py-8 sm:py-14 bg-[#F5F7FA] border-y border-[#D9E1EA]">
+    <section className="py-8 sm:py-14 bg-[#F8FAFC] border-y border-[#E2E8F0]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-4 mb-5 sm:mb-9">
           <RevealOnScroll direction="left">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#3478C8]">
+              <span className="inline-block rounded-full bg-[#E8F1FF] border border-[#C6DAFC] px-3 py-0.5 text-xs font-bold uppercase tracking-widest text-[#3478DB]">
                 Popular Choices
               </span>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#24364B]">
+              <h2 className="mt-1.5 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E293B]">
                 Featured Products
               </h2>
             </div>
@@ -43,7 +43,7 @@ export function FeaturedProducts() {
               <div
                 role="tablist"
                 aria-label="Filter featured products by condition"
-                className="inline-flex flex-wrap items-center gap-1.5 rounded-xl bg-white p-1 border border-[#D9E1EA] shadow-xs"
+                className="inline-flex flex-wrap items-center gap-1.5 rounded-xl bg-white p-1 border border-[#DCE6F2] shadow-xs"
               >
                 {CONDITION_TABS.map((tab) => {
                   const isActive = activeCondition === tab;
@@ -56,8 +56,8 @@ export function FeaturedProducts() {
                       onClick={() => setActiveCondition(tab)}
                       className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                         isActive
-                          ? "bg-[#3478C8] text-white shadow-sm"
-                          : "text-neutral-600 hover:text-[#24364B] hover:bg-[#F5F7FA]"
+                          ? "bg-[#3478DB] text-white shadow-sm"
+                          : "text-slate-600 hover:text-[#1E293B] hover:bg-[#E8F1FF]/60"
                       }`}
                     >
                       {tab}
@@ -68,7 +68,7 @@ export function FeaturedProducts() {
 
               <Link
                 href="/products"
-                className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#24364B] hover:text-[#3478C8] transition-colors"
+                className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#1E293B] hover:text-[#3478DB] transition-colors"
               >
                 <span>View Products</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

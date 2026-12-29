@@ -14,25 +14,25 @@ interface ProductCardProps {
 function getConditionStyles(condition: Product["condition"]) {
   switch (condition) {
     case "New":
-      return "bg-[#24364B] text-white";
+      return "bg-[#3478DB] text-white";
     case "Refurbished":
-      return "bg-[#3478C8] text-white";
+      return "bg-[#059669] text-white";
     case "Second-hand":
-      return "bg-neutral-700 text-white";
+      return "bg-[#7C3AED] text-white";
   }
 }
 
 function getAvailabilityStyles(availability: Product["availability"]) {
   switch (availability) {
     case "In Stock":
-      return "bg-emerald-50 text-emerald-700 border-emerald-200";
+      return "bg-[#E7F7F0] text-[#047857] border-[#A7F3D0]";
     case "Limited Stock":
-      return "bg-amber-50 text-amber-800 border-amber-200";
+      return "bg-[#FFF4D9] text-[#92400E] border-[#FDE68A]";
     case "Out of Stock":
-      return "bg-red-50 text-red-700 border-red-200";
+      return "bg-[#FFE8ED] text-[#BE123C] border-[#FECDD3]";
     case "Available on Order":
     default:
-      return "bg-neutral-100 text-neutral-700 border-[#D9E1EA]";
+      return "bg-[#E8F1FF] text-[#1D4ED8] border-[#C6DAFC]";
   }
 }
 
@@ -42,11 +42,11 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <InteractiveCard className="h-full rounded-2xl">
-      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#D9E1EA] bg-white transition-all duration-300 hover:border-[#3478C8]/70 hover:shadow-[0_18px_36px_rgba(36,54,75,0.1)]">
+      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#DCE6F2] bg-white transition-all duration-300 hover:border-[#3478DB] hover:shadow-[0_18px_36px_rgba(30,41,59,0.09)]">
         {/* Product Image Stage */}
         <Link
           href={`/product/${product.id}`}
-          className="relative aspect-[16/11] sm:aspect-[4/3] w-full overflow-hidden bg-[#F5F7FA] block"
+          className="relative aspect-[16/11] sm:aspect-[4/3] w-full overflow-hidden bg-[#F8FAFC] block"
         >
           <Image
             src={product.images[0]}
@@ -81,33 +81,35 @@ export function ProductCard({ product }: ProductCardProps) {
         {/* Card Content */}
         <div className="flex flex-1 flex-col justify-between p-3.5 sm:p-5">
           <div>
-            <div className="flex items-center justify-between gap-2 text-xs font-semibold text-neutral-500">
-              <span>{product.brand}</span>
-              <span className="truncate font-mono text-[11px] text-neutral-400">
+            <div className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-500">
+              <span className="rounded bg-[#E8F1FF] px-2 py-0.5 text-[11px] font-bold text-[#3478DB]">
+                {product.brand}
+              </span>
+              <span className="truncate font-mono text-[11px] text-slate-400">
                 {product.model}
               </span>
             </div>
 
-            <Link href={`/product/${product.id}`} className="block mt-1.5">
-              <h3 className="text-sm sm:text-base font-bold text-[#24364B] leading-snug line-clamp-2 group-hover:text-[#3478C8] transition-colors">
+            <Link href={`/product/${product.id}`} className="block mt-2">
+              <h3 className="text-sm sm:text-base font-bold text-[#1E293B] leading-snug line-clamp-2 group-hover:text-[#3478DB] transition-colors">
                 {product.name}
               </h3>
             </Link>
 
             {/* Concise Specs Strip */}
-            <dl className="mt-3 space-y-1.5 rounded-xl bg-[#F5F7FA] p-2.5 text-xs text-neutral-700 border border-neutral-100">
+            <dl className="mt-3 space-y-1.5 rounded-xl bg-[#F8FAFC] p-2.5 text-xs text-slate-700 border border-[#E2E8F0]">
               <div className="flex items-center gap-2">
-                <Cpu className="h-3.5 w-3.5 text-[#3478C8] shrink-0" />
+                <Cpu className="h-3.5 w-3.5 text-[#3478DB] shrink-0" />
                 <dt className="sr-only">Processor</dt>
                 <dd className="truncate font-medium">{product.processor}</dd>
               </div>
               <div className="flex items-center gap-2">
-                <MemoryStick className="h-3.5 w-3.5 text-[#3478C8] shrink-0" />
+                <MemoryStick className="h-3.5 w-3.5 text-[#059669] shrink-0" />
                 <dt className="sr-only">RAM</dt>
                 <dd className="truncate font-medium">{product.ram}</dd>
               </div>
               <div className="flex items-center gap-2">
-                <HardDrive className="h-3.5 w-3.5 text-[#3478C8] shrink-0" />
+                <HardDrive className="h-3.5 w-3.5 text-[#7C3AED] shrink-0" />
                 <dt className="sr-only">Storage</dt>
                 <dd className="truncate font-medium">{product.storage}</dd>
               </div>
@@ -118,7 +120,7 @@ export function ProductCard({ product }: ProductCardProps) {
           <div className="mt-4 grid grid-cols-2 gap-2 pt-1">
             <Link
               href={`/product/${product.id}`}
-              className="inline-flex items-center justify-center gap-1 rounded-lg border border-neutral-300 bg-white px-2.5 py-2.5 text-xs font-bold text-[#24364B] hover:border-[#24364B] hover:bg-[#F5F7FA] active:scale-95 transition-all"
+              className="inline-flex items-center justify-center gap-1 rounded-lg border border-[#DCE6F2] bg-white px-2.5 py-2.5 text-xs font-bold text-[#1E293B] hover:border-[#3478DB] hover:bg-[#E8F1FF]/60 hover:text-[#3478DB] active:scale-95 transition-all"
             >
               <span>View Details</span>
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -134,7 +136,7 @@ export function ProductCard({ product }: ProductCardProps) {
               }
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#3478C8] px-2.5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#2862A8] active:scale-95 transition-all"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#3478DB] px-2.5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#2663BE] active:scale-95 transition-all"
             >
               <MessageCircle className="h-3.5 w-3.5 shrink-0" />
               <span>Get a Quote</span>

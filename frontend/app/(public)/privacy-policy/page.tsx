@@ -10,24 +10,24 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="bg-[#F5F7FA] min-h-screen py-10 sm:py-14">
+    <div className="bg-[#F8FAFC] min-h-screen py-10 sm:py-14">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <RevealOnScroll direction="left" once>
           <nav
             aria-label="Breadcrumb"
             className="flex items-center gap-1.5 text-xs font-medium text-neutral-500 mb-4"
           >
-            <Link href="/" className="hover:text-[#3478C8]">
+            <Link href="/" className="hover:text-[#3478DB]">
               Home
             </Link>
             <ChevronRight className="h-3.5 w-3.5 text-neutral-400" />
-            <span className="text-[#24364B] font-semibold">Privacy Policy</span>
+            <span className="text-[#1E293B] font-semibold">Privacy Policy</span>
           </nav>
         </RevealOnScroll>
 
         <RevealOnScroll direction="right" delayMs={80} once>
-          <article className="rounded-2xl border border-[#D9E1EA] bg-white p-6 sm:p-10 space-y-6 shadow-xs">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#24364B]">
+          <article className="rounded-2xl border border-[#DCE6F2] bg-white p-6 sm:p-10 space-y-6 shadow-xs">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1E293B]">
             Privacy Policy
           </h1>
           <p className="text-sm leading-relaxed text-neutral-600">
@@ -36,7 +36,7 @@ export default function PrivacyPolicyPage() {
             registration to browse available hardware.
           </p>
           <section className="space-y-2">
-            <h2 className="text-lg font-bold text-[#24364B]">
+            <h2 className="text-lg font-bold text-[#1E293B]">
               1. Information You Share via WhatsApp or Email
             </h2>
             <p className="text-sm leading-relaxed text-neutral-600">
@@ -47,7 +47,7 @@ export default function PrivacyPolicyPage() {
             </p>
           </section>
           <section className="space-y-2">
-            <h2 className="text-lg font-bold text-[#24364B]">
+            <h2 className="text-lg font-bold text-[#1E293B]">
               2. Data Protection &amp; Updates
             </h2>
             <p className="text-sm leading-relaxed text-neutral-600">
@@ -55,7 +55,7 @@ export default function PrivacyPolicyPage() {
               parties. For privacy questions, contact{" "}
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
-                className="font-semibold text-[#3478C8] hover:underline"
+                className="font-semibold text-[#3478DB] hover:underline"
               >
                 {SITE_CONFIG.email}
               </a>

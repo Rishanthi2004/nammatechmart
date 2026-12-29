@@ -52,7 +52,7 @@ function FilterSelectGroup({
         value={value}
         onChange={(e) => onSelect(e.target.value)}
         aria-label={`Filter by ${label}`}
-        className="w-full h-10 rounded-lg border border-[#D9E1EA] bg-white px-3 text-sm font-medium text-[#24364B] transition-colors focus:border-[#3478C8] focus:outline-none focus:ring-2 focus:ring-[#3478C8]/20 cursor-pointer"
+        className="w-full h-10 rounded-lg border border-[#DCE6F2] bg-white px-3 text-sm font-medium text-[#1E293B] transition-colors focus:border-[#3478DB] focus:outline-none focus:ring-2 focus:ring-[#3478DB]/20 cursor-pointer"
       >
         <option value="All">All {label}</option>
         {items.map((item) => (
@@ -79,15 +79,15 @@ export function FilterSidebar({
 
   const content = (
     <div className="space-y-5">
-      <div className="flex items-center justify-between pb-3 border-b border-[#D9E1EA]">
-        <div className="flex items-center gap-2 text-sm font-extrabold text-[#24364B]">
-          <SlidersHorizontal className="h-4 w-4 text-[#3478C8]" />
+      <div className="flex items-center justify-between pb-3 border-b border-[#DCE6F2]">
+        <div className="flex items-center gap-2 text-sm font-extrabold text-[#1E293B]">
+          <SlidersHorizontal className="h-4 w-4 text-[#3478DB]" />
           <span>Filter Hardware</span>
         </div>
         <button
           type="button"
           onClick={onReset}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-neutral-500 hover:text-[#3478C8] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-neutral-500 hover:text-[#3478DB] transition-colors cursor-pointer"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           <span>Reset</span>
@@ -109,8 +109,8 @@ export function FilterSidebar({
                 onClick={() => onChange("condition", cond)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#3478C8] text-white shadow-sm"
-                    : "bg-[#F5F7FA] text-[#24364B] border border-[#D9E1EA] hover:border-[#3478C8]"
+                    ? "bg-[#3478DB] text-white shadow-sm"
+                    : "bg-[#F8FAFC] text-[#1E293B] border border-[#DCE6F2] hover:border-[#3478DB]"
                 }`}
               >
                 {cond}
@@ -176,7 +176,7 @@ export function FilterSidebar({
   return (
     <>
       {/* Desktop Sticky Sidebar */}
-      <aside className="hidden lg:block w-full rounded-2xl border border-[#D9E1EA] bg-white p-5 shadow-sm sticky top-32">
+      <aside className="hidden lg:block w-full rounded-2xl border border-[#DCE6F2] bg-white p-5 shadow-sm sticky top-32">
         {content}
       </aside>
 
@@ -194,14 +194,14 @@ export function FilterSidebar({
           />
           <div className="relative ml-auto flex h-full w-full max-w-xs flex-col bg-white p-5 shadow-2xl overflow-y-auto">
             <div className="flex items-center justify-between mb-4">
-              <span className="text-sm font-extrabold text-[#24364B]">
+              <span className="text-sm font-extrabold text-[#1E293B]">
                 Filters
               </span>
               <button
                 type="button"
                 onClick={onCloseMobile}
                 aria-label="Close filters"
-                className="rounded-lg p-1.5 text-neutral-500 hover:bg-[#F5F7FA] hover:text-[#24364B]"
+                className="rounded-lg p-1.5 text-neutral-500 hover:bg-[#F8FAFC] hover:text-[#1E293B]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -210,7 +210,7 @@ export function FilterSidebar({
             <button
               type="button"
               onClick={onCloseMobile}
-              className="mt-6 w-full rounded-lg bg-[#24364B] py-3 text-sm font-bold text-white hover:bg-[#3478C8] transition-colors"
+              className="mt-6 w-full rounded-lg bg-[#1E293B] py-3 text-sm font-bold text-white hover:bg-[#3478DB] transition-colors"
             >
               Show Results
             </button>

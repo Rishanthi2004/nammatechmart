@@ -23,25 +23,25 @@ export function ProductSpecifications({ product }: ProductSpecificationsProps) {
   ].filter((row) => Boolean(row.value && row.value !== "N/A"));
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#D9E1EA] bg-white shadow-xs">
-      <div className="bg-[#EAF3FC] border-b border-[#D9E1EA] px-5 py-3.5 text-sm font-bold text-[#24364B] flex items-center justify-between">
+    <div className="overflow-hidden rounded-2xl border border-[#DCE6F2] bg-white shadow-xs">
+      <div className="bg-[#E8F1FF] border-b border-[#DCE6F2] px-5 py-3.5 text-sm font-bold text-[#1E293B] flex items-center justify-between">
         <span>Technical Specifications</span>
-        <span className="font-mono text-xs font-semibold text-[#3478C8]">
+        <span className="font-mono text-xs font-semibold text-[#3478DB]">
           {product.sku}
         </span>
       </div>
-      <dl className="divide-y divide-[#D9E1EA]/80">
+      <dl className="divide-y divide-[#E2E8F0]">
         {rows.map((row, idx) => (
           <div
             key={row.label}
             className={`grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 px-5 py-3.5 text-sm ${
-              idx % 2 === 0 ? "bg-white" : "bg-[#F5F7FA]"
+              idx % 2 === 0 ? "bg-white" : "bg-[#F8FAFC]"
             }`}
           >
-            <dt className="sm:col-span-4 font-semibold text-[#24364B]/70">
+            <dt className="sm:col-span-4 font-semibold text-slate-600">
               {row.label}
             </dt>
-            <dd className="sm:col-span-8 font-semibold text-[#24364B]">
+            <dd className="sm:col-span-8 font-semibold text-[#1E293B]">
               {row.value}
             </dd>
           </div>

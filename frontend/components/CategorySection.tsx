@@ -15,10 +15,10 @@ export function CategorySection() {
         <div className="flex items-end justify-between gap-3 mb-5 sm:mb-9">
           <RevealOnScroll direction="left">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#3478C8]">
+              <span className="inline-block rounded-full bg-[#E7F7F0] border border-[#A7F3D0] px-3 py-0.5 text-xs font-bold uppercase tracking-widest text-[#047857]">
                 Shop by Category
               </span>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#24364B]">
+              <h2 className="mt-1.5 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E293B]">
                 Explore Our Categories
               </h2>
             </div>
@@ -26,7 +26,7 @@ export function CategorySection() {
           <RevealOnScroll direction="right" delayMs={80}>
             <Link
               href="/products"
-              className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#24364B] hover:text-[#3478C8] transition-colors self-start sm:self-auto"
+              className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#1E293B] hover:text-[#3478DB] transition-colors self-start sm:self-auto"
             >
               <span>View Products</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -43,7 +43,7 @@ export function CategorySection() {
               key={category.id}
               direction={index % 2 === 0 ? "left" : "right"}
             >
-              <CategoryCard category={category} />
+              <CategoryCard category={category} colorIndex={index} />
             </StaggerItem>
           ))}
         </StaggerGroup>

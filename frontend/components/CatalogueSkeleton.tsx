@@ -2,8 +2,8 @@ import { ProductGrid } from "./ProductGrid";
 
 export function CatalogueSkeleton() {
   return (
-    <div className="bg-[#F5F7FA] min-h-screen pb-16">
-      <div className="bg-white border-b border-[#D9E1EA]">
+    <div className="bg-[#F8FAFC] min-h-screen pb-16">
+      <div className="bg-white border-b border-[#DCE6F2]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-3 animate-pulse">
           <div className="h-3 w-32 rounded bg-neutral-200" />
           <div className="h-9 w-64 rounded bg-neutral-200" />
@@ -12,7 +12,7 @@ export function CatalogueSkeleton() {
       </div>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="hidden lg:block lg:col-span-3 h-96 rounded-2xl bg-white border border-[#D9E1EA] animate-pulse" />
+          <div className="hidden lg:block lg:col-span-3 h-96 rounded-2xl bg-white border border-[#DCE6F2] animate-pulse" />
           <div className="lg:col-span-9">
             <ProductGrid products={[]} isLoading columns={3} />
           </div>

@@ -38,15 +38,15 @@ export function LatestArrivals({ products: initialProducts }: LatestArrivalsProp
   };
 
   return (
-    <section className="py-8 sm:py-14 bg-white">
+    <section className="py-8 sm:py-14 bg-gradient-to-b from-[#FFF4D9]/65 via-[#FFF9EC] to-white border-y border-[#FDE68A]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between gap-4 mb-5 sm:mb-7">
           <RevealOnScroll direction="left">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#3478C8]">
+              <span className="inline-block rounded-full bg-[#FFF4D9] border border-[#FCD34D] px-3 py-0.5 text-xs font-bold uppercase tracking-widest text-[#92400E]">
                 New Stock
               </span>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#24364B]">
+              <h2 className="mt-1.5 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E293B]">
                 Latest Arrivals
               </h2>
             </div>
@@ -58,7 +58,7 @@ export function LatestArrivals({ products: initialProducts }: LatestArrivalsProp
                 type="button"
                 onClick={() => scrollByAmount("prev")}
                 aria-label="Scroll latest arrivals left"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D9E1EA] bg-white text-[#24364B] hover:border-[#3478C8] hover:bg-[#3478C8] hover:text-white transition-all cursor-pointer"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#FCD34D] bg-white text-[#92400E] hover:border-[#3478DB] hover:bg-[#3478DB] hover:text-white transition-all cursor-pointer shadow-xs"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -66,7 +66,7 @@ export function LatestArrivals({ products: initialProducts }: LatestArrivalsProp
                 type="button"
                 onClick={() => scrollByAmount("next")}
                 aria-label="Scroll latest arrivals right"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D9E1EA] bg-white text-[#24364B] hover:border-[#3478C8] hover:bg-[#3478C8] hover:text-white transition-all cursor-pointer"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#FCD34D] bg-white text-[#92400E] hover:border-[#3478DB] hover:bg-[#3478DB] hover:text-white transition-all cursor-pointer shadow-xs"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -87,10 +87,11 @@ export function LatestArrivals({ products: initialProducts }: LatestArrivalsProp
                 className="snap-start shrink-0 w-[235px] sm:w-[290px]"
               >
                 <InteractiveCard className="h-full rounded-2xl">
-                  <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#D9E1EA] bg-white transition-all duration-300 hover:border-[#3478C8]/70 hover:shadow-[0_14px_30px_rgba(36,54,75,0.09)]">
+                  <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#FDE68A] bg-white transition-all duration-300 hover:border-[#D97706] hover:shadow-[0_14px_30px_rgba(30,41,59,0.09)]">
+                    <div className="h-1 w-full bg-gradient-to-r from-[#FBBF24] to-[#F59E0B]" />
                     <Link
                       href={`/product/${product.id}`}
-                      className="relative aspect-[4/3] w-full overflow-hidden bg-[#F5F7FA] block"
+                      className="relative aspect-[4/3] w-full overflow-hidden bg-[#FFF9EC] block"
                     >
                       <Image
                         src={product.images[0]}
@@ -100,12 +101,12 @@ export function LatestArrivals({ products: initialProducts }: LatestArrivalsProp
                         className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                       />
                       <span
-                        className={`absolute top-3 left-3 rounded-md px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-sm ${
+                        className={`absolute top-3 left-3 rounded-md px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide shadow-sm ${
                           product.condition === "New"
-                            ? "bg-[#24364B]"
+                            ? "bg-[#3478DB] text-white"
                             : product.condition === "Refurbished"
-                            ? "bg-[#3478C8]"
-                            : "bg-neutral-700"
+                            ? "bg-[#059669] text-white"
+                            : "bg-[#7C3AED] text-white"
                         }`}
                       >
                         {product.condition}
@@ -115,17 +116,17 @@ export function LatestArrivals({ products: initialProducts }: LatestArrivalsProp
                     <div className="flex flex-1 flex-col justify-between p-4">
                       <div>
                         <Link href={`/product/${product.id}`} className="block">
-                          <h3 className="text-sm font-bold text-[#24364B] line-clamp-2 group-hover:text-[#3478C8] transition-colors">
+                          <h3 className="text-sm font-bold text-[#1E293B] line-clamp-2 group-hover:text-[#3478DB] transition-colors">
                             {product.name}
                           </h3>
                         </Link>
-                        <div className="mt-2.5 space-y-1 text-xs text-neutral-600">
+                        <div className="mt-2.5 space-y-1 text-xs text-slate-600">
                           <p className="flex items-center gap-1.5 truncate">
-                            <Cpu className="h-3.5 w-3.5 text-[#3478C8] shrink-0" />
+                            <Cpu className="h-3.5 w-3.5 text-[#D97706] shrink-0" />
                             <span className="truncate">{product.processor}</span>
                           </p>
                           <p className="flex items-center gap-1.5 truncate">
-                            <HardDrive className="h-3.5 w-3.5 text-[#3478C8] shrink-0" />
+                            <HardDrive className="h-3.5 w-3.5 text-[#3478DB] shrink-0" />
                             <span className="truncate">
                               {product.ram} • {product.storage}
                             </span>
@@ -135,7 +136,7 @@ export function LatestArrivals({ products: initialProducts }: LatestArrivalsProp
 
                       <Link
                         href={`/product/${product.id}`}
-                        className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#D9E1EA] bg-[#F5F7FA] px-3 py-2 text-xs font-bold text-[#24364B] group-hover:border-[#3478C8] group-hover:bg-[#3478C8] group-hover:text-white transition-all"
+                        className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#FDE68A] bg-[#FFF4D9]/70 px-3 py-2 text-xs font-bold text-[#92400E] group-hover:border-[#3478DB] group-hover:bg-[#3478DB] group-hover:text-white transition-all"
                       >
                         <span>View Details</span>
                         <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

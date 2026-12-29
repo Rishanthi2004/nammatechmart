@@ -11,7 +11,7 @@ export interface HeroOfferBanner {
   ctaLabel: string;
   ctaHref: string;
   whatsappMessage: string;
-  theme: "charcoal" | "warm-light" | "slate";
+  theme: "charcoal" | "warm-light" | "slate" | "mint";
 }
 
 export interface StripOffer {
@@ -26,7 +26,7 @@ export interface StripOffer {
   terms: string;
   whatsappMessage: string;
   bgImage: string;
-  colorTheme: "amber" | "blue" | "purple";
+  colorTheme: "amber" | "blue" | "purple" | "emerald";
 }
 
 export interface SpotlightOfferCard {
@@ -38,7 +38,7 @@ export interface SpotlightOfferCard {
   image: string;
   ctaLabel: string;
   href: string;
-  accentColor: "orange" | "blue" | "emerald" | "amber";
+  accentColor: "orange" | "blue" | "emerald" | "amber" | "purple" | "pink";
 }
 
 export const HERO_OFFER_BANNERS: HeroOfferBanner[] = [
