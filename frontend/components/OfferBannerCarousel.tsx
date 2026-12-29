@@ -94,22 +94,26 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
         />
 
         {/* Left/Right Slider Arrows */}
-        <button
-          type="button"
-          onClick={handlePrev}
-          aria-label="Previous offer banner"
-          className="absolute left-3 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#1E293B] shadow-lg hover:bg-[#3B6486] hover:text-white active:scale-95 transition-all cursor-pointer"
-        >
-          <ChevronLeft className="h-5 w-5" />
-        </button>
-        <button
-          type="button"
-          onClick={handleNext}
-          aria-label="Next offer banner"
-          className="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#1E293B] shadow-lg hover:bg-[#3B6486] hover:text-white active:scale-95 transition-all cursor-pointer"
-        >
-          <ChevronRight className="h-5 w-5" />
-        </button>
+        {banners.length > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous offer banner"
+              className="absolute left-3 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#1E293B] shadow-lg hover:bg-[#3B6486] hover:text-white active:scale-95 transition-all cursor-pointer"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next offer banner"
+              className="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#1E293B] shadow-lg hover:bg-[#3B6486] hover:text-white active:scale-95 transition-all cursor-pointer"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </>
+        )}
 
         <AnimatePresence mode="wait">
           <motion.div

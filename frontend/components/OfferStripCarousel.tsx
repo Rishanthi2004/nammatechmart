@@ -18,10 +18,10 @@ function getThemeOverlay(theme: StripOffer["colorTheme"]) {
       return {
         gradient:
           "from-[#0f2b6b]/95 via-[#2D4F6C]/88 to-[#0d9488]/90",
-        accentText: "text-amber-300",
+        accentText: "text-sky-300",
         badgeBg: "bg-white text-[#2D4F6C]",
         ctaBtn:
-          "bg-amber-300 text-[#1e293b] hover:bg-white hover:text-[#2D4F6C]",
+          "bg-sky-300 text-[#0F172A] hover:bg-white hover:text-[#2D4F6C]",
       };
     case "purple":
       return {

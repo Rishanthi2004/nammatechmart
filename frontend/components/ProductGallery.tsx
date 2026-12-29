@@ -103,11 +103,10 @@ export function ProductGallery({
                 type="button"
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`Select image ${idx + 1}`}
-                className={`relative aspect-[4/3] overflow-hidden rounded-xl border-2 bg-[#F5F7FA] transition-all cursor-pointer ${
-                  isSelected
-                    ? "border-[#3478C8] ring-2 ring-[#3478C8]/20"
-                    : "border-[#D9E1EA] hover:border-neutral-400 opacity-80 hover:opacity-100"
-                }`}
+                className={`relative aspect-[4/3] overflow-hidden rounded-xl border-2 bg-[#F5F2FA] transition-all cursor-pointer ${isSelected
+                  ? "border-[#6429D9] ring-2 ring-[#6429D9]/20"
+                  : "border-[#E8E5EF] hover:border-neutral-400 opacity-80 hover:opacity-100"
+                  }`}
               >
                 <Image
                   src={img}
