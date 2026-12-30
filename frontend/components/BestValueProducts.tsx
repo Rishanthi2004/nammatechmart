@@ -21,7 +21,7 @@ export function BestValueProducts() {
         <div className="flex items-end justify-between gap-3 mb-5 sm:mb-9">
           <RevealOnScroll direction="left">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#D99B38]">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#F29935]">
                 Smart Picks
               </span>
               <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#141619]">
@@ -32,7 +32,7 @@ export function BestValueProducts() {
           <RevealOnScroll direction="right" delayMs={80}>
             <Link
               href="/products"
-              className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#141619] hover:text-[#D99B38] transition-colors self-start sm:self-auto"
+              className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#141619] hover:text-[#F29935] transition-colors self-start sm:self-auto"
             >
               <span>Compare All</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

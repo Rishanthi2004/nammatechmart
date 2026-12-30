@@ -114,7 +114,7 @@ export function LiveProductDetailClient({
     return (
       <div className="bg-[#F4F5F7] min-h-screen py-20 px-4">
         <div className="mx-auto max-w-lg rounded-3xl border border-neutral-200 bg-white p-10 text-center shadow-xs space-y-4">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#D99B38]/15 text-[#D99B38]">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F29935]/15 text-[#F29935]">
             <PackageX className="h-7 w-7" />
           </div>
           <h1 className="text-2xl font-extrabold text-[#141619]">
@@ -126,7 +126,7 @@ export function LiveProductDetailClient({
           </p>
           <Link
             href="/products"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#D99B38] px-5 py-3 text-sm font-bold text-white hover:bg-[#BD8122] transition-colors"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#F29935] px-5 py-3 text-sm font-bold text-white hover:bg-[#DF8520] transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Browse All Products</span>
@@ -145,20 +145,20 @@ export function LiveProductDetailClient({
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-neutral-500"
           >
-            <Link href="/" className="hover:text-[#D99B38] transition-colors">
+            <Link href="/" className="hover:text-[#F29935] transition-colors">
               Home
             </Link>
             <ChevronRight className="h-3.5 w-3.5 text-neutral-400" />
             <Link
               href="/products"
-              className="hover:text-[#D99B38] transition-colors"
+              className="hover:text-[#F29935] transition-colors"
             >
               Products
             </Link>
             <ChevronRight className="h-3.5 w-3.5 text-neutral-400" />
             <Link
               href={`/products?category=${encodeURIComponent(product.category)}`}
-              className="hover:text-[#D99B38] transition-colors"
+              className="hover:text-[#F29935] transition-colors"
             >
               {product.category}
             </Link>
@@ -212,14 +212,14 @@ export function LiveProductDetailClient({
                 <p className="mt-1.5 text-sm font-semibold text-neutral-500">
                   Model: <span className="text-[#141619]">{product.model}</span>{" "}
                   • Condition:{" "}
-                  <span className="text-[#D99B38]">{product.condition}</span>
+                  <span className="text-[#F29935]">{product.condition}</span>
                 </p>
               </div>
 
               {/* Quick Spec Highlights */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 <div className="flex items-start gap-2.5 rounded-xl bg-[#F4F5F7] p-3.5 border border-neutral-100">
-                  <Cpu className="h-4 w-4 text-[#D99B38] shrink-0 mt-0.5" />
+                  <Cpu className="h-4 w-4 text-[#F29935] shrink-0 mt-0.5" />
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">
                       Processor
@@ -231,7 +231,7 @@ export function LiveProductDetailClient({
                 </div>
 
                 <div className="flex items-start gap-2.5 rounded-xl bg-[#F4F5F7] p-3.5 border border-neutral-100">
-                  <MemoryStick className="h-4 w-4 text-[#D99B38] shrink-0 mt-0.5" />
+                  <MemoryStick className="h-4 w-4 text-[#F29935] shrink-0 mt-0.5" />
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">
                       Memory (RAM)
@@ -243,7 +243,7 @@ export function LiveProductDetailClient({
                 </div>
 
                 <div className="flex items-start gap-2.5 rounded-xl bg-[#F4F5F7] p-3.5 border border-neutral-100">
-                  <HardDrive className="h-4 w-4 text-[#D99B38] shrink-0 mt-0.5" />
+                  <HardDrive className="h-4 w-4 text-[#F29935] shrink-0 mt-0.5" />
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">
                       Storage
@@ -255,7 +255,7 @@ export function LiveProductDetailClient({
                 </div>
 
                 <div className="flex items-start gap-2.5 rounded-xl bg-[#F4F5F7] p-3.5 border border-neutral-100">
-                  <Monitor className="h-4 w-4 text-[#D99B38] shrink-0 mt-0.5" />
+                  <Monitor className="h-4 w-4 text-[#F29935] shrink-0 mt-0.5" />
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">
                       Graphics
@@ -278,8 +278,8 @@ export function LiveProductDetailClient({
               </div>
 
               {/* Warranty Callout */}
-              <div className="flex items-start gap-3 rounded-xl border border-[#D99B38]/30 bg-[#D99B38]/10 p-4">
-                <ShieldCheck className="h-5 w-5 text-[#D99B38] shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 rounded-xl border border-[#F29935]/30 bg-[#F29935]/10 p-4">
+                <ShieldCheck className="h-5 w-5 text-[#F29935] shrink-0 mt-0.5" />
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wider text-[#141619]">
                     Warranty Coverage
@@ -304,12 +304,12 @@ export function LiveProductDetailClient({
                 />
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-500">
                   <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#D99B38]" />
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#F29935]" />
                     Instant WhatsApp enquiry with pre-filled Product ID
                   </span>
                   <Link
                     href="/products"
-                    className="inline-flex items-center gap-1 font-semibold text-[#141619] hover:text-[#D99B38] transition-colors"
+                    className="inline-flex items-center gap-1 font-semibold text-[#141619] hover:text-[#F29935] transition-colors"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" />
                     <span>Back to Catalogue</span>
@@ -330,7 +330,7 @@ export function LiveProductDetailClient({
           <div className="mt-14 sm:mt-16">
             <div className="flex items-end justify-between gap-4 mb-6">
               <div>
-                <span className="text-xs font-bold uppercase tracking-widest text-[#D99B38]">
+                <span className="text-xs font-bold uppercase tracking-widest text-[#F29935]">
                   More Options
                 </span>
                 <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#141619]">
@@ -339,7 +339,7 @@ export function LiveProductDetailClient({
               </div>
               <Link
                 href="/products"
-                className="text-sm font-bold text-[#141619] hover:text-[#D99B38] transition-colors"
+                className="text-sm font-bold text-[#141619] hover:text-[#F29935] transition-colors"
               >
                 View All Products &rarr;
               </Link>

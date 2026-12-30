@@ -33,11 +33,11 @@ export function WatchOutOffersGrid({ cards }: WatchOutOffersGridProps) {
   if (cards.length === 0) return null;
 
   return (
-    <section className="rounded-2xl sm:rounded-3xl bg-[#101214] text-white p-4 sm:p-9 shadow-2xl border-2 border-[#D99B38]/40">
+    <section className="rounded-2xl sm:rounded-3xl bg-[#101214] text-white p-4 sm:p-9 shadow-2xl border-2 border-[#F29935]/40">
       <div className="flex items-end justify-between gap-3 mb-4 sm:mb-6">
         <RevealOnScroll direction="left">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D99B38] px-2.5 sm:px-3 py-0.5 text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-white">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F29935] px-2.5 sm:px-3 py-0.5 text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-white">
               <Flame className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
               <span>Spotlight Deals</span>
             </span>
@@ -49,7 +49,7 @@ export function WatchOutOffersGrid({ cards }: WatchOutOffersGridProps) {
         <RevealOnScroll direction="right" delayMs={80}>
           <Link
             href="/offers"
-            className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-[#D99B38] hover:text-[#B8BDA5] transition-colors shrink-0"
+            className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-[#F29935] hover:text-[#B8BDA5] transition-colors shrink-0"
           >
             <span>All Offers</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -72,11 +72,11 @@ export function WatchOutOffersGrid({ cards }: WatchOutOffersGridProps) {
                 href={card.href}
                 className={`group relative overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-r ${getCardBackdrop(
                   card.accentColor
-                )} p-4 sm:p-5 h-full flex items-center justify-between gap-3 sm:gap-4 transition-all duration-300 hover:border-[#D99B38] hover:shadow-[0_16px_36px_rgba(109, 114, 87,0.28)]`}
+                )} p-4 sm:p-5 h-full flex items-center justify-between gap-3 sm:gap-4 transition-all duration-300 hover:border-[#F29935] hover:shadow-[0_16px_36px_rgba(109, 114, 87,0.28)]`}
               >
                 <span aria-hidden="true" className="shine-sweep" />
                 <div className="flex-1 space-y-2 z-10">
-                  <span className="inline-block rounded-md bg-[#D99B38] px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
+                  <span className="inline-block rounded-md bg-[#F29935] px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
                     {card.badge}
                   </span>
 
@@ -85,7 +85,7 @@ export function WatchOutOffersGrid({ cards }: WatchOutOffersGridProps) {
                   </h3>
 
                   <div className="pt-0.5">
-                    <span className="inline-flex items-center gap-1 rounded-lg bg-white px-3 py-1.5 text-[11px] sm:text-xs font-extrabold text-[#141619] group-hover:bg-[#D99B38] group-hover:text-white transition-colors">
+                    <span className="inline-flex items-center gap-1 rounded-lg bg-white px-3 py-1.5 text-[11px] sm:text-xs font-extrabold text-[#141619] group-hover:bg-[#F29935] group-hover:text-white transition-colors">
                       <span>{card.ctaLabel}</span>
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                     </span>

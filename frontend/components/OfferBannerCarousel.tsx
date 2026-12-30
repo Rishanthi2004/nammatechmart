@@ -22,7 +22,7 @@ interface OfferBannerCarouselProps {
 function getBannerOverlay(theme: HeroOfferBanner["theme"]) {
   switch (theme) {
     case "warm-light":
-      return "from-[#BD8122]/95 via-[#1F2227]/88 to-[#101214]/75";
+      return "from-[#DF8520]/95 via-[#1F2227]/88 to-[#101214]/75";
     case "slate":
       return "from-[#424638]/95 via-[#2E3127]/88 to-[#18181b]/80";
     case "charcoal":
@@ -74,7 +74,7 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
       onFocusCapture={() => setIsPaused(true)}
       onBlurCapture={() => setIsPaused(false)}
     >
-      <div className="relative overflow-hidden rounded-3xl border-2 border-[#D99B38] text-white shadow-[0_18px_42px_rgba(109, 114, 87,0.24)]">
+      <div className="relative overflow-hidden rounded-3xl border-2 border-[#F29935] text-white shadow-[0_18px_42px_rgba(109, 114, 87,0.24)]">
         {/* Full-Bleed Background Photography */}
         <Image
           src={active.image}
@@ -100,7 +100,7 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
               type="button"
               onClick={handlePrev}
               aria-label="Previous offer banner"
-              className="absolute left-3 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#141619] shadow-lg hover:bg-[#D99B38] hover:text-white active:scale-95 transition-all cursor-pointer"
+              className="absolute left-3 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#141619] shadow-lg hover:bg-[#F29935] hover:text-white active:scale-95 transition-all cursor-pointer"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -108,7 +108,7 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
               type="button"
               onClick={handleNext}
               aria-label="Next offer banner"
-              className="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#141619] shadow-lg hover:bg-[#D99B38] hover:text-white active:scale-95 transition-all cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#141619] shadow-lg hover:bg-[#F29935] hover:text-white active:scale-95 transition-all cursor-pointer"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -126,7 +126,7 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
           >
             {/* Left Bold Copy */}
             <div className="lg:col-span-7 space-y-2 sm:space-y-3.5 text-center sm:text-left">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D99B38] px-3 py-0.5 sm:px-3.5 sm:py-1 text-[10px] sm:text-xs font-black uppercase tracking-wider text-white shadow-md">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F29935] px-3 py-0.5 sm:px-3.5 sm:py-1 text-[10px] sm:text-xs font-black uppercase tracking-wider text-white shadow-md">
                 <Flame className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                 <span>{active.eyebrow}</span>
               </span>
@@ -145,11 +145,11 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
 
             {/* Right High-Impact Offer Callout Box */}
             <div className="lg:col-span-5">
-              <div className="rounded-2xl border-2 border-[#D99B38] bg-white p-4 sm:p-6 text-[#141619] shadow-2xl">
+              <div className="rounded-2xl border-2 border-[#F29935] bg-white p-4 sm:p-6 text-[#141619] shadow-2xl">
                 <p className="text-[11px] sm:text-xs font-black uppercase tracking-widest text-[#141619]">
                   {active.badgeTop}
                 </p>
-                <p className="mt-0.5 sm:mt-1 text-lg sm:text-3xl font-black text-[#D99B38] leading-tight uppercase">
+                <p className="mt-0.5 sm:mt-1 text-lg sm:text-3xl font-black text-[#F29935] leading-tight uppercase">
                   {active.badgeBottom}
                 </p>
                 <p className="hidden sm:block mt-2 text-xs font-medium text-neutral-500">
@@ -159,7 +159,7 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
                 <div className="mt-3 sm:mt-5 flex flex-wrap items-center gap-2">
                   <Link
                     href={active.ctaHref}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#141619] px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-extrabold text-white hover:bg-[#D99B38] active:scale-95 transition-all"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#141619] px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-extrabold text-white hover:bg-[#F29935] active:scale-95 transition-all"
                   >
                     <span>{active.ctaLabel}</span>
                     <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -174,7 +174,7 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
                     }
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#D99B38] px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-md hover:bg-[#BD8122] active:scale-95 transition-all"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#F29935] px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-md hover:bg-[#DF8520] active:scale-95 transition-all"
                   >
                     <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                     <span>Grab Offer</span>
@@ -198,7 +198,7 @@ export function OfferBannerCarousel({ banners }: OfferBannerCarouselProps) {
               aria-label={`View offer banner ${idx + 1}: ${banner.eyebrow}`}
               className={`h-2.5 rounded-full transition-all cursor-pointer ${
                 isCurrent
-                  ? "w-8 bg-[#D99B38]"
+                  ? "w-8 bg-[#F29935]"
                   : "w-2.5 bg-neutral-300 hover:bg-neutral-400"
               }`}
             />

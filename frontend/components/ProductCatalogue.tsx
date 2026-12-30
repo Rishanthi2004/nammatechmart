@@ -153,7 +153,7 @@ export function ProductCatalogue({
               aria-label="Breadcrumb"
               className="flex items-center gap-1.5 text-xs font-medium text-neutral-500 mb-3"
             >
-              <Link href="/" className="hover:text-[#D99B38] transition-colors">
+              <Link href="/" className="hover:text-[#F29935] transition-colors">
                 Home
               </Link>
               <ChevronRight className="h-3.5 w-3.5 text-neutral-400" />
@@ -188,7 +188,7 @@ export function ProductCatalogue({
         {/* Trending / Quick Condition Tabs Bar (matching reference layout) */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <div>
-            <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#D99B38]">
+            <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#F29935]">
               Hardware Inventory
             </span>
             <h2 className="text-xl sm:text-2xl font-black tracking-tight text-[#141619]">
@@ -207,7 +207,7 @@ export function ProductCatalogue({
                     onClick={() => handleFilterChange("condition", cond)}
                     className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                       isSelected
-                        ? "bg-[#D99B38] text-white shadow-xs"
+                        ? "bg-[#F29935] text-white shadow-xs"
                         : "text-neutral-600 hover:text-[#141619] hover:bg-[#F4F5F7]"
                     }`}
                   >
@@ -250,9 +250,9 @@ export function ProductCatalogue({
                 <button
                   type="button"
                   onClick={() => setMobileFiltersOpen(true)}
-                  className="lg:hidden inline-flex items-center gap-2 h-10 rounded-lg border border-neutral-200 bg-[#F4F5F7] px-3.5 text-xs font-bold text-[#141619] hover:border-[#D99B38]"
+                  className="lg:hidden inline-flex items-center gap-2 h-10 rounded-lg border border-neutral-200 bg-[#F4F5F7] px-3.5 text-xs font-bold text-[#141619] hover:border-[#F29935]"
                 >
-                  <SlidersHorizontal className="h-4 w-4 text-[#D99B38]" />
+                  <SlidersHorizontal className="h-4 w-4 text-[#F29935]" />
                   <span>Filters</span>
                 </button>
 
@@ -269,7 +269,7 @@ export function ProductCatalogue({
                     onChange={(e) =>
                       handleFilterChange("sort", e.target.value as SortOption)
                     }
-                    className="w-full sm:w-auto h-10 rounded-lg border border-neutral-200 bg-[#F4F5F7] px-3 text-xs sm:text-sm font-semibold text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none cursor-pointer"
+                    className="w-full sm:w-auto h-10 rounded-lg border border-neutral-200 bg-[#F4F5F7] px-3 text-xs sm:text-sm font-semibold text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none cursor-pointer"
                   >
                     <option value="latest">Latest Products</option>
                     <option value="name-asc">Name A–Z</option>
@@ -292,7 +292,7 @@ export function ProductCatalogue({
                         chip.key === "search" ? "" : "All"
                       )
                     }
-                    className="inline-flex items-center gap-1.5 rounded-full bg-white border border-neutral-200 px-3 py-1 text-xs font-semibold text-[#141619] hover:border-[#D99B38] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white border border-neutral-200 px-3 py-1 text-xs font-semibold text-[#141619] hover:border-[#F29935] transition-colors cursor-pointer"
                   >
                     <span className="text-neutral-400">{chip.label}:</span>
                     <span>{chip.value}</span>
@@ -302,7 +302,7 @@ export function ProductCatalogue({
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="text-xs font-bold text-[#D99B38] hover:underline px-2 py-1 cursor-pointer"
+                  className="text-xs font-bold text-[#F29935] hover:underline px-2 py-1 cursor-pointer"
                 >
                   Clear all
                 </button>

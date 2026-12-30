@@ -108,7 +108,7 @@ export default function AdminBannersPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <span className="text-xs font-extrabold uppercase tracking-widest text-[#D99B38]">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#F29935]">
             Promotions
           </span>
           <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#141619]">
@@ -118,7 +118,7 @@ export default function AdminBannersPage() {
         <button
           type="button"
           onClick={openAdd}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#D99B38] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#BD8122] transition-colors self-start sm:self-auto cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#F29935] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#DF8520] transition-colors self-start sm:self-auto cursor-pointer"
         >
           <Plus className="h-4 w-4" />
           <span>Add Banner</span>
@@ -143,7 +143,7 @@ export default function AdminBannersPage() {
                   disabled={idx === 0}
                   onClick={() => moveBannerOrder(banner.id, "up")}
                   aria-label="Move banner up"
-                  className="rounded-lg border border-[#E4E4E7] p-1 text-neutral-600 hover:border-[#D99B38] disabled:opacity-35 cursor-pointer"
+                  className="rounded-lg border border-[#E4E4E7] p-1 text-neutral-600 hover:border-[#F29935] disabled:opacity-35 cursor-pointer"
                 >
                   <ArrowUp className="h-3.5 w-3.5" />
                 </button>
@@ -152,7 +152,7 @@ export default function AdminBannersPage() {
                   disabled={idx === sortedBanners.length - 1}
                   onClick={() => moveBannerOrder(banner.id, "down")}
                   aria-label="Move banner down"
-                  className="rounded-lg border border-[#E4E4E7] p-1 text-neutral-600 hover:border-[#D99B38] disabled:opacity-35 cursor-pointer"
+                  className="rounded-lg border border-[#E4E4E7] p-1 text-neutral-600 hover:border-[#F29935] disabled:opacity-35 cursor-pointer"
                 >
                   <ArrowDown className="h-3.5 w-3.5" />
                 </button>
@@ -227,7 +227,7 @@ export default function AdminBannersPage() {
                 type="button"
                 onClick={() => openEdit(banner)}
                 aria-label={`Edit ${banner.title}`}
-                className="rounded-lg border border-[#E4E4E7] p-2 text-neutral-700 hover:border-[#D99B38] hover:text-[#D99B38] cursor-pointer"
+                className="rounded-lg border border-[#E4E4E7] p-2 text-neutral-700 hover:border-[#F29935] hover:text-[#F29935] cursor-pointer"
               >
                 <Edit3 className="h-4 w-4" />
               </button>
@@ -282,7 +282,7 @@ export default function AdminBannersPage() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g., YEAR-END TECH UPGRADE EVENT"
-                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -295,7 +295,7 @@ export default function AdminBannersPage() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Short campaign summary..."
-                className="w-full rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] p-3 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] p-3 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -308,7 +308,7 @@ export default function AdminBannersPage() {
                   type="text"
                   value={ctaLabel}
                   onChange={(e) => setCtaLabel(e.target.value)}
-                  className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
@@ -320,7 +320,7 @@ export default function AdminBannersPage() {
                   value={ctaHref}
                   onChange={(e) => setCtaHref(e.target.value)}
                   placeholder="/laptops"
-                  className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 font-mono text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 font-mono text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
@@ -331,7 +331,7 @@ export default function AdminBannersPage() {
                   <label className="text-xs font-bold uppercase tracking-wider text-neutral-500">
                     Desktop Banner
                   </label>
-                  <label className="inline-flex items-center gap-1 rounded-lg bg-[#141619] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#D99B38] cursor-pointer">
+                  <label className="inline-flex items-center gap-1 rounded-lg bg-[#141619] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#F29935] cursor-pointer">
                     <Upload className="h-3 w-3" />
                     <span>Upload</span>
                     <input
@@ -363,7 +363,7 @@ export default function AdminBannersPage() {
                   <label className="text-xs font-bold uppercase tracking-wider text-neutral-500">
                     Mobile Banner
                   </label>
-                  <label className="inline-flex items-center gap-1 rounded-lg bg-[#141619] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#D99B38] cursor-pointer">
+                  <label className="inline-flex items-center gap-1 rounded-lg bg-[#141619] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#F29935] cursor-pointer">
                     <Upload className="h-3 w-3" />
                     <span>Upload</span>
                     <input
@@ -399,7 +399,7 @@ export default function AdminBannersPage() {
                 type="checkbox"
                 checked={active}
                 onChange={(e) => setActive(e.target.checked)}
-                className="h-4 w-4 accent-[#D99B38]"
+                className="h-4 w-4 accent-[#F29935]"
               />
             </label>
 
@@ -413,7 +413,7 @@ export default function AdminBannersPage() {
               </button>
               <button
                 type="submit"
-                className="rounded-xl bg-[#D99B38] px-5 py-2 text-xs font-bold text-white hover:bg-[#BD8122] cursor-pointer"
+                className="rounded-xl bg-[#F29935] px-5 py-2 text-xs font-bold text-white hover:bg-[#DF8520] cursor-pointer"
               >
                 {editing ? "Save Changes" : "Create Banner"}
               </button>

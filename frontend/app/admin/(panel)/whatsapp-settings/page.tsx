@@ -51,7 +51,7 @@ export default function AdminWhatsAppSettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <span className="text-xs font-extrabold uppercase tracking-widest text-[#D99B38]">
+        <span className="text-xs font-extrabold uppercase tracking-widest text-[#F29935]">
           Integrations
         </span>
         <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#141619]">
@@ -75,7 +75,7 @@ export default function AdminWhatsAppSettingsPage() {
                 value={countryCode}
                 onChange={(e) => setCountryCode(e.target.value)}
                 placeholder="91"
-                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 font-mono text-sm font-bold text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 font-mono text-sm font-bold text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -89,7 +89,7 @@ export default function AdminWhatsAppSettingsPage() {
                 value={businessNumber}
                 onChange={(e) => setBusinessNumber(e.target.value)}
                 placeholder="98XXXXXXXX"
-                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 font-mono text-sm font-bold text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 font-mono text-sm font-bold text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -103,7 +103,7 @@ export default function AdminWhatsAppSettingsPage() {
               required
               value={buttonText}
               onChange={(e) => setButtonText(e.target.value)}
-              className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm font-semibold text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+              className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm font-semibold text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -115,7 +115,7 @@ export default function AdminWhatsAppSettingsPage() {
               rows={4}
               value={defaultMessage}
               onChange={(e) => setDefaultMessage(e.target.value)}
-              className="w-full rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] p-3.5 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] p-3.5 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -132,7 +132,7 @@ export default function AdminWhatsAppSettingsPage() {
                     onClick={() =>
                       setProductTemplate((prev) => `${prev} ${token}`)
                     }
-                    className="rounded-md bg-[#F4F5F7] border border-[#E4E4E7] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#141619] hover:border-[#D99B38] hover:text-[#D99B38] cursor-pointer"
+                    className="rounded-md bg-[#F4F5F7] border border-[#E4E4E7] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#141619] hover:border-[#F29935] hover:text-[#F29935] cursor-pointer"
                   >
                     + {token}
                   </button>
@@ -143,13 +143,13 @@ export default function AdminWhatsAppSettingsPage() {
               rows={7}
               value={productTemplate}
               onChange={(e) => setProductTemplate(e.target.value)}
-              className="w-full rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] p-3.5 font-mono text-xs sm:text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] p-3.5 font-mono text-xs sm:text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
             />
           </div>
 
           <button
             type="submit"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#D99B38] px-6 py-3 text-sm font-bold text-white shadow-md hover:bg-[#BD8122] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#F29935] px-6 py-3 text-sm font-bold text-white shadow-md hover:bg-[#DF8520] transition-colors cursor-pointer"
           >
             <CheckCircle2 className="h-4 w-4" />
             <span>Save WhatsApp Configuration</span>
@@ -159,7 +159,7 @@ export default function AdminWhatsAppSettingsPage() {
         {/* Live Outgoing Preview */}
         <div className="lg:col-span-5 rounded-2xl border border-[#E4E4E7] bg-white p-5 sm:p-6 shadow-xs space-y-4">
           <div className="flex items-center gap-2 border-b border-neutral-100 pb-3">
-            <MessageCircle className="h-4 w-4 text-[#D99B38]" />
+            <MessageCircle className="h-4 w-4 text-[#F29935]" />
             <h2 className="text-base font-extrabold text-[#141619]">
               Live WhatsApp Link Preview
             </h2>
@@ -171,7 +171,7 @@ export default function AdminWhatsAppSettingsPage() {
           </div>
 
           <div className="rounded-2xl bg-[#141619] p-5 text-white space-y-3">
-            <span className="inline-block rounded-full bg-[#D99B38] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+            <span className="inline-block rounded-full bg-[#F29935] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">
               Sample Customer Message
             </span>
             <pre className="whitespace-pre-wrap font-sans text-xs sm:text-sm leading-relaxed text-neutral-100">
@@ -183,7 +183,7 @@ export default function AdminWhatsAppSettingsPage() {
             <p className="text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2">
               Button Preview
             </p>
-            <span className="inline-flex items-center gap-2 rounded-xl bg-[#D99B38] px-5 py-3 text-sm font-bold text-white shadow-sm">
+            <span className="inline-flex items-center gap-2 rounded-xl bg-[#F29935] px-5 py-3 text-sm font-bold text-white shadow-sm">
               <MessageCircle className="h-4 w-4" />
               <span>{buttonText}</span>
             </span>

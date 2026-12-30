@@ -26,7 +26,7 @@ export function ProductSpecifications({ product }: ProductSpecificationsProps) {
     <div className="overflow-hidden rounded-2xl border border-[#E4E4E7] bg-white shadow-xs">
       <div className="bg-[#141619] px-5 py-3.5 text-sm font-bold text-white flex items-center justify-between">
         <span>Technical Specifications</span>
-        <span className="font-mono text-xs text-[#D99B38]">{product.sku}</span>
+        <span className="font-mono text-xs text-[#F29935]">{product.sku}</span>
       </div>
       <dl className="divide-y divide-neutral-200/80">
         {rows.map((row, idx) => (

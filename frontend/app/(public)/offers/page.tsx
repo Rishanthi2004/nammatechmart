@@ -21,7 +21,7 @@ export default function OffersPage() {
             aria-label="Breadcrumb"
             className="flex items-center gap-1.5 text-xs font-medium text-neutral-500 mb-3"
           >
-            <Link href="/" className="hover:text-[#D99B38] transition-colors">
+            <Link href="/" className="hover:text-[#F29935] transition-colors">
               Home
             </Link>
             <ChevronRight className="h-3.5 w-3.5 text-neutral-400" />
@@ -30,7 +30,7 @@ export default function OffersPage() {
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#D99B38] mb-1.5">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#F29935] mb-1.5">
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>NAMMA TECH MART Exclusives</span>
               </div>
@@ -45,7 +45,7 @@ export default function OffersPage() {
             </div>
             <Link
               href="/products"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#141619] hover:text-[#D99B38] transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#141619] hover:text-[#F29935] transition-colors shrink-0"
             >
               <span>Browse Full Catalogue</span>
               <ArrowRight className="h-4 w-4" />

@@ -67,7 +67,7 @@ export default function AdminLoginPage() {
         <div className="flex justify-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-500 hover:text-[#D99B38] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-500 hover:text-[#F29935] transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Return to Customer Website</span>
@@ -76,7 +76,7 @@ export default function AdminLoginPage() {
 
         {/* Clean White & Orange Login Card */}
         <div className="rounded-3xl border border-[#E4E4E7] bg-white p-7 sm:p-9 shadow-xl space-y-6">
-          <div className="h-1.5 w-16 rounded-full bg-[#D99B38] mx-auto" />
+          <div className="h-1.5 w-16 rounded-full bg-[#F29935] mx-auto" />
 
           {/* Official Logo */}
           <div className="text-center space-y-2">
@@ -100,11 +100,11 @@ export default function AdminLoginPage() {
           </div>
 
           {/* PostgreSQL API + Seeded Credentials Box */}
-          <div className="rounded-2xl border border-[#D99B38]/40 bg-[#D99B38]/10 p-4 space-y-2">
+          <div className="rounded-2xl border border-[#F29935]/40 bg-[#F29935]/10 p-4 space-y-2">
             <div className="flex items-start gap-2.5">
-              <ShieldCheck className="h-4 w-4 text-[#D99B38] shrink-0 mt-0.5" />
+              <ShieldCheck className="h-4 w-4 text-[#F29935] shrink-0 mt-0.5" />
               <div className="text-xs text-[#141619] space-y-1">
-                <p className="font-extrabold uppercase tracking-wider text-[#BD8122]">
+                <p className="font-extrabold uppercase tracking-wider text-[#DF8520]">
                   PostgreSQL JWT Auth (With Offline Demo Fallback)
                 </p>
                 <p className="text-neutral-700 leading-relaxed">
@@ -117,14 +117,14 @@ export default function AdminLoginPage() {
                 </p>
               </div>
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#D99B38]/20 text-[11px]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#F29935]/20 text-[11px]">
               <span className="font-mono text-neutral-700">
                 admin@nammatechmart.com / Demo@2026
               </span>
               <button
                 type="button"
                 onClick={fillDemo}
-                className="font-bold text-[#D99B38] hover:underline cursor-pointer"
+                className="font-bold text-[#F29935] hover:underline cursor-pointer"
               >
                 Use Seeded Credentials
               </button>
@@ -148,7 +148,7 @@ export default function AdminLoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="admin@nammatechmart.com"
-                  className="w-full h-11 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] pl-10 pr-4 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D99B38]/20"
+                  className="w-full h-11 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] pl-10 pr-4 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F29935]/20"
                 />
               </div>
             </div>
@@ -169,7 +169,7 @@ export default function AdminLoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter password"
-                  className="w-full h-11 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] pl-10 pr-11 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D99B38]/20"
+                  className="w-full h-11 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] pl-10 pr-11 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F29935]/20"
                 />
                 <button
                   type="button"
@@ -192,7 +192,7 @@ export default function AdminLoginPage() {
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="h-4 w-4 rounded border-neutral-300 accent-[#D99B38]"
+                  className="h-4 w-4 rounded border-neutral-300 accent-[#F29935]"
                 />
                 <span>Remember me</span>
               </label>
@@ -200,7 +200,7 @@ export default function AdminLoginPage() {
               <button
                 type="button"
                 onClick={() => setShowForgotInfo((prev) => !prev)}
-                className="font-bold text-[#D99B38] hover:underline cursor-pointer"
+                className="font-bold text-[#F29935] hover:underline cursor-pointer"
               >
                 Forgot password?
               </button>
@@ -208,7 +208,7 @@ export default function AdminLoginPage() {
 
             {showForgotInfo && (
               <div className="flex items-start gap-2 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] p-3 text-xs text-neutral-600">
-                <Info className="h-4 w-4 text-[#D99B38] shrink-0 mt-0.5" />
+                <Info className="h-4 w-4 text-[#F29935] shrink-0 mt-0.5" />
                 <span>
                   Super Admins can reset staff passwords inside{" "}
                   <strong>Admin Users</strong>, or sign in with{" "}
@@ -227,7 +227,7 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#D99B38] px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-[#D99B38]/25 hover:bg-[#BD8122] active:scale-[0.99] disabled:opacity-60 transition-all cursor-pointer"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#F29935] px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-[#F29935]/25 hover:bg-[#DF8520] active:scale-[0.99] disabled:opacity-60 transition-all cursor-pointer"
             >
               <span>{isSubmitting ? "Signing In..." : "Sign In to Admin"}</span>
               <ArrowRight className="h-4 w-4" />

@@ -100,7 +100,7 @@ export function WhyChooseUs() {
                 direction="left"
                 className="lg:col-span-5 space-y-5 z-10"
               >
-                <span className="inline-block text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#D99B38]">
+                <span className="inline-block text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#F29935]">
                   Why Choose Us
                 </span>
 
@@ -113,7 +113,7 @@ export function WhyChooseUs() {
 
                 <div className="min-h-[68px] space-y-1">
                   <p className="text-sm sm:text-base font-extrabold text-[#141619] flex items-center gap-2">
-                    <span className="font-mono text-xs text-[#D99B38]">
+                    <span className="font-mono text-xs text-[#F29935]">
                       #{active.number}
                     </span>
                     <span>{active.fullTitle}</span>
@@ -129,7 +129,7 @@ export function WhyChooseUs() {
                     type="button"
                     onClick={handlePrev}
                     aria-label="Previous advantage"
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#141619] border border-neutral-200 shadow-xs hover:border-[#D99B38] hover:text-[#D99B38] active:scale-95 transition-all cursor-pointer"
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#141619] border border-neutral-200 shadow-xs hover:border-[#F29935] hover:text-[#F29935] active:scale-95 transition-all cursor-pointer"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
@@ -137,7 +137,7 @@ export function WhyChooseUs() {
                     type="button"
                     onClick={handleNext}
                     aria-label="Next advantage"
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-[#141619] text-white shadow-md hover:bg-[#D99B38] active:scale-95 transition-all cursor-pointer"
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-[#141619] text-white shadow-md hover:bg-[#F29935] active:scale-95 transition-all cursor-pointer"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>
@@ -197,7 +197,7 @@ export function WhyChooseUs() {
                         <span aria-hidden="true" className="shine-sweep" />
 
                         <div className="relative z-10 h-full flex flex-col justify-between p-4">
-                          <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-white/90 text-[#D99B38] shadow-xs">
+                          <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-white/90 text-[#F29935] shadow-xs">
                             <Icon className="h-4 w-4" />
                           </span>
                           <div>
@@ -230,15 +230,15 @@ export function WhyChooseUs() {
                         onClick={() => setActiveIndex(idx)}
                         className={`relative overflow-hidden rounded-2xl p-3.5 text-left border transition-all cursor-pointer ${
                           isCurrent
-                            ? "border-[#D99B38] bg-white shadow-md ring-2 ring-[#D99B38]/20"
+                            ? "border-[#F29935] bg-white shadow-md ring-2 ring-[#F29935]/20"
                             : "border-neutral-200 bg-white/80"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2 mb-2">
-                          <span className="font-mono text-[10px] font-black text-[#D99B38]">
+                          <span className="font-mono text-[10px] font-black text-[#F29935]">
                             #{card.number}
                           </span>
-                          <Icon className="h-4 w-4 text-[#D99B38]" />
+                          <Icon className="h-4 w-4 text-[#F29935]" />
                         </div>
                         <p className="text-xs font-extrabold text-[#141619] leading-snug">
                           {card.title}
@@ -262,15 +262,15 @@ export function WhyChooseUs() {
                     onClick={() => setActiveIndex(idx)}
                     className={`flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-left transition-all cursor-pointer ${
                       isSelected
-                        ? "bg-white border border-[#D99B38]/50 shadow-sm text-[#141619]"
+                        ? "bg-white border border-[#F29935]/50 shadow-sm text-[#141619]"
                         : "hover:bg-white/60 text-neutral-600"
                     }`}
                   >
                     <span
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors ${
                         isSelected
-                          ? "bg-[#D99B38] text-white"
-                          : "bg-white text-[#D99B38] border border-neutral-200"
+                          ? "bg-[#F29935] text-white"
+                          : "bg-white text-[#F29935] border border-neutral-200"
                       }`}
                     >
                       <Icon className="h-4 w-4" />

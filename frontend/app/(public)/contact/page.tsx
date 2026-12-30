@@ -58,7 +58,7 @@ export default function ContactPage() {
             aria-label="Breadcrumb"
             className="flex items-center gap-1.5 text-xs font-medium text-neutral-500 mb-3"
           >
-            <Link href="/" className="hover:text-[#D99B38] transition-colors">
+            <Link href="/" className="hover:text-[#F29935] transition-colors">
               Home
             </Link>
             <ChevronRight className="h-3.5 w-3.5 text-neutral-400" />
@@ -79,7 +79,7 @@ export default function ContactPage() {
           {/* Contact Cards */}
           <div className="lg:col-span-5 space-y-4">
             <div className="rounded-2xl border border-neutral-200 bg-[#141619] p-6 sm:p-8 text-white shadow-sm space-y-5">
-              <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#D99B38]">
+              <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#F29935]">
                 Fastest Response
               </span>
               <h2 className="text-xl sm:text-2xl font-extrabold">
@@ -98,7 +98,7 @@ export default function ContactPage() {
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#D99B38] px-5 py-3.5 text-sm font-bold text-white hover:bg-[#BD8122] transition-colors"
+                className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#F29935] px-5 py-3.5 text-sm font-bold text-white hover:bg-[#DF8520] transition-colors"
               >
                 <MessageCircle className="h-5 w-5" />
                 <span>Chat on WhatsApp ({whatsappDisplay})</span>
@@ -107,14 +107,14 @@ export default function ContactPage() {
 
             <div className="rounded-2xl border border-neutral-200 bg-white p-6 space-y-4 shadow-xs">
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D99B38]/15 text-[#D99B38] shrink-0">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F29935]/15 text-[#F29935] shrink-0">
                   <Mail className="h-5 w-5" />
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-[#141619]">Email</h3>
                   <a
                     href={`mailto:${contactSettings.email}`}
-                    className="text-sm text-neutral-600 hover:text-[#D99B38] transition-colors"
+                    className="text-sm text-neutral-600 hover:text-[#F29935] transition-colors"
                   >
                     {contactSettings.email}
                   </a>
@@ -122,7 +122,7 @@ export default function ContactPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D99B38]/15 text-[#D99B38] shrink-0">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F29935]/15 text-[#F29935] shrink-0">
                   <MapPin className="h-5 w-5" />
                 </div>
                 <div>
@@ -137,7 +137,7 @@ export default function ContactPage() {
                       href={contactSettings.googleMapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-1 inline-block text-xs font-bold text-[#D99B38] hover:underline"
+                      className="mt-1 inline-block text-xs font-bold text-[#F29935] hover:underline"
                     >
                       View on Google Maps &rarr;
                     </a>
@@ -146,7 +146,7 @@ export default function ContactPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D99B38]/15 text-[#D99B38] shrink-0">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F29935]/15 text-[#F29935] shrink-0">
                   <Clock className="h-5 w-5" />
                 </div>
                 <div>
@@ -188,7 +188,7 @@ export default function ContactPage() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g., Karthik Rao"
-                      className="w-full h-11 rounded-lg border border-neutral-200 bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D99B38]/20"
+                      className="w-full h-11 rounded-lg border border-neutral-200 bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F29935]/20"
                     />
                   </div>
                   <div>
@@ -205,7 +205,7 @@ export default function ContactPage() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+91 98XXX XXXXX"
-                      className="w-full h-11 rounded-lg border border-neutral-200 bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D99B38]/20"
+                      className="w-full h-11 rounded-lg border border-neutral-200 bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F29935]/20"
                     />
                   </div>
                 </div>
@@ -221,7 +221,7 @@ export default function ContactPage() {
                     id="contact-interest"
                     value={interest}
                     onChange={(e) => setInterest(e.target.value)}
-                    className="w-full h-11 rounded-lg border border-neutral-200 bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D99B38]/20"
+                    className="w-full h-11 rounded-lg border border-neutral-200 bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F29935]/20"
                   >
                     <option value="New Laptop">New Laptop</option>
                     <option value="Refurbished Laptop">
@@ -255,7 +255,7 @@ export default function ContactPage() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Tell us what specs, software usage, or model you are looking for..."
-                    className="w-full rounded-lg border border-neutral-200 bg-[#F4F5F7] p-3.5 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D99B38]/20"
+                    className="w-full rounded-lg border border-neutral-200 bg-[#F4F5F7] p-3.5 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F29935]/20"
                   />
                 </div>
 
@@ -271,7 +271,7 @@ export default function ContactPage() {
 
                 <button
                   type="submit"
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#D99B38] px-7 py-3.5 text-sm font-bold text-white shadow-md hover:bg-[#BD8122] transition-colors cursor-pointer"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#F29935] px-7 py-3.5 text-sm font-bold text-white shadow-md hover:bg-[#DF8520] transition-colors cursor-pointer"
                 >
                   <Send className="h-4 w-4" />
                   <span>Send Enquiry via WhatsApp</span>

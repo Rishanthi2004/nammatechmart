@@ -63,7 +63,7 @@ export function ProductGallery({
             condition === "New"
               ? "bg-[#141619]"
               : condition === "Refurbished"
-              ? "bg-[#D99B38]"
+              ? "bg-[#F29935]"
               : "bg-neutral-700"
           }`}
         >
@@ -76,7 +76,7 @@ export function ProductGallery({
               type="button"
               onClick={handlePrev}
               aria-label="Previous product image"
-              className="absolute left-3 top-1/2 -translate-y-1/2 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#141619] shadow-md hover:bg-[#D99B38] hover:text-white active:scale-95 transition-all cursor-pointer"
+              className="absolute left-3 top-1/2 -translate-y-1/2 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#141619] shadow-md hover:bg-[#F29935] hover:text-white active:scale-95 transition-all cursor-pointer"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -84,7 +84,7 @@ export function ProductGallery({
               type="button"
               onClick={handleNext}
               aria-label="Next product image"
-              className="absolute right-3 top-1/2 -translate-y-1/2 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#141619] shadow-md hover:bg-[#D99B38] hover:text-white active:scale-95 transition-all cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#141619] shadow-md hover:bg-[#F29935] hover:text-white active:scale-95 transition-all cursor-pointer"
             >
               <ChevronRight className="h-5 w-5" />
             </button>

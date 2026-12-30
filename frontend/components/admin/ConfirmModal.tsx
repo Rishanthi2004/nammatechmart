@@ -43,7 +43,7 @@ export function ConfirmModal({
               className={`flex h-10 w-10 items-center justify-center rounded-xl shrink-0 ${
                 tone === "danger"
                   ? "bg-red-50 text-red-600"
-                  : "bg-[#D99B38]/15 text-[#D99B38]"
+                  : "bg-[#F29935]/15 text-[#F29935]"
               }`}
             >
               <AlertTriangle className="h-5 w-5" />
@@ -83,7 +83,7 @@ export function ConfirmModal({
             className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-sm transition-colors cursor-pointer ${
               tone === "danger"
                 ? "bg-red-600 hover:bg-red-700"
-                : "bg-[#D99B38] hover:bg-[#BD8122]"
+                : "bg-[#F29935] hover:bg-[#DF8520]"
             }`}
           >
             {confirmLabel}

@@ -17,16 +17,16 @@ function getThemeOverlay(theme: StripOffer["colorTheme"]) {
     case "blue":
       return {
         gradient:
-          "from-[#1F2227]/95 via-[#BD8122]/88 to-[#D99B38]/90",
+          "from-[#1F2227]/95 via-[#DF8520]/88 to-[#F29935]/90",
         accentText: "text-[#D4D7C5]",
-        badgeBg: "bg-white text-[#BD8122]",
+        badgeBg: "bg-white text-[#DF8520]",
         ctaBtn:
-          "bg-[#D4D7C5] text-[#101214] hover:bg-white hover:text-[#BD8122]",
+          "bg-[#D4D7C5] text-[#101214] hover:bg-white hover:text-[#DF8520]",
       };
     case "purple":
       return {
         gradient:
-          "from-[#1F2227]/95 via-[#353941]/88 to-[#BD8122]/90",
+          "from-[#1F2227]/95 via-[#353941]/88 to-[#DF8520]/90",
         accentText: "text-amber-300",
         badgeBg: "bg-white text-[#272A2E]",
         ctaBtn:
@@ -36,9 +36,9 @@ function getThemeOverlay(theme: StripOffer["colorTheme"]) {
     default:
       return {
         gradient:
-          "from-[#272A2E]/95 via-[#D99B38]/90 to-[#141619]/95",
+          "from-[#272A2E]/95 via-[#F29935]/90 to-[#141619]/95",
         accentText: "text-[#D4D7C5]",
-        badgeBg: "bg-white text-[#BD8122]",
+        badgeBg: "bg-white text-[#DF8520]",
         ctaBtn:
           "bg-white text-[#141619] hover:bg-[#141619] hover:text-white",
       };
@@ -90,7 +90,7 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
       onFocusCapture={() => setIsPaused(true)}
       onBlurCapture={() => setIsPaused(false)}
     >
-      <div className="relative overflow-hidden rounded-2xl border-2 border-[#D99B38]/70 shadow-[0_14px_32px_rgba(109, 114, 87,0.2)]">
+      <div className="relative overflow-hidden rounded-2xl border-2 border-[#F29935]/70 shadow-[0_14px_32px_rgba(109, 114, 87,0.2)]">
         {/* Full-Bleed Background Image */}
         <Image
           src={current.bgImage}
@@ -219,7 +219,7 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
               aria-label={`View offer ${idx + 1}: ${offer.tag}`}
               className={`h-2.5 rounded-full transition-all cursor-pointer ${
                 isCurrent
-                  ? "w-7 bg-[#D99B38]"
+                  ? "w-7 bg-[#F29935]"
                   : "w-2.5 bg-neutral-300 hover:bg-neutral-400"
               }`}
             />

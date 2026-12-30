@@ -35,7 +35,7 @@ const COLOR_THEMES: {
   label: string;
   swatch: string;
 }[] = [
-  { value: "orange", label: "Orange & Charcoal", swatch: "bg-[#D99B38]" },
+  { value: "orange", label: "Orange & Charcoal", swatch: "bg-[#F29935]" },
   { value: "blue", label: "Cobalt Blue & Teal", swatch: "bg-blue-600" },
   { value: "emerald", label: "Emerald Teal", swatch: "bg-emerald-600" },
   { value: "purple", label: "Royal Violet & Orange", swatch: "bg-violet-600" },
@@ -172,7 +172,7 @@ export default function AdminOffersPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <span className="text-xs font-extrabold uppercase tracking-widest text-[#D99B38]">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#F29935]">
             Campaigns &amp; Deals
           </span>
           <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#141619]">
@@ -192,12 +192,12 @@ export default function AdminOffersPage() {
             className="inline-flex items-center gap-1.5 rounded-xl border border-[#E4E4E7] bg-white px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[#141619] hover:border-[#141619] transition-colors"
           >
             <span>Preview Live Offers</span>
-            <ExternalLink className="h-3.5 w-3.5 text-[#D99B38]" />
+            <ExternalLink className="h-3.5 w-3.5 text-[#F29935]" />
           </Link>
           <button
             type="button"
             onClick={openAdd}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#D99B38] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#BD8122] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#F29935] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#DF8520] transition-colors cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>Create Offer</span>
@@ -227,7 +227,7 @@ export default function AdminOffersPage() {
         </div>
         <div className="rounded-xl border border-[#E4E4E7] bg-white p-3.5 shadow-xs">
           <p className="text-xs font-bold text-neutral-500">Offer Placements</p>
-          <p className="text-2xl font-extrabold text-[#D99B38] mt-1">3</p>
+          <p className="text-2xl font-extrabold text-[#F29935] mt-1">3</p>
         </div>
       </div>
 
@@ -241,7 +241,7 @@ export default function AdminOffersPage() {
               onClick={() => setTypeFilter(t)}
               className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
                 typeFilter === t
-                  ? "bg-[#D99B38] text-white shadow-xs"
+                  ? "bg-[#F29935] text-white shadow-xs"
                   : "bg-[#F4F5F7] text-neutral-600 hover:text-[#141619]"
               }`}
             >
@@ -257,7 +257,7 @@ export default function AdminOffersPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search offer title or badge..."
-            className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] pl-10 pr-3 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+            className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] pl-10 pr-3 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
           />
         </div>
       </div>
@@ -266,7 +266,7 @@ export default function AdminOffersPage() {
       <div className="space-y-3.5">
         {sortedOffers.length === 0 ? (
           <div className="rounded-2xl border border-[#E4E4E7] bg-white py-14 text-center px-4">
-            <Tag className="h-10 w-10 text-[#D99B38] mx-auto mb-3" />
+            <Tag className="h-10 w-10 text-[#F29935] mx-auto mb-3" />
             <p className="text-base font-bold text-[#141619]">
               No Matching Offers Found
             </p>
@@ -280,7 +280,7 @@ export default function AdminOffersPage() {
             return (
               <div
                 key={offer.id}
-                className="rounded-2xl border border-[#E4E4E7] bg-white p-4 sm:p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:border-[#D99B38]/50 transition-colors"
+                className="rounded-2xl border border-[#E4E4E7] bg-white p-4 sm:p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:border-[#F29935]/50 transition-colors"
               >
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 flex-1 min-w-0">
                   {/* Reorder Controls */}
@@ -293,7 +293,7 @@ export default function AdminOffersPage() {
                       disabled={idx === 0}
                       onClick={() => moveOfferOrder(offer.id, "up")}
                       aria-label={`Move ${offer.title} up`}
-                      className="rounded-lg border border-[#E4E4E7] p-1 text-neutral-600 hover:border-[#D99B38] disabled:opacity-35 cursor-pointer"
+                      className="rounded-lg border border-[#E4E4E7] p-1 text-neutral-600 hover:border-[#F29935] disabled:opacity-35 cursor-pointer"
                     >
                       <ArrowUp className="h-3.5 w-3.5" />
                     </button>
@@ -302,7 +302,7 @@ export default function AdminOffersPage() {
                       disabled={idx === sortedOffers.length - 1}
                       onClick={() => moveOfferOrder(offer.id, "down")}
                       aria-label={`Move ${offer.title} down`}
-                      className="rounded-lg border border-[#E4E4E7] p-1 text-neutral-600 hover:border-[#D99B38] disabled:opacity-35 cursor-pointer"
+                      className="rounded-lg border border-[#E4E4E7] p-1 text-neutral-600 hover:border-[#F29935] disabled:opacity-35 cursor-pointer"
                     >
                       <ArrowDown className="h-3.5 w-3.5" />
                     </button>
@@ -328,18 +328,18 @@ export default function AdminOffersPage() {
                       <span className="rounded-md bg-[#141619] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
                         {offer.type}
                       </span>
-                      <span className="rounded-md bg-[#D99B38]/15 border border-[#D99B38]/30 px-2 py-0.5 text-[10px] font-extrabold text-[#BD8122]">
+                      <span className="rounded-md bg-[#F29935]/15 border border-[#F29935]/30 px-2 py-0.5 text-[10px] font-extrabold text-[#DF8520]">
                         {offer.badgeText}
                       </span>
                       <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-neutral-500">
-                        <Calendar className="h-3 w-3 text-[#D99B38]" />
+                        <Calendar className="h-3 w-3 text-[#F29935]" />
                         <span>{offer.validityLabel}</span>
                       </span>
                     </div>
 
                     <h2 className="text-sm sm:text-base font-extrabold text-[#141619]">
                       {offer.title}{" "}
-                      <span className="text-[#D99B38]">
+                      <span className="text-[#F29935]">
                         — {offer.highlightText}
                       </span>
                     </h2>
@@ -377,7 +377,7 @@ export default function AdminOffersPage() {
                     type="button"
                     onClick={() => openEdit(offer)}
                     aria-label={`Edit ${offer.title}`}
-                    className="rounded-lg border border-[#E4E4E7] p-2 text-neutral-700 hover:border-[#D99B38] hover:text-[#D99B38] cursor-pointer"
+                    className="rounded-lg border border-[#E4E4E7] p-2 text-neutral-700 hover:border-[#F29935] hover:text-[#F29935] cursor-pointer"
                   >
                     <Edit3 className="h-4 w-4" />
                   </button>
@@ -413,7 +413,7 @@ export default function AdminOffersPage() {
           >
             <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
               <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-[#D99B38]" />
+                <Sparkles className="h-4 w-4 text-[#F29935]" />
                 <h2 className="text-lg font-extrabold text-[#141619]">
                   {editing ? "Edit Promotional Offer" : "Create New Offer"}
                 </h2>
@@ -435,7 +435,7 @@ export default function AdminOffersPage() {
                 <select
                   value={type}
                   onChange={(e) => setType(e.target.value as AdminOfferType)}
-                  className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm font-semibold text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm font-semibold text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
                 >
                   {OFFER_TYPES.map((t) => (
                     <option key={t} value={t}>
@@ -455,7 +455,7 @@ export default function AdminOffersPage() {
                   value={badgeText}
                   onChange={(e) => setBadgeText(e.target.value)}
                   placeholder="e.g., NTM+ / EMI / YEAR-END"
-                  className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm font-bold text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm font-bold text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -469,7 +469,7 @@ export default function AdminOffersPage() {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g., SMART TECH SAVINGS."
-                  className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -483,7 +483,7 @@ export default function AdminOffersPage() {
                   value={highlightText}
                   onChange={(e) => setHighlightText(e.target.value)}
                   placeholder="e.g., Up to 10% Instant Benefits*"
-                  className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -496,7 +496,7 @@ export default function AdminOffersPage() {
                   value={subtitle}
                   onChange={(e) => setSubtitle(e.target.value)}
                   placeholder="Short description of eligible hardware..."
-                  className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -509,7 +509,7 @@ export default function AdminOffersPage() {
                   value={validityLabel}
                   onChange={(e) => setValidityLabel(e.target.value)}
                   placeholder="Valid till 31st Dec'26"
-                  className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -522,7 +522,7 @@ export default function AdminOffersPage() {
                   onChange={(e) =>
                     setColorTheme(e.target.value as AdminOfferColorTheme)
                   }
-                  className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm font-semibold text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm font-semibold text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
                 >
                   {COLOR_THEMES.map((c) => (
                     <option key={c.value} value={c.value}>
@@ -540,7 +540,7 @@ export default function AdminOffersPage() {
                   type="text"
                   value={ctaLabel}
                   onChange={(e) => setCtaLabel(e.target.value)}
-                  className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -552,7 +552,7 @@ export default function AdminOffersPage() {
                   type="text"
                   value={ctaHref}
                   onChange={(e) => setCtaHref(e.target.value)}
-                  className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 font-mono text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+                  className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 font-mono text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
@@ -562,7 +562,7 @@ export default function AdminOffersPage() {
                 <label className="text-xs font-bold uppercase tracking-wider text-neutral-500">
                   Offer Background Image
                 </label>
-                <label className="inline-flex items-center gap-1 rounded-lg bg-[#141619] px-3 py-1 text-[11px] font-bold text-white hover:bg-[#D99B38] cursor-pointer">
+                <label className="inline-flex items-center gap-1 rounded-lg bg-[#141619] px-3 py-1 text-[11px] font-bold text-white hover:bg-[#F29935] cursor-pointer">
                   <Upload className="h-3 w-3" />
                   <span>Upload Image</span>
                   <input
@@ -589,7 +589,7 @@ export default function AdminOffersPage() {
                 rows={2}
                 value={whatsappMessage}
                 onChange={(e) => setWhatsappMessage(e.target.value)}
-                className="w-full rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] p-3 text-xs sm:text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] p-3 text-xs sm:text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -601,7 +601,7 @@ export default function AdminOffersPage() {
                 type="checkbox"
                 checked={active}
                 onChange={(e) => setActive(e.target.checked)}
-                className="h-4 w-4 accent-[#D99B38]"
+                className="h-4 w-4 accent-[#F29935]"
               />
             </label>
 
@@ -615,7 +615,7 @@ export default function AdminOffersPage() {
               </button>
               <button
                 type="submit"
-                className="rounded-xl bg-[#D99B38] px-5 py-2 text-xs font-bold text-white hover:bg-[#BD8122] cursor-pointer"
+                className="rounded-xl bg-[#F29935] px-5 py-2 text-xs font-bold text-white hover:bg-[#DF8520] cursor-pointer"
               >
                 {editing ? "Save Changes" : "Create Offer"}
               </button>

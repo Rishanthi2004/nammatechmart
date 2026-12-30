@@ -96,14 +96,14 @@ export function RefurbishedSection() {
             />
             <div
               aria-hidden="true"
-              className="hidden lg:block absolute right-[12%] top-1/2 -translate-y-1/2 h-80 w-80 rounded-full bg-[#D99B38]/25 blur-3xl pointer-events-none"
+              className="hidden lg:block absolute right-[12%] top-1/2 -translate-y-1/2 h-80 w-80 rounded-full bg-[#F29935]/25 blur-3xl pointer-events-none"
             />
 
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center">
               {/* Left Crisp White Content Column */}
               <div className="lg:col-span-5 p-6 sm:p-10 lg:p-12 space-y-5 bg-white lg:bg-transparent">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#D99B38]/25 bg-[#F4F5F7] px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-[#D99B38]">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#D99B38]" />
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#F29935]/25 bg-[#F4F5F7] px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-[#F29935]">
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#F29935]" />
                   <span>Refurbished &amp; Second-Hand</span>
                 </div>
 
@@ -116,7 +116,7 @@ export function RefurbishedSection() {
                     transition={{ duration: 0.3, ease: SMOOTH_EASE }}
                     className="space-y-3"
                   >
-                    <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#D99B38]">
+                    <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#F29935]">
                       {active.eyebrow}
                     </p>
                     <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-black tracking-tight text-[#141619] leading-tight uppercase">
@@ -130,11 +130,11 @@ export function RefurbishedSection() {
 
                 <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-semibold text-neutral-600">
                   <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#F4F5F7] border border-neutral-200 px-2.5 py-1.5">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#D99B38]" />
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#F29935]" />
                     <span>Tested Hardware</span>
                   </span>
                   <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#F4F5F7] border border-neutral-200 px-2.5 py-1.5">
-                    <Cpu className="h-3.5 w-3.5 text-[#D99B38]" />
+                    <Cpu className="h-3.5 w-3.5 text-[#F29935]" />
                     <span>Warranty Covered</span>
                   </span>
                 </div>
@@ -152,14 +152,14 @@ export function RefurbishedSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Enquire on WhatsApp"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-neutral-300 bg-white text-[#141619] hover:border-[#D99B38] hover:bg-[#F4F5F7] hover:text-[#D99B38] active:scale-95 transition-all"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-neutral-300 bg-white text-[#141619] hover:border-[#F29935] hover:bg-[#F4F5F7] hover:text-[#F29935] active:scale-95 transition-all"
                   >
                     <MessageCircle className="h-4 w-4" />
                   </a>
 
                   <Link
                     href={active.href}
-                    className="group inline-flex h-11 items-center gap-2 rounded-xl bg-[#D99B38] px-6 text-xs sm:text-sm font-extrabold text-white shadow-md shadow-[#D99B38]/25 hover:bg-[#BD8122] active:scale-95 transition-all"
+                    className="group inline-flex h-11 items-center gap-2 rounded-xl bg-[#F29935] px-6 text-xs sm:text-sm font-extrabold text-white shadow-md shadow-[#F29935]/25 hover:bg-[#DF8520] active:scale-95 transition-all"
                   >
                     <span>View Device</span>
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -167,7 +167,7 @@ export function RefurbishedSection() {
 
                   <Link
                     href="/laptops?condition=Refurbished"
-                    className="text-xs font-bold text-[#141619] hover:text-[#D99B38] underline underline-offset-4 px-1"
+                    className="text-xs font-bold text-[#141619] hover:text-[#F29935] underline underline-offset-4 px-1"
                   >
                     All Refurbished
                   </Link>
@@ -212,7 +212,7 @@ export function RefurbishedSection() {
                   {/* Left & Bottom-Right Callouts */}
                   <div className="w-full flex flex-wrap items-center justify-between gap-2 mt-3 text-[11px] font-medium text-neutral-300">
                     <span className="inline-flex items-center gap-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#D99B38]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#F29935]" />
                       <span>{active.badgeLeft}</span>
                     </span>
                     <span className="inline-flex items-center gap-2">
@@ -234,7 +234,7 @@ export function RefurbishedSection() {
                         aria-label={`Preview ${item.title}`}
                         className={`group relative h-14 w-16 sm:h-16 sm:w-20 overflow-hidden rounded-xl border-2 bg-white/10 transition-all cursor-pointer ${
                           isSelected
-                            ? "border-[#D99B38] ring-2 ring-[#D99B38]/40 scale-105"
+                            ? "border-[#F29935] ring-2 ring-[#F29935]/40 scale-105"
                             : "border-white/15 opacity-70 hover:opacity-100 hover:border-white/40"
                         }`}
                       >

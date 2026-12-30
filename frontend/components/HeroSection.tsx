@@ -101,7 +101,7 @@ export function HeroSection() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-20 left-1/4 h-72 w-72 rounded-full bg-[#D99B38]/25 blur-3xl animate-aurora"
+        className="pointer-events-none absolute -top-20 left-1/4 h-72 w-72 rounded-full bg-[#F29935]/25 blur-3xl animate-aurora"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 pb-6 sm:pt-16 sm:pb-10 lg:pt-20 lg:pb-12">
@@ -115,7 +115,7 @@ export function HeroSection() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.28, ease: SMOOTH_EASE }}
-                className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.26em] text-[#F3C46D]"
+                className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.26em] text-[#FFAD4D]"
               >
                 {currentTheme.eyebrow}
               </motion.p>
@@ -132,7 +132,7 @@ export function HeroSection() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.3, ease: SMOOTH_EASE }}
-                    className="inline-block bg-gradient-to-r from-[#F3C46D] via-[#D99B38] to-[#E5AE52] bg-clip-text text-transparent"
+                    className="inline-block bg-gradient-to-r from-[#FFAD4D] via-[#F29935] to-[#F29935] bg-clip-text text-transparent"
                   >
                     {currentTheme.word}
                   </motion.span>
@@ -159,7 +159,7 @@ export function HeroSection() {
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link
                 href={currentTheme.href}
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#D99B38] to-[#BD8122] px-6 py-3 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-extrabold text-white shadow-[0_12px_28px_rgba(217,155,56,0.35)] hover:brightness-110 active:scale-95 transition-all"
+                className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#F29935] to-[#DF8520] px-6 py-3 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-extrabold text-white shadow-[0_12px_28px_rgba(242,153,53,0.35)] hover:brightness-110 active:scale-95 transition-all"
               >
                 <span>{currentTheme.ctaLabel}</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -177,7 +177,7 @@ export function HeroSection() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold text-white backdrop-blur-md hover:bg-white/20 active:scale-95 transition-all"
               >
-                <MessageCircle className="h-4 w-4 text-[#F3C46D] shrink-0" />
+                <MessageCircle className="h-4 w-4 text-[#FFAD4D] shrink-0" />
                 <span>Enquire on WhatsApp</span>
               </a>
             </div>
@@ -191,7 +191,7 @@ export function HeroSection() {
               const Icon = badge.icon;
               return (
                 <div key={badge.label} className="inline-flex items-center gap-2">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[#F3C46D]">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[#FFAD4D]">
                     <Icon className="h-3.5 w-3.5" />
                   </span>
                   <span>{badge.label}</span>
@@ -222,7 +222,7 @@ export function HeroSection() {
                     aria-label={`Highlight ${item.word}`}
                     className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                       isActive
-                        ? "w-4 bg-[#D99B38]"
+                        ? "w-4 bg-[#F29935]"
                         : "w-1.5 bg-white/35 hover:bg-white/60"
                     }`}
                   />

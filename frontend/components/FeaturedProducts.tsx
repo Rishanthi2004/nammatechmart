@@ -28,7 +28,7 @@ export function FeaturedProducts() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-4 mb-5 sm:mb-9">
           <RevealOnScroll direction="left">
             <div>
-              <span className="inline-block rounded-full bg-white border border-[#D99B38]/60 px-3 py-0.5 text-xs font-bold uppercase tracking-widest text-[#272A2E]">
+              <span className="inline-block rounded-full bg-white border border-[#F29935]/60 px-3 py-0.5 text-xs font-bold uppercase tracking-widest text-[#272A2E]">
                 Popular Choices
               </span>
               <h2 className="mt-1.5 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#272A2E]">
@@ -55,7 +55,7 @@ export function FeaturedProducts() {
                       aria-selected={isActive}
                       onClick={() => setActiveCondition(tab)}
                       className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${isActive
-                        ? "bg-[#D99B38] text-white shadow-sm"
+                        ? "bg-[#F29935] text-white shadow-sm"
                         : "text-[#272A2E]/75 hover:text-[#272A2E] hover:bg-[#F4F5F7]"
                         }`}
                     >
@@ -67,7 +67,7 @@ export function FeaturedProducts() {
 
               <Link
                 href="/products"
-                className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#272A2E] hover:text-[#D99B38] transition-colors"
+                className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#272A2E] hover:text-[#F29935] transition-colors"
               >
                 <span>View Products</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

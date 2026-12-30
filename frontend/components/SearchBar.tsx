@@ -63,7 +63,7 @@ export function SearchBar({
         onChange={(e) => updateQuery(e.target.value)}
         placeholder={placeholder}
         aria-label="Search products"
-        className="w-full h-10 rounded-lg border border-[#E4E4E7] bg-[#F4F5F7] pl-10 pr-20 text-sm text-[#141619] placeholder:text-neutral-400 transition-colors focus:border-[#D99B38] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D99B38]/20"
+        className="w-full h-10 rounded-lg border border-[#E4E4E7] bg-[#F4F5F7] pl-10 pr-20 text-sm text-[#141619] placeholder:text-neutral-400 transition-colors focus:border-[#F29935] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F29935]/20"
       />
       {query && (
         <button
@@ -77,7 +77,7 @@ export function SearchBar({
       )}
       <button
         type="submit"
-        className="absolute right-1.5 h-7 px-3 rounded-md bg-[#D99B38] text-white text-xs font-semibold hover:bg-[#BD8122] transition-colors cursor-pointer"
+        className="absolute right-1.5 h-7 px-3 rounded-md bg-[#F29935] text-white text-xs font-semibold hover:bg-[#DF8520] transition-colors cursor-pointer"
       >
         Search
       </button>

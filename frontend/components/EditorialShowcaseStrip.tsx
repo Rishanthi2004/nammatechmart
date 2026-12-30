@@ -64,7 +64,7 @@ export function EditorialShowcaseStrip() {
                   />
 
                   {/* Top-Right Hover Arrow */}
-                  <span className="absolute top-3.5 right-3.5 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#141619] opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-hover:bg-[#D99B38] group-hover:text-white transition-all duration-300 shadow-sm">
+                  <span className="absolute top-3.5 right-3.5 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#141619] opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-hover:bg-[#F29935] group-hover:text-white transition-all duration-300 shadow-sm">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
 

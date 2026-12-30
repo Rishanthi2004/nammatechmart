@@ -38,7 +38,7 @@ export function ProductWhatsAppButton({
       onClick={handleClick}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#D99B38] px-6 py-4 text-sm sm:text-base font-bold text-white shadow-lg shadow-[#D99B38]/20 hover:bg-[#BD8122] hover:-translate-y-0.5 transition-all ${className}`}
+      className={`inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#F29935] px-6 py-4 text-sm sm:text-base font-bold text-white shadow-lg shadow-[#F29935]/20 hover:bg-[#DF8520] hover:-translate-y-0.5 transition-all ${className}`}
     >
       <MessageCircle className="h-5 w-5 shrink-0" />
       <span>{buttonLabel}</span>

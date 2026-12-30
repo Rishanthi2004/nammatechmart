@@ -107,7 +107,7 @@ export default function AdminDashboardPage() {
       label: "Featured",
       value: featuredProducts,
       icon: Star,
-      accent: "bg-[#D99B38]/15 text-[#D99B38]",
+      accent: "bg-[#F29935]/15 text-[#F29935]",
       href: "/admin/products",
     },
     {
@@ -121,14 +121,14 @@ export default function AdminDashboardPage() {
       label: "WhatsApp Clicks",
       value: totalWhatsAppClicks,
       icon: MessageCircle,
-      accent: "bg-[#D99B38] text-white",
+      accent: "bg-[#F29935] text-white",
       href: "/admin/analytics",
     },
   ];
 
   const availabilityBars = [
     { label: "In Stock", count: inStockCount, color: "bg-emerald-500" },
-    { label: "Limited Stock", count: limitedCount, color: "bg-[#D99B38]" },
+    { label: "Limited Stock", count: limitedCount, color: "bg-[#F29935]" },
     { label: "Out of Stock", count: outOfStockProducts, color: "bg-red-500" },
     { label: "On Order", count: orderCount, color: "bg-neutral-500" },
   ];
@@ -154,7 +154,7 @@ export default function AdminDashboardPage() {
           </Link>
           <Link
             href="/admin/products/add"
-            className="rounded-xl bg-[#D99B38] px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#BD8122] transition-colors"
+            className="rounded-xl bg-[#F29935] px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#DF8520] transition-colors"
           >
             + Add Product
           </Link>
@@ -169,7 +169,7 @@ export default function AdminDashboardPage() {
             <Link
               key={card.label}
               href={card.href}
-              className="group rounded-2xl border border-[#E4E4E7] bg-white px-4 py-4 shadow-xs hover:border-[#D99B38] hover:shadow-sm transition-all flex flex-col justify-between"
+              className="group rounded-2xl border border-[#E4E4E7] bg-white px-4 py-4 shadow-xs hover:border-[#F29935] hover:shadow-sm transition-all flex flex-col justify-between"
             >
               <div className="flex items-center justify-between gap-2">
                 <span
@@ -181,7 +181,7 @@ export default function AdminDashboardPage() {
                   {card.value}
                 </p>
               </div>
-              <p className="mt-3 text-xs font-bold text-neutral-600 whitespace-nowrap truncate group-hover:text-[#D99B38] transition-colors">
+              <p className="mt-3 text-xs font-bold text-neutral-600 whitespace-nowrap truncate group-hover:text-[#F29935] transition-colors">
                 {card.label}
               </p>
             </Link>
@@ -195,17 +195,17 @@ export default function AdminDashboardPage() {
         <div className="rounded-2xl border border-[#E4E4E7] bg-white p-5 sm:p-6 shadow-xs flex flex-col justify-between">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-neutral-100">
             <div className="flex items-center gap-2">
-              <TrendingUp className="h-4 w-4 text-[#D99B38]" />
+              <TrendingUp className="h-4 w-4 text-[#F29935]" />
               <h2 className="text-base font-extrabold text-[#141619]">
                 WhatsApp Enquiry Clicks (Last 7 Days)
               </h2>
-              <span className="rounded-full bg-[#D99B38]/15 px-2.5 py-0.5 text-xs font-extrabold text-[#D99B38]">
+              <span className="rounded-full bg-[#F29935]/15 px-2.5 py-0.5 text-xs font-extrabold text-[#F29935]">
                 {sevenDayTotal} clicks
               </span>
             </div>
             <Link
               href="/admin/analytics"
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#D99B38] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#F29935] hover:underline"
             >
               <span>Full Analytics</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -223,13 +223,13 @@ export default function AdminDashboardPage() {
                   key={point.label}
                   className="flex-1 flex flex-col items-center gap-2 group"
                 >
-                  <span className="text-xs sm:text-sm font-extrabold text-[#141619] tabular-nums group-hover:text-[#D99B38]">
+                  <span className="text-xs sm:text-sm font-extrabold text-[#141619] tabular-nums group-hover:text-[#F29935]">
                     {point.clicks}
                   </span>
                   <div className="w-full max-w-[44px] h-[170px] flex items-end justify-center rounded-t-lg bg-neutral-100">
                     <div
                       style={{ height: `${barPx}px` }}
-                      className="w-full rounded-t-lg bg-[#141619] group-hover:bg-[#D99B38] transition-colors"
+                      className="w-full rounded-t-lg bg-[#141619] group-hover:bg-[#F29935] transition-colors"
                     />
                   </div>
                   <span className="text-xs font-semibold text-neutral-500 whitespace-nowrap">
@@ -255,7 +255,7 @@ export default function AdminDashboardPage() {
               </h2>
               <Link
                 href="/admin/inventory"
-                className="text-xs font-bold text-[#D99B38] hover:underline"
+                className="text-xs font-bold text-[#F29935] hover:underline"
               >
                 Manage Stock &rarr;
               </Link>
@@ -296,7 +296,7 @@ export default function AdminDashboardPage() {
             </span>
             <Link
               href="/admin/prices"
-              className="font-bold text-[#D99B38] hover:underline"
+              className="font-bold text-[#F29935] hover:underline"
             >
               Price Sheet &rarr;
             </Link>
@@ -308,7 +308,7 @@ export default function AdminDashboardPage() {
       <div className="rounded-2xl border border-[#E4E4E7] bg-white shadow-xs overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-neutral-100">
           <div className="flex items-center gap-2">
-            <Clock className="h-4 w-4 text-[#D99B38]" />
+            <Clock className="h-4 w-4 text-[#F29935]" />
             <h2 className="text-base font-extrabold text-[#141619]">
               Recent Products
             </h2>
@@ -321,7 +321,7 @@ export default function AdminDashboardPage() {
                 onClick={() => setRecentTab("updated")}
                 className={`rounded-lg px-3.5 py-1.5 transition-colors cursor-pointer ${
                   recentTab === "updated"
-                    ? "bg-[#D99B38] text-white shadow-xs"
+                    ? "bg-[#F29935] text-white shadow-xs"
                     : "text-neutral-600 hover:text-[#141619]"
                 }`}
               >
@@ -332,7 +332,7 @@ export default function AdminDashboardPage() {
                 onClick={() => setRecentTab("added")}
                 className={`rounded-lg px-3.5 py-1.5 transition-colors cursor-pointer ${
                   recentTab === "added"
-                    ? "bg-[#D99B38] text-white shadow-xs"
+                    ? "bg-[#F29935] text-white shadow-xs"
                     : "text-neutral-600 hover:text-[#141619]"
                 }`}
               >
@@ -341,7 +341,7 @@ export default function AdminDashboardPage() {
             </div>
             <Link
               href="/admin/products"
-              className="hidden sm:inline text-xs font-bold text-[#D99B38] hover:underline"
+              className="hidden sm:inline text-xs font-bold text-[#F29935] hover:underline"
             >
               View All &rarr;
             </Link>
@@ -393,7 +393,7 @@ export default function AdminDashboardPage() {
                         p.condition === "New"
                           ? "bg-[#141619] text-white"
                           : p.condition === "Refurbished"
-                          ? "bg-[#D99B38] text-white"
+                          ? "bg-[#F29935] text-white"
                           : "bg-neutral-600 text-white"
                       }`}
                     >
@@ -417,7 +417,7 @@ export default function AdminDashboardPage() {
                   <td className="py-3.5 px-5 text-right whitespace-nowrap">
                     <Link
                       href={`/admin/products/edit/${p.id}`}
-                      className="inline-flex rounded-lg border border-[#E4E4E7] bg-white px-3 py-1.5 text-xs font-bold text-[#141619] hover:border-[#D99B38] hover:text-[#D99B38] transition-colors"
+                      className="inline-flex rounded-lg border border-[#E4E4E7] bg-white px-3 py-1.5 text-xs font-bold text-[#141619] hover:border-[#F29935] hover:text-[#F29935] transition-colors"
                     >
                       Edit
                     </Link>

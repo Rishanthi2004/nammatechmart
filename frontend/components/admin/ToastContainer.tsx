@@ -25,13 +25,13 @@ export function ToastContainer() {
             ? "border-emerald-500 bg-white text-[#141619]"
             : toast.type === "error"
             ? "border-red-500 bg-white text-[#141619]"
-            : "border-[#D99B38] bg-white text-[#141619]";
+            : "border-[#F29935] bg-white text-[#141619]";
         const iconColor =
           toast.type === "success"
             ? "text-emerald-600"
             : toast.type === "error"
             ? "text-red-600"
-            : "text-[#D99B38]";
+            : "text-[#F29935]";
 
         return (
           <div

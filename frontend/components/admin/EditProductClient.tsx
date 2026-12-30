@@ -22,7 +22,7 @@ export function EditProductClient() {
         </p>
         <Link
           href="/admin/products"
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#141619] px-4 py-2 text-xs font-bold text-white hover:bg-[#D99B38]"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#141619] px-4 py-2 text-xs font-bold text-white hover:bg-[#F29935]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to Products</span>

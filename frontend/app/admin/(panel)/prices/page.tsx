@@ -47,7 +47,7 @@ export default function AdminPricesPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <span className="text-xs font-extrabold uppercase tracking-widest text-[#D99B38]">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#F29935]">
             Internal Only
           </span>
           <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#141619]">
@@ -55,7 +55,7 @@ export default function AdminPricesPage() {
           </h1>
         </div>
         <div className="inline-flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-900">
-          <ShieldCheck className="h-4 w-4 text-[#D99B38]" />
+          <ShieldCheck className="h-4 w-4 text-[#F29935]" />
           <span>Strictly Internal — Never Displayed on Public Website</span>
         </div>
       </div>
@@ -69,7 +69,7 @@ export default function AdminPricesPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search products by name or SKU..."
-            className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] pl-10 pr-3 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+            className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] pl-10 pr-3 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
           />
         </div>
       </div>
@@ -112,7 +112,7 @@ export default function AdminPricesPage() {
                     <td className="py-3.5 px-4 font-bold text-[#141619] whitespace-nowrap">
                       ₹{p.sellingPrice.toLocaleString("en-IN")}
                     </td>
-                    <td className="py-3.5 px-4 font-extrabold text-[#D99B38] whitespace-nowrap">
+                    <td className="py-3.5 px-4 font-extrabold text-[#F29935] whitespace-nowrap">
                       ₹{p.offerPrice.toLocaleString("en-IN")}
                     </td>
                     <td className="py-3.5 px-4 whitespace-nowrap">
@@ -131,7 +131,7 @@ export default function AdminPricesPage() {
                         type="button"
                         onClick={() => openEdit(p)}
                         aria-label={`Edit prices for ${p.name}`}
-                        className="inline-flex items-center gap-1 rounded-lg border border-[#E4E4E7] bg-white px-3 py-1.5 text-xs font-bold text-[#141619] hover:border-[#D99B38] hover:text-[#D99B38] cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#E4E4E7] bg-white px-3 py-1.5 text-xs font-bold text-[#141619] hover:border-[#F29935] hover:text-[#F29935] cursor-pointer"
                       >
                         <Edit3 className="h-3.5 w-3.5" />
                         <span>Update</span>
@@ -188,7 +188,7 @@ export default function AdminPricesPage() {
                 required
                 value={purchasePrice}
                 onChange={(e) => setPurchasePrice(e.target.value)}
-                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm font-bold text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm font-bold text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -202,7 +202,7 @@ export default function AdminPricesPage() {
                 required
                 value={sellingPrice}
                 onChange={(e) => setSellingPrice(e.target.value)}
-                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm font-bold text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm font-bold text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -216,7 +216,7 @@ export default function AdminPricesPage() {
                 required
                 value={offerPrice}
                 onChange={(e) => setOfferPrice(e.target.value)}
-                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm font-bold text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm font-bold text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -230,7 +230,7 @@ export default function AdminPricesPage() {
               </button>
               <button
                 type="submit"
-                className="rounded-xl bg-[#D99B38] px-5 py-2 text-xs font-bold text-white hover:bg-[#BD8122] cursor-pointer"
+                className="rounded-xl bg-[#F29935] px-5 py-2 text-xs font-bold text-white hover:bg-[#DF8520] cursor-pointer"
               >
                 Save Pricing
               </button>

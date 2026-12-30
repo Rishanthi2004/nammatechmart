@@ -17,7 +17,7 @@ export function LiveOffersPageBody() {
   if (!hasAnyOffers) {
     return (
       <div className="rounded-2xl border border-dashed border-neutral-300 bg-white py-14 px-6 text-center space-y-3">
-        <Tag className="h-10 w-10 text-[#D99B38] mx-auto" />
+        <Tag className="h-10 w-10 text-[#F29935] mx-auto" />
         <h2 className="text-lg font-extrabold text-[#141619]">
           No Active Offers Right Now
         </h2>
@@ -27,7 +27,7 @@ export function LiveOffersPageBody() {
         </p>
         <Link
           href="/products"
-          className="inline-flex rounded-xl bg-[#D99B38] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#BD8122]"
+          className="inline-flex rounded-xl bg-[#F29935] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#DF8520]"
         >
           Explore All Products
         </Link>

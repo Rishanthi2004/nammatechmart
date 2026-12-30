@@ -60,7 +60,7 @@ function ContactSettingsForm({
               required
               value={form.pageTitle}
               onChange={(e) => handleChange("pageTitle", e.target.value)}
-              className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm font-semibold text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+              className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm font-semibold text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -72,7 +72,7 @@ function ContactSettingsForm({
               rows={2}
               value={form.pageSubtitle}
               onChange={(e) => handleChange("pageSubtitle", e.target.value)}
-              className="w-full rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] p-3 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] p-3 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -85,7 +85,7 @@ function ContactSettingsForm({
                 type="text"
                 value={form.supportTitle}
                 onChange={(e) => handleChange("supportTitle", e.target.value)}
-                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
               />
             </div>
             <div>
@@ -97,7 +97,7 @@ function ContactSettingsForm({
                 value={form.phoneDisplay}
                 onChange={(e) => handleChange("phoneDisplay", e.target.value)}
                 placeholder="+91 98XXX XXXXX"
-                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -112,7 +112,7 @@ function ContactSettingsForm({
               onChange={(e) =>
                 handleChange("supportDescription", e.target.value)
               }
-              className="w-full rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] p-3 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] p-3 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
             />
           </div>
         </div>
@@ -132,7 +132,7 @@ function ContactSettingsForm({
                 required
                 value={form.email}
                 onChange={(e) => handleChange("email", e.target.value)}
-                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
               />
             </div>
             <div>
@@ -143,7 +143,7 @@ function ContactSettingsForm({
                 type="text"
                 value={form.workingHours}
                 onChange={(e) => handleChange("workingHours", e.target.value)}
-                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -156,7 +156,7 @@ function ContactSettingsForm({
               rows={2}
               value={form.address}
               onChange={(e) => handleChange("address", e.target.value)}
-              className="w-full rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] p-3 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] p-3 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -169,7 +169,7 @@ function ContactSettingsForm({
               value={form.googleMapsUrl}
               onChange={(e) => handleChange("googleMapsUrl", e.target.value)}
               placeholder="https://maps.google.com/?q=..."
-              className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+              className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -181,7 +181,7 @@ function ContactSettingsForm({
               type="text"
               value={form.announcementText}
               onChange={(e) => handleChange("announcementText", e.target.value)}
-              className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+              className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
             />
           </div>
         </div>
@@ -200,7 +200,7 @@ function ContactSettingsForm({
                 type="url"
                 value={form.instagramUrl}
                 onChange={(e) => handleChange("instagramUrl", e.target.value)}
-                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
               />
             </div>
             <div>
@@ -211,7 +211,7 @@ function ContactSettingsForm({
                 type="url"
                 value={form.facebookUrl}
                 onChange={(e) => handleChange("facebookUrl", e.target.value)}
-                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
               />
             </div>
             <div>
@@ -222,7 +222,7 @@ function ContactSettingsForm({
                 type="url"
                 value={form.youtubeUrl}
                 onChange={(e) => handleChange("youtubeUrl", e.target.value)}
-                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
               />
             </div>
             <div>
@@ -233,7 +233,7 @@ function ContactSettingsForm({
                 type="url"
                 value={form.linkedinUrl}
                 onChange={(e) => handleChange("linkedinUrl", e.target.value)}
-                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#F29935] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -241,7 +241,7 @@ function ContactSettingsForm({
 
         <button
           type="submit"
-          className="inline-flex items-center gap-2 rounded-xl bg-[#D99B38] px-6 py-3 text-sm font-extrabold text-white hover:bg-[#BD8122] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#F29935] px-6 py-3 text-sm font-extrabold text-white hover:bg-[#DF8520] transition-colors cursor-pointer"
         >
           <CheckCircle2 className="h-4 w-4" />
           <span>Save Contact Us Settings</span>
@@ -258,7 +258,7 @@ function ContactSettingsForm({
             href="/contact"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-bold text-[#D99B38] hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-bold text-[#F29935] hover:underline"
           >
             <span>Open /contact</span>
             <ExternalLink className="h-3.5 w-3.5" />
@@ -275,37 +275,37 @@ function ContactSettingsForm({
         </div>
 
         <div className="rounded-xl bg-[#141619] text-white p-4 space-y-2">
-          <span className="text-[10px] font-bold uppercase tracking-widest text-[#D99B38]">
+          <span className="text-[10px] font-bold uppercase tracking-widest text-[#F29935]">
             Support Card
           </span>
           <p className="text-sm font-extrabold">{form.supportTitle}</p>
           <p className="text-xs text-neutral-300 leading-relaxed">
             {form.supportDescription}
           </p>
-          <p className="text-xs font-mono text-[#D99B38] pt-1">
+          <p className="text-xs font-mono text-[#F29935] pt-1">
             {form.phoneDisplay}
           </p>
         </div>
 
         <div className="rounded-xl border border-[#E4E4E7] p-4 space-y-3 text-xs text-neutral-700">
           <div className="flex items-start gap-2.5">
-            <Mail className="h-4 w-4 text-[#D99B38] shrink-0 mt-0.5" />
+            <Mail className="h-4 w-4 text-[#F29935] shrink-0 mt-0.5" />
             <span>{form.email}</span>
           </div>
           <div className="flex items-start gap-2.5">
-            <MapPin className="h-4 w-4 text-[#D99B38] shrink-0 mt-0.5" />
+            <MapPin className="h-4 w-4 text-[#F29935] shrink-0 mt-0.5" />
             <span>{form.address}</span>
           </div>
           <div className="flex items-start gap-2.5">
-            <Clock className="h-4 w-4 text-[#D99B38] shrink-0 mt-0.5" />
+            <Clock className="h-4 w-4 text-[#F29935] shrink-0 mt-0.5" />
             <span>{form.workingHours}</span>
           </div>
           <div className="flex items-start gap-2.5">
-            <Megaphone className="h-4 w-4 text-[#D99B38] shrink-0 mt-0.5" />
+            <Megaphone className="h-4 w-4 text-[#F29935] shrink-0 mt-0.5" />
             <span className="line-clamp-2">{form.announcementText}</span>
           </div>
           <div className="flex items-start gap-2.5">
-            <Share2 className="h-4 w-4 text-[#D99B38] shrink-0 mt-0.5" />
+            <Share2 className="h-4 w-4 text-[#F29935] shrink-0 mt-0.5" />
             <span>4 social links configured</span>
           </div>
         </div>
@@ -322,7 +322,7 @@ export default function AdminContactSettingsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <span className="text-xs font-extrabold uppercase tracking-widest text-[#D99B38]">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#F29935]">
             Storefront Content
           </span>
           <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#141619]">
@@ -333,7 +333,7 @@ export default function AdminContactSettingsPage() {
           href="/contact"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-xl border border-[#E4E4E7] bg-white px-4 py-2 text-xs font-bold text-[#141619] hover:border-[#D99B38] hover:text-[#D99B38] transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-[#E4E4E7] bg-white px-4 py-2 text-xs font-bold text-[#141619] hover:border-[#F29935] hover:text-[#F29935] transition-colors"
         >
           <span>Preview Contact Us Page</span>
           <ExternalLink className="h-3.5 w-3.5" />
