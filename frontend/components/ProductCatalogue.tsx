@@ -146,37 +146,43 @@ export function ProductCatalogue({
 
   return (
     <div className="bg-[#F8FAFC] min-h-screen pb-16">
-      {/* Page Header & Breadcrumb */}
-      <div className="bg-white border-b border-neutral-200/80">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      {/* Page Header & Breadcrumb (Architectural Dark Split Accent) */}
+      <div className="relative overflow-hidden bg-[#0B1120] text-white border-b border-white/10">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-10 h-64 w-64 rounded-full bg-[#2563EB]/20 blur-3xl"
+        />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-11">
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-xs font-medium text-neutral-500 mb-3"
+            className="flex items-center gap-1.5 text-xs font-medium text-neutral-400 mb-3"
           >
-            <Link href="/" className="hover:text-[#3B6486] transition-colors">
+            <Link href="/" className="hover:text-sky-300 transition-colors">
               Home
             </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-neutral-400" />
-            <span className="text-[#1E293B] font-semibold">
+            <ChevronRight className="h-3.5 w-3.5 text-neutral-500" />
+            <span className="text-white font-semibold">
               {breadcrumbLabel}
             </span>
           </nav>
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#1E293B]">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black uppercase tracking-tight text-white">
                 {title}
               </h1>
-              <p className="mt-2 max-w-2xl text-sm sm:text-base text-neutral-600">
+              <p className="mt-2 max-w-2xl text-sm sm:text-base text-neutral-300">
                 {description}
               </p>
             </div>
-            <div className="text-xs sm:text-sm font-semibold text-neutral-500 shrink-0">
-              Showing{" "}
-              <span className="text-[#1E293B] font-bold">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs sm:text-sm font-semibold text-neutral-300 shrink-0 backdrop-blur-sm">
+              <span>Showing</span>
+              <span className="text-sky-300 font-extrabold">
                 {filteredProducts.length}
-              </span>{" "}
-              {filteredProducts.length === 1 ? "product" : "products"}
+              </span>
+              <span>
+                {filteredProducts.length === 1 ? "product" : "products"}
+              </span>
             </div>
           </div>
         </div>

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { ShieldCheck, Layers, FileCheck2, MessageCircle } from "lucide-react";
 import {
   InteractiveCard,
@@ -11,61 +10,59 @@ import {
 
 const FEATURES = [
   {
+    number: "#1",
     icon: ShieldCheck,
-    title: "Quality Checked Products",
-    description: "Every device is tested by technicians before listing.",
-    bgImage: "/images/prod-dell-latitude.jpg",
-    overlay: "from-[#E0F2FE]/92 via-[#BAE6FD]/78 to-[#3B6486]/35",
-    borderClass: "border-[#3B6486]/40 hover:border-[#3B6486]",
-    iconClass: "bg-[#3B6486] text-white",
+    title: "Quality Checked",
+    description:
+      "Every laptop, desktop, and component passes a technician multi-point inspection before listing.",
   },
   {
+    number: "#2",
     icon: Layers,
-    title: "New & Refurbished Options",
-    description: "Factory-new, certified refurbished & pre-owned hardware.",
-    bgImage: "/images/refurbished-laptops.jpg",
-    overlay: "from-[#EFF6FF]/92 via-[#DBEAFE]/78 to-[#3B82F6]/30",
-    borderClass: "border-blue-300/70 hover:border-blue-500",
-    iconClass: "bg-blue-600 text-white",
+    title: "New & Refurbished",
+    description:
+      "Choose sealed factory-new units, certified refurbished business laptops, or inspected pre-owned stock.",
   },
   {
+    number: "#3",
     icon: FileCheck2,
-    title: "Transparent Product Info",
-    description: "Exact specs, condition grade & warranty listed clearly.",
-    bgImage: "/images/prod-monitor.jpg",
-    overlay: "from-[#ECFDF5]/92 via-[#D1FAE5]/78 to-[#10B981]/30",
-    borderClass: "border-emerald-300/70 hover:border-emerald-500",
-    iconClass: "bg-emerald-600 text-white",
+    title: "Transparent Specs",
+    description:
+      "Exact processor generation, RAM capacity, SSD health, condition grade, and warranty terms shown upfront.",
   },
   {
+    number: "#4",
     icon: MessageCircle,
-    title: "Direct WhatsApp Support",
-    description: "Fast answers & live stock photos from our team.",
-    bgImage: "/images/prod-keyboard-mouse.jpg",
-    overlay: "from-[#F5F3FF]/92 via-[#EDE9FE]/78 to-[#8B5CF6]/30",
-    borderClass: "border-violet-300/70 hover:border-violet-500",
-    iconClass: "bg-violet-600 text-white",
+    title: "Direct WhatsApp",
+    description:
+      "Connect directly with our team for real product photos, availability confirmation, and instant quotes.",
   },
 ];
 
 export function WhyChooseUs() {
   return (
-    <section className="relative overflow-hidden py-8 sm:py-16 bg-gradient-to-b from-white via-[#F8FAFC] to-[#EFF6FF] border-y border-neutral-200/80">
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="py-10 sm:py-16 bg-[#F8FAFC] border-y border-neutral-200/80">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealOnScroll direction="left">
-          <div className="text-center max-w-xl mx-auto mb-6 sm:mb-11">
-            <span className="inline-block rounded-full bg-[#3B6486] px-3 py-0.5 text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-white">
-              Our Promise
-            </span>
-            <h2 className="mt-1.5 sm:mt-2 text-xl sm:text-3xl font-black uppercase tracking-tight text-[#1E293B]">
-              Why Choose Us?
-            </h2>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7 sm:mb-10">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-widest text-[#2563EB]">
+                Our Standards
+              </span>
+              <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
+                Why Choose Namma Tech Mart
+              </h2>
+            </div>
+            <p className="max-w-md text-xs sm:text-sm text-neutral-500">
+              Built for clear technical clarity, verified hardware quality, and
+              fast direct enquiries.
+            </p>
           </div>
         </RevealOnScroll>
 
         <StaggerGroup
           staggerSec={0.08}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"
         >
           {FEATURES.map((feature, index) => {
             const Icon = feature.icon;
@@ -75,36 +72,29 @@ export function WhyChooseUs() {
                 direction={index % 2 === 0 ? "left" : "right"}
                 className="h-full"
               >
-                <InteractiveCard className="h-full rounded-2xl" maxTilt={5}>
-                  <div
-                    className={`group relative h-full min-h-[155px] sm:min-h-[215px] overflow-hidden rounded-2xl border-2 bg-white p-3.5 sm:p-6 flex flex-col justify-between shadow-sm transition-all duration-300 hover:shadow-[0_20px_40px_rgba(30,41,59,0.12)] ${feature.borderClass}`}
-                  >
-                    <Image
-                      src={feature.bgImage}
-                      alt={feature.title}
-                      fill
-                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
-                      className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
-                    />
-                    <span aria-hidden="true" className="shine-sweep" />
-                    <div
-                      aria-hidden="true"
-                      className={`absolute inset-0 bg-gradient-to-br ${feature.overlay} transition-opacity duration-300`}
-                    />
-
-                    <div className="relative z-10">
-                      <div
-                        className={`flex h-9 w-9 sm:h-12 sm:w-12 items-center justify-center rounded-xl shadow-md mb-2.5 sm:mb-4 transition-transform duration-300 group-hover:scale-110 ${feature.iconClass}`}
-                      >
-                        <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
+                <InteractiveCard className="h-full rounded-2xl" maxTilt={4}>
+                  <div className="group relative h-full rounded-2xl border border-neutral-200/90 bg-white p-5 sm:p-6 flex flex-col justify-between shadow-xs transition-all duration-300 hover:border-[#2563EB]/60 hover:shadow-[0_18px_36px_rgba(15,23,42,0.08)]">
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between">
+                        <span className="text-lg sm:text-xl font-black tracking-tight text-[#2563EB]">
+                          {feature.number}
+                        </span>
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F8FAFC] border border-neutral-200 text-[#0F172A] group-hover:bg-[#2563EB] group-hover:border-[#2563EB] group-hover:text-white transition-colors">
+                          <Icon className="h-4 w-4" />
+                        </div>
                       </div>
-                      <h3 className="text-xs sm:text-lg font-black text-[#1E293B] leading-snug">
-                        {feature.title}
-                      </h3>
-                      <p className="hidden sm:block mt-2 text-xs sm:text-sm font-semibold leading-relaxed text-neutral-700">
-                        {feature.description}
-                      </p>
+
+                      <div>
+                        <h3 className="text-base sm:text-lg font-extrabold text-[#0F172A]">
+                          {feature.title}
+                        </h3>
+                        <p className="mt-2 text-xs sm:text-sm leading-relaxed text-neutral-600">
+                          {feature.description}
+                        </p>
+                      </div>
                     </div>
+
+                    <div className="mt-5 h-0.5 w-10 rounded-full bg-neutral-200 group-hover:w-full group-hover:bg-[#2563EB] transition-all duration-300" />
                   </div>
                 </InteractiveCard>
               </StaggerItem>

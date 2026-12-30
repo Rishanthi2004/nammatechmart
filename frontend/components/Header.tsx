@@ -67,7 +67,7 @@ export function Header() {
               }
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#3478C8] px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-[#2862A8] transition-all"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm shadow-[#2563EB]/20 hover:bg-[#1D4ED8] transition-all"
               aria-label="Enquire on WhatsApp"
             >
               <MessageCircle className="h-4 w-4 shrink-0" />
