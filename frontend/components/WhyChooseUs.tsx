@@ -10,59 +10,49 @@ import {
 
 const FEATURES = [
   {
-    number: "#1",
+    number: "#01",
     icon: ShieldCheck,
-    title: "Quality Checked",
-    description:
-      "Every laptop, desktop, and component passes a technician multi-point inspection before listing.",
+    title: "Quality Checked Products",
+    description: "Every device is tested by technicians before listing.",
   },
   {
-    number: "#2",
+    number: "#02",
     icon: Layers,
-    title: "New & Refurbished",
-    description:
-      "Choose sealed factory-new units, certified refurbished business laptops, or inspected pre-owned stock.",
+    title: "New & Refurbished Options",
+    description: "Factory-new, certified refurbished & pre-owned hardware.",
   },
   {
-    number: "#3",
+    number: "#03",
     icon: FileCheck2,
-    title: "Transparent Specs",
-    description:
-      "Exact processor generation, RAM capacity, SSD health, condition grade, and warranty terms shown upfront.",
+    title: "Transparent Product Info",
+    description: "Exact specs, condition grade & warranty listed clearly.",
   },
   {
-    number: "#4",
+    number: "#04",
     icon: MessageCircle,
-    title: "Direct WhatsApp",
-    description:
-      "Connect directly with our team for real product photos, availability confirmation, and instant quotes.",
+    title: "Direct WhatsApp Support",
+    description: "Fast answers & live stock photos from our team.",
   },
 ];
 
 export function WhyChooseUs() {
   return (
-    <section className="py-10 sm:py-16 bg-[#F8FAFC] border-y border-neutral-200/80">
+    <section className="py-10 sm:py-16 bg-white border-y border-neutral-200/80">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <RevealOnScroll direction="left">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7 sm:mb-10">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#2563EB]">
-                Our Standards
-              </span>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
-                Why Choose Namma Tech Mart
-              </h2>
-            </div>
-            <p className="max-w-md text-xs sm:text-sm text-neutral-500">
-              Built for clear technical clarity, verified hardware quality, and
-              fast direct enquiries.
-            </p>
+        <RevealOnScroll direction="up">
+          <div className="text-center max-w-xl mx-auto mb-7 sm:mb-11 space-y-2">
+            <span className="inline-block text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#3B6486]">
+              Our Promise
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#1E293B]">
+              Why Choose Us?
+            </h2>
           </div>
         </RevealOnScroll>
 
         <StaggerGroup
           staggerSec={0.08}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5"
         >
           {FEATURES.map((feature, index) => {
             const Icon = feature.icon;
@@ -73,28 +63,23 @@ export function WhyChooseUs() {
                 className="h-full"
               >
                 <InteractiveCard className="h-full rounded-2xl" maxTilt={4}>
-                  <div className="group relative h-full rounded-2xl border border-neutral-200/90 bg-white p-5 sm:p-6 flex flex-col justify-between shadow-xs transition-all duration-300 hover:border-[#2563EB]/60 hover:shadow-[0_18px_36px_rgba(15,23,42,0.08)]">
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between">
-                        <span className="text-lg sm:text-xl font-black tracking-tight text-[#2563EB]">
+                  <div className="group h-full rounded-2xl border border-neutral-200/90 bg-[#F8FAFC] p-4 sm:p-6 flex flex-col justify-between transition-all duration-300 hover:bg-white hover:border-[#3B6486]/70 hover:shadow-[0_18px_36px_rgba(30,41,59,0.09)]">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-xs sm:text-sm font-black text-[#3B6486]">
                           {feature.number}
                         </span>
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F8FAFC] border border-neutral-200 text-[#0F172A] group-hover:bg-[#2563EB] group-hover:border-[#2563EB] group-hover:text-white transition-colors">
-                          <Icon className="h-4 w-4" />
+                        <div className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-white border border-neutral-200 text-[#3B6486] group-hover:bg-[#3B6486] group-hover:text-white group-hover:border-[#3B6486] transition-colors">
+                          <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                         </div>
                       </div>
-
-                      <div>
-                        <h3 className="text-base sm:text-lg font-extrabold text-[#0F172A]">
-                          {feature.title}
-                        </h3>
-                        <p className="mt-2 text-xs sm:text-sm leading-relaxed text-neutral-600">
-                          {feature.description}
-                        </p>
-                      </div>
+                      <h3 className="text-xs sm:text-base font-extrabold text-[#1E293B] leading-snug">
+                        {feature.title}
+                      </h3>
+                      <p className="text-[11px] sm:text-xs font-medium leading-relaxed text-neutral-500">
+                        {feature.description}
+                      </p>
                     </div>
-
-                    <div className="mt-5 h-0.5 w-10 rounded-full bg-neutral-200 group-hover:w-full group-hover:bg-[#2563EB] transition-all duration-300" />
                   </div>
                 </InteractiveCard>
               </StaggerItem>

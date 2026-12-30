@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { ProductCatalogue } from "@/components/ProductCatalogue";
 import { CatalogueSkeleton } from "@/components/CatalogueSkeleton";
+import { ProductsHubClient } from "@/components/ProductsHubClient";
+import { getLatestArrivals } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "All Products Catalogue",
@@ -10,13 +11,11 @@ export const metadata: Metadata = {
 };
 
 export default function ProductsPage() {
+  const latestProducts = getLatestArrivals(8);
+
   return (
     <Suspense fallback={<CatalogueSkeleton />}>
-      <ProductCatalogue
-        title="All Products"
-        breadcrumbLabel="All Products"
-        description="Explore our complete inventory of quality-checked laptops, commercial desktops, gaming PCs, monitors, accessories, and components."
-      />
+      <ProductsHubClient initialLatestProducts={latestProducts} />
     </Suspense>
   );
 }

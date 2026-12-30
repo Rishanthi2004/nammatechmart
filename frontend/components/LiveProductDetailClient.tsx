@@ -218,49 +218,49 @@ export function LiveProductDetailClient({
 
               {/* Quick Spec Highlights */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                <div className="flex items-start gap-2.5 rounded-xl bg-[#F8FAFC] p-3.5 border border-neutral-200/70">
-                  <Cpu className="h-4 w-4 text-[#2563EB] shrink-0 mt-0.5" />
+                <div className="flex items-start gap-2.5 rounded-xl bg-[#F8FAFC] p-3.5 border border-neutral-100">
+                  <Cpu className="h-4 w-4 text-[#3B6486] shrink-0 mt-0.5" />
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">
                       Processor
                     </p>
-                    <p className="text-xs sm:text-sm font-bold text-[#0F172A]">
+                    <p className="text-xs sm:text-sm font-bold text-[#1E293B]">
                       {product.processor}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-2.5 rounded-xl bg-[#F8FAFC] p-3.5 border border-neutral-200/70">
-                  <MemoryStick className="h-4 w-4 text-[#2563EB] shrink-0 mt-0.5" />
+                <div className="flex items-start gap-2.5 rounded-xl bg-[#F8FAFC] p-3.5 border border-neutral-100">
+                  <MemoryStick className="h-4 w-4 text-[#3B6486] shrink-0 mt-0.5" />
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">
                       Memory (RAM)
                     </p>
-                    <p className="text-xs sm:text-sm font-bold text-[#0F172A]">
+                    <p className="text-xs sm:text-sm font-bold text-[#1E293B]">
                       {product.ram}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-2.5 rounded-xl bg-[#F8FAFC] p-3.5 border border-neutral-200/70">
-                  <HardDrive className="h-4 w-4 text-[#2563EB] shrink-0 mt-0.5" />
+                <div className="flex items-start gap-2.5 rounded-xl bg-[#F8FAFC] p-3.5 border border-neutral-100">
+                  <HardDrive className="h-4 w-4 text-[#3B6486] shrink-0 mt-0.5" />
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">
                       Storage
                     </p>
-                    <p className="text-xs sm:text-sm font-bold text-[#0F172A]">
+                    <p className="text-xs sm:text-sm font-bold text-[#1E293B]">
                       {product.storage}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-2.5 rounded-xl bg-[#F8FAFC] p-3.5 border border-neutral-200/70">
-                  <Monitor className="h-4 w-4 text-[#2563EB] shrink-0 mt-0.5" />
+                <div className="flex items-start gap-2.5 rounded-xl bg-[#F8FAFC] p-3.5 border border-neutral-100">
+                  <Monitor className="h-4 w-4 text-[#3B6486] shrink-0 mt-0.5" />
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">
                       Graphics
                     </p>
-                    <p className="text-xs sm:text-sm font-bold text-[#0F172A]">
+                    <p className="text-xs sm:text-sm font-bold text-[#1E293B]">
                       {product.graphics}
                     </p>
                   </div>
@@ -269,7 +269,7 @@ export function LiveProductDetailClient({
 
               {/* Description */}
               <div className="space-y-2 pt-2 border-t border-neutral-100">
-                <h2 className="text-sm font-bold uppercase tracking-wider text-[#0F172A]">
+                <h2 className="text-sm font-bold uppercase tracking-wider text-[#1E293B]">
                   Product Overview
                 </h2>
                 <p className="text-sm leading-relaxed text-neutral-600">
@@ -278,10 +278,10 @@ export function LiveProductDetailClient({
               </div>
 
               {/* Warranty Callout */}
-              <div className="flex items-start gap-3 rounded-xl border border-[#2563EB]/25 bg-[#EFF6FF] p-4">
-                <ShieldCheck className="h-5 w-5 text-[#2563EB] shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 rounded-xl border border-[#3B6486]/30 bg-[#3B6486]/10 p-4">
+                <ShieldCheck className="h-5 w-5 text-[#3B6486] shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#1E293B]">
                     Warranty Coverage
                   </p>
                   <p className="text-sm font-semibold text-neutral-800 mt-0.5">
