@@ -62,16 +62,16 @@ export default function AdminProductsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <span className="text-xs font-extrabold uppercase tracking-widest text-[#3478C8]">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#6D7257]">
             Catalogue
           </span>
-          <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#24364B]">
+          <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#16181B]">
             Product Management
           </h1>
         </div>
         <Link
           href="/admin/products/add"
-          className="inline-flex items-center gap-2 rounded-xl bg-[#3478C8] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#2862A8] transition-colors self-start sm:self-auto"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#6D7257] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#565A44] transition-colors self-start sm:self-auto"
         >
           <Plus className="h-4 w-4" />
           <span>Add Product</span>
@@ -79,7 +79,7 @@ export default function AdminProductsPage() {
       </div>
 
       {/* Search & Filters Bar */}
-      <div className="rounded-2xl border border-[#D9E1EA] bg-white p-4 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+      <div className="rounded-2xl border border-[#E4E4E7] bg-white p-4 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
         <div className="lg:col-span-2 relative">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
           <input
@@ -87,7 +87,7 @@ export default function AdminProductsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by product name, SKU, brand, model..."
-            className="w-full h-10 rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] pl-10 pr-3 text-sm text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
+            className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F3F3F5] pl-10 pr-3 text-sm text-[#16181B] focus:border-[#6D7257] focus:bg-white focus:outline-none"
           />
         </div>
 
@@ -95,7 +95,7 @@ export default function AdminProductsPage() {
           value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value)}
           aria-label="Filter by category"
-          className="h-10 rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] px-3 text-xs sm:text-sm font-semibold text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
+          className="h-10 rounded-xl border border-[#E4E4E7] bg-[#F3F3F5] px-3 text-xs sm:text-sm font-semibold text-[#16181B] focus:border-[#6D7257] focus:bg-white focus:outline-none"
         >
           <option value="All">All Categories</option>
           {categories.map((c) => (
@@ -109,7 +109,7 @@ export default function AdminProductsPage() {
           value={conditionFilter}
           onChange={(e) => setConditionFilter(e.target.value)}
           aria-label="Filter by condition"
-          className="h-10 rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] px-3 text-xs sm:text-sm font-semibold text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
+          className="h-10 rounded-xl border border-[#E4E4E7] bg-[#F3F3F5] px-3 text-xs sm:text-sm font-semibold text-[#16181B] focus:border-[#6D7257] focus:bg-white focus:outline-none"
         >
           <option value="All">All Conditions</option>
           <option value="New">New</option>
@@ -121,7 +121,7 @@ export default function AdminProductsPage() {
           value={availabilityFilter}
           onChange={(e) => setAvailabilityFilter(e.target.value)}
           aria-label="Filter by availability"
-          className="h-10 rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] px-3 text-xs sm:text-sm font-semibold text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
+          className="h-10 rounded-xl border border-[#E4E4E7] bg-[#F3F3F5] px-3 text-xs sm:text-sm font-semibold text-[#16181B] focus:border-[#6D7257] focus:bg-white focus:outline-none"
         >
           <option value="All">All Availability</option>
           <option value="In Stock">In Stock</option>
@@ -132,11 +132,11 @@ export default function AdminProductsPage() {
       </div>
 
       {/* Table */}
-      <div className="rounded-2xl border border-[#D9E1EA] bg-white shadow-xs overflow-hidden">
+      <div className="rounded-2xl border border-[#E4E4E7] bg-white shadow-xs overflow-hidden">
         {filteredProducts.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-14 px-6 text-center">
-            <PackageX className="h-10 w-10 text-[#3478C8] mb-3" />
-            <h2 className="text-base font-bold text-[#24364B]">
+            <PackageX className="h-10 w-10 text-[#6D7257] mb-3" />
+            <h2 className="text-base font-bold text-[#16181B]">
               No Products Match Your Filters
             </h2>
             <p className="text-xs text-neutral-500 mt-1">
@@ -150,7 +150,7 @@ export default function AdminProductsPage() {
                 setConditionFilter("All");
                 setAvailabilityFilter("All");
               }}
-              className="mt-4 rounded-xl bg-[#24364B] px-4 py-2 text-xs font-bold text-white hover:bg-[#3478C8] cursor-pointer"
+              className="mt-4 rounded-xl bg-[#16181B] px-4 py-2 text-xs font-bold text-white hover:bg-[#6D7257] cursor-pointer"
             >
               Reset Filters
             </button>
@@ -159,7 +159,7 @@ export default function AdminProductsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#D9E1EA] bg-[#F5F7FA] text-[11px] font-extrabold uppercase tracking-wider text-neutral-500">
+                <tr className="border-b border-[#E4E4E7] bg-[#F3F3F5] text-[11px] font-extrabold uppercase tracking-wider text-neutral-500">
                   <th className="py-3.5 px-4">Product</th>
                   <th className="py-3.5 px-4">Category</th>
                   <th className="py-3.5 px-4">Condition</th>
@@ -173,11 +173,11 @@ export default function AdminProductsPage() {
                 {filteredProducts.map((product) => (
                   <tr
                     key={product.id}
-                    className="hover:bg-[#F5F7FA]/70 transition-colors"
+                    className="hover:bg-[#F3F3F5]/70 transition-colors"
                   >
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-3 min-w-[230px]">
-                        <div className="relative h-11 w-11 rounded-lg overflow-hidden bg-[#F5F7FA] border border-[#D9E1EA] shrink-0">
+                        <div className="relative h-11 w-11 rounded-lg overflow-hidden bg-[#F3F3F5] border border-[#E4E4E7] shrink-0">
                           <Image
                             src={
                               product.images[0] ||
@@ -190,7 +190,7 @@ export default function AdminProductsPage() {
                           />
                         </div>
                         <div className="min-w-0">
-                          <p className="font-bold text-[#24364B] truncate max-w-[240px]">
+                          <p className="font-bold text-[#16181B] truncate max-w-[240px]">
                             {product.name}
                           </p>
                           <p className="font-mono text-[11px] text-neutral-400">
@@ -208,9 +208,9 @@ export default function AdminProductsPage() {
                       <span
                         className={`inline-flex rounded-md px-2 py-0.5 text-[11px] font-bold ${
                           product.condition === "New"
-                            ? "bg-[#24364B] text-white"
+                            ? "bg-[#16181B] text-white"
                             : product.condition === "Refurbished"
-                            ? "bg-[#3478C8] text-white"
+                            ? "bg-[#6D7257] text-white"
                             : "bg-neutral-600 text-white"
                         }`}
                       >
@@ -272,8 +272,8 @@ export default function AdminProductsPage() {
                         <Star
                           className={`h-4 w-4 ${
                             product.featured
-                              ? "fill-[#3478C8] text-[#3478C8]"
-                              : "text-neutral-300 hover:text-[#3478C8]"
+                              ? "fill-[#6D7257] text-[#6D7257]"
+                              : "text-neutral-300 hover:text-[#6D7257]"
                           }`}
                         />
                       </button>
@@ -284,7 +284,7 @@ export default function AdminProductsPage() {
                         <Link
                           href={`/admin/products/edit/${product.id}`}
                           aria-label={`Edit ${product.name}`}
-                          className="rounded-lg border border-[#D9E1EA] bg-white p-2 text-neutral-700 hover:border-[#3478C8] hover:text-[#3478C8] transition-colors"
+                          className="rounded-lg border border-[#E4E4E7] bg-white p-2 text-neutral-700 hover:border-[#6D7257] hover:text-[#6D7257] transition-colors"
                         >
                           <Edit3 className="h-3.5 w-3.5" />
                         </Link>
@@ -293,7 +293,7 @@ export default function AdminProductsPage() {
                           onClick={() => duplicateProduct(product.id)}
                           aria-label={`Duplicate ${product.name}`}
                           title="Duplicate product"
-                          className="rounded-lg border border-[#D9E1EA] bg-white p-2 text-neutral-700 hover:border-[#24364B] hover:text-[#24364B] transition-colors cursor-pointer"
+                          className="rounded-lg border border-[#E4E4E7] bg-white p-2 text-neutral-700 hover:border-[#16181B] hover:text-[#16181B] transition-colors cursor-pointer"
                         >
                           <Copy className="h-3.5 w-3.5" />
                         </button>

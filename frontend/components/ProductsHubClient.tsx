@@ -62,7 +62,7 @@ export function ProductsHubClient({
   }, [initialLatestProducts, products]);
 
   return (
-    <div className="bg-[#F8FAFC] min-h-screen">
+    <div className="bg-[#F3F3F5] min-h-screen">
       {/* Compact Breadcrumb + Header */}
       <div className="bg-white border-b border-neutral-200/80">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
@@ -70,16 +70,16 @@ export function ProductsHubClient({
             aria-label="Breadcrumb"
             className="flex items-center gap-1.5 text-xs font-medium text-neutral-500 mb-2"
           >
-            <Link href="/" className="hover:text-[#3B6486] transition-colors">
+            <Link href="/" className="hover:text-[#6D7257] transition-colors">
               Home
             </Link>
             <ChevronRight className="h-3.5 w-3.5 text-neutral-400" />
-            <span className="text-[#1E293B] font-semibold">Products</span>
+            <span className="text-[#16181B] font-semibold">Products</span>
           </nav>
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
             <div>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[#1E293B]">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[#16181B]">
                 Product Catalogue
               </h1>
               <p className="mt-1 max-w-2xl text-sm text-neutral-600">
@@ -96,7 +96,7 @@ export function ProductsHubClient({
               }
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#3B6486] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#2D4F6C] transition-colors self-start md:self-auto"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#6D7257] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#565A44] transition-colors self-start md:self-auto"
             >
               <MessageCircle className="h-4 w-4" />
               <span>Ask Specialist on WhatsApp</span>
@@ -112,11 +112,11 @@ export function ProductsHubClient({
             <InteractiveCard className="rounded-2xl h-full" maxTilt={4}>
               <Link
                 href="/laptops?condition=New"
-                className="group relative flex items-center justify-between gap-4 overflow-hidden rounded-2xl bg-gradient-to-br from-[#1E293B] via-[#0F172A] to-[#1E3A5F] p-5 sm:p-7 text-white shadow-lg border border-white/10 hover:border-[#3B6486] transition-all h-full min-h-[168px]"
+                className="group relative flex items-center justify-between gap-4 overflow-hidden rounded-2xl bg-gradient-to-br from-[#16181B] via-[#101214] to-[#272A2E] p-5 sm:p-7 text-white shadow-lg border border-white/10 hover:border-[#6D7257] transition-all h-full min-h-[168px]"
               >
                 <span aria-hidden="true" className="shine-sweep" />
                 <div className="space-y-2 z-10 max-w-[56%]">
-                  <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-sky-300">
+                  <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#D4D7C5]">
                     Enterprise Series
                   </span>
                   <h2 className="text-lg sm:text-2xl font-black leading-tight">
@@ -125,7 +125,7 @@ export function ProductsHubClient({
                   <p className="text-xs text-neutral-300">
                     Latitude • EliteBook • Zenbook
                   </p>
-                  <span className="inline-flex items-center gap-1 pt-1 text-xs font-extrabold text-sky-300 group-hover:text-white transition-colors">
+                  <span className="inline-flex items-center gap-1 pt-1 text-xs font-extrabold text-[#D4D7C5] group-hover:text-white transition-colors">
                     <span>Explore Laptops</span>
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                   </span>
@@ -147,11 +147,11 @@ export function ProductsHubClient({
             <InteractiveCard className="rounded-2xl h-full" maxTilt={4}>
               <Link
                 href="/laptops?condition=Refurbished"
-                className="group relative flex items-center justify-between gap-4 overflow-hidden rounded-2xl bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#2D4F6C] p-5 sm:p-7 text-white shadow-lg border border-white/10 hover:border-[#3B6486] transition-all h-full min-h-[168px]"
+                className="group relative flex items-center justify-between gap-4 overflow-hidden rounded-2xl bg-gradient-to-br from-[#101214] via-[#16181B] to-[#565A44] p-5 sm:p-7 text-white shadow-lg border border-white/10 hover:border-[#6D7257] transition-all h-full min-h-[168px]"
               >
                 <span aria-hidden="true" className="shine-sweep" />
                 <div className="space-y-2 z-10 max-w-[56%]">
-                  <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-sky-300">
+                  <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#D4D7C5]">
                     40-Point Tested
                   </span>
                   <h2 className="text-lg sm:text-2xl font-black leading-tight">
@@ -160,7 +160,7 @@ export function ProductsHubClient({
                   <p className="text-xs text-neutral-300">
                     Up to 6 Months Store Warranty
                   </p>
-                  <span className="inline-flex items-center gap-1 pt-1 text-xs font-extrabold text-sky-300 group-hover:text-white transition-colors">
+                  <span className="inline-flex items-center gap-1 pt-1 text-xs font-extrabold text-[#D4D7C5] group-hover:text-white transition-colors">
                     <span>View Refurbished</span>
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                   </span>
@@ -184,10 +184,10 @@ export function ProductsHubClient({
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12">
         <RevealOnScroll direction="up">
           <div className="text-center mb-6">
-            <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#3B6486]">
+            <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#6D7257]">
               Curated Selection
             </span>
-            <h2 className="mt-1 text-xl sm:text-2xl font-black tracking-tight text-[#1E293B]">
+            <h2 className="mt-1 text-xl sm:text-2xl font-black tracking-tight text-[#16181B]">
               Featured Products
             </h2>
           </div>
@@ -212,17 +212,17 @@ export function ProductsHubClient({
       {/* Band 3: Center Full-Width Feature Banner (matching "Latest Gaming Console" section) */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12">
         <RevealOnScroll direction="up">
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#0F172A] via-[#1E293B] to-[#0F172A] text-white shadow-xl border border-white/10">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#101214] via-[#16181B] to-[#101214] text-white shadow-xl border border-white/10">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-16 top-1/2 -translate-y-1/2 h-80 w-80 rounded-full bg-[#3B6486]/30 blur-3xl"
+              className="pointer-events-none absolute -right-16 top-1/2 -translate-y-1/2 h-80 w-80 rounded-full bg-[#6D7257]/30 blur-3xl"
             />
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-6 p-6 sm:p-10 lg:px-14">
               <RevealOnScroll
                 direction="left"
                 className="lg:col-span-6 space-y-3.5"
               >
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.2em] text-sky-300">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#D4D7C5]">
                   <Cpu className="h-3.5 w-3.5" />
                   <span>Custom Performance Builds</span>
                 </span>
@@ -235,7 +235,7 @@ export function ProductsHubClient({
                 <div className="pt-2">
                   <Link
                     href="/gaming-pcs"
-                    className="group inline-flex items-center gap-2 rounded-xl bg-[#3B6486] px-6 py-3 text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-[#3B6486]/30 hover:bg-[#2D4F6C] active:scale-95 transition-all"
+                    className="group inline-flex items-center gap-2 rounded-xl bg-[#6D7257] px-6 py-3 text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-[#6D7257]/30 hover:bg-[#565A44] active:scale-95 transition-all"
                   >
                     <span>Explore Gaming PCs</span>
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -281,7 +281,7 @@ export function ProductsHubClient({
               <Link
                 key={brand.name}
                 href={brand.href}
-                className="rounded-xl py-2.5 text-sm sm:text-base font-black tracking-[0.22em] text-neutral-400 hover:text-[#3B6486] hover:bg-[#F8FAFC] transition-colors"
+                className="rounded-xl py-2.5 text-sm sm:text-base font-black tracking-[0.22em] text-neutral-400 hover:text-[#6D7257] hover:bg-[#F3F3F5] transition-colors"
               >
                 {brand.name}
               </Link>
@@ -304,15 +304,15 @@ export function ProductsHubClient({
               <InteractiveCard className="rounded-2xl h-full" maxTilt={4}>
                 <Link
                   href={card.href}
-                  className="group relative flex items-center justify-between gap-4 overflow-hidden rounded-2xl bg-[#1E293B] p-5 text-white shadow-md border border-white/10 hover:border-[#3B6486] transition-all h-full"
+                  className="group relative flex items-center justify-between gap-4 overflow-hidden rounded-2xl bg-[#16181B] p-5 text-white shadow-md border border-white/10 hover:border-[#6D7257] transition-all h-full"
                 >
                   <span aria-hidden="true" className="shine-sweep" />
                   <div className="space-y-1.5 z-10">
-                    <h3 className="text-base sm:text-lg font-extrabold leading-tight group-hover:text-sky-300 transition-colors">
+                    <h3 className="text-base sm:text-lg font-extrabold leading-tight group-hover:text-[#D4D7C5] transition-colors">
                       {card.title}
                     </h3>
                     <p className="text-xs text-neutral-300">{card.subtitle}</p>
-                    <span className="inline-flex items-center gap-1 pt-1 text-[11px] font-bold uppercase tracking-wider text-sky-300">
+                    <span className="inline-flex items-center gap-1 pt-1 text-[11px] font-bold uppercase tracking-wider text-[#D4D7C5]">
                       <span>Explore</span>
                       <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
                     </span>

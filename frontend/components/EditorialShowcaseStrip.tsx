@@ -32,7 +32,7 @@ const EDITORIAL_CARDS = [
 
 export function EditorialShowcaseStrip() {
   return (
-    <section className="py-8 sm:py-12 bg-[#F4F6F9]">
+    <section className="py-8 sm:py-12 bg-[#F3F3F5]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <StaggerGroup
           staggerSec={0.08}
@@ -46,7 +46,7 @@ export function EditorialShowcaseStrip() {
               <InteractiveCard className="rounded-xl" maxTilt={3.5}>
                 <Link
                   href={card.href}
-                  className="group relative block aspect-[4/3.8] sm:aspect-square w-full overflow-hidden rounded-xl bg-[#1E293B] shadow-md hover:shadow-[0_20px_42px_rgba(15,23,42,0.16)] transition-all duration-300"
+                  className="group relative block aspect-[4/3.8] sm:aspect-square w-full overflow-hidden rounded-xl bg-[#16181B] shadow-md hover:shadow-[0_20px_42px_rgba(15,23,42,0.16)] transition-all duration-300"
                 >
                   <Image
                     src={card.image}
@@ -60,17 +60,17 @@ export function EditorialShowcaseStrip() {
                   {/* Subtle Bottom Gradient Overlay */}
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/90 via-[#0F172A]/20 to-transparent"
+                    className="absolute inset-0 bg-gradient-to-t from-[#101214]/90 via-[#101214]/20 to-transparent"
                   />
 
                   {/* Top-Right Hover Arrow */}
-                  <span className="absolute top-3.5 right-3.5 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#1E293B] opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-hover:bg-[#3B6486] group-hover:text-white transition-all duration-300 shadow-sm">
+                  <span className="absolute top-3.5 right-3.5 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#16181B] opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-hover:bg-[#6D7257] group-hover:text-white transition-all duration-300 shadow-sm">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
 
                   {/* Bottom-Left 2-Line Editorial Caption */}
                   <div className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6">
-                    <h3 className="text-base sm:text-xl font-bold leading-snug text-white max-w-[85%] drop-shadow-xs group-hover:text-sky-200 transition-colors">
+                    <h3 className="text-base sm:text-xl font-bold leading-snug text-white max-w-[85%] drop-shadow-xs group-hover:text-[#E4E6DA] transition-colors">
                       {card.title}
                     </h3>
                   </div>

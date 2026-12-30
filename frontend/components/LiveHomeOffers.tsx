@@ -16,12 +16,12 @@ export function LiveHomeOffersBand() {
   }
 
   return (
-    <section className="py-7 sm:py-12 bg-[#1E293B] border-y-4 border-[#3B6486]">
+    <section className="py-7 sm:py-12 bg-[#16181B] border-y-4 border-[#6D7257]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-4 sm:space-y-6">
         <div className="flex items-end justify-between gap-3">
           <RevealOnScroll direction="left">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#3B6486] px-2.5 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-white">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#6D7257] px-2.5 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-white">
                 <Flame className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                 <span>Live Offers</span>
               </span>
@@ -33,7 +33,7 @@ export function LiveHomeOffersBand() {
           <RevealOnScroll direction="right" delayMs={80}>
             <Link
               href="/offers"
-              className="group inline-flex items-center gap-1.5 rounded-xl bg-white/10 border border-white/20 px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-extrabold text-sky-300 hover:bg-[#3B6486] hover:text-white hover:border-[#3B6486] transition-all shrink-0"
+              className="group inline-flex items-center gap-1.5 rounded-xl bg-white/10 border border-white/20 px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-extrabold text-[#D4D7C5] hover:bg-[#6D7257] hover:text-white hover:border-[#6D7257] transition-all shrink-0"
             >
               <span>View All</span>
               <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform group-hover:translate-x-1" />

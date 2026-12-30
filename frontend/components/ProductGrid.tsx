@@ -37,7 +37,7 @@ export function ProductGrid({
         {Array.from({ length: columns === 3 ? 6 : 4 }).map((_, index) => (
           <div
             key={index}
-            className={`flex flex-col overflow-hidden rounded-2xl border border-[#E8E5EF] bg-white animate-pulse ${mobileHorizontal ? "w-[245px] shrink-0 snap-start sm:w-auto" : ""
+            className={`flex flex-col overflow-hidden rounded-2xl border border-[#E4E4E7] bg-white animate-pulse ${mobileHorizontal ? "w-[245px] shrink-0 snap-start sm:w-auto" : ""
               }`}
           >
             <div className="aspect-[4/3] w-full bg-neutral-200" />
@@ -58,11 +58,11 @@ export function ProductGrid({
 
   if (products.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-neutral-300 bg-[#F5F2FA] px-6 py-12 sm:py-16 text-center">
-        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#6429D9]/15 text-[#6429D9] mb-4">
+      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-neutral-300 bg-[#F3F3F5] px-6 py-12 sm:py-16 text-center">
+        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#3F4349]/15 text-[#3F4349] mb-4">
           <SearchX className="h-7 w-7" />
         </div>
-        <h3 className="text-lg font-bold text-[#202044]">
+        <h3 className="text-lg font-bold text-[#1A1D21]">
           No Products Found
         </h3>
         <p className="mt-1.5 max-w-md text-sm text-neutral-600">
@@ -73,7 +73,7 @@ export function ProductGrid({
           <button
             type="button"
             onClick={onResetFilters}
-            className="mt-5 inline-flex items-center justify-center rounded-lg bg-[#202044] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#6429D9] transition-colors cursor-pointer"
+            className="mt-5 inline-flex items-center justify-center rounded-lg bg-[#1A1D21] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#3F4349] transition-colors cursor-pointer"
           >
             Clear Filters
           </button>

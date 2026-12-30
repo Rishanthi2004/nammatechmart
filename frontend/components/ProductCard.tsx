@@ -14,9 +14,9 @@ interface ProductCardProps {
 function getConditionStyles(condition: Product["condition"]) {
   switch (condition) {
     case "New":
-      return "bg-[#1E293B] text-white";
+      return "bg-[#16181B] text-white";
     case "Refurbished":
-      return "bg-[#3B6486] text-white";
+      return "bg-[#6D7257] text-white";
     case "Second-hand":
       return "bg-neutral-700 text-white";
   }
@@ -42,7 +42,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <InteractiveCard className="h-full rounded-2xl" maxTilt={4}>
-      <article className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-neutral-200/90 bg-white p-3.5 sm:p-4 transition-all duration-300 hover:border-[#3B6486]/75 hover:shadow-[0_20px_42px_rgba(30,41,59,0.12)]">
+      <article className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-neutral-200/90 bg-white p-3.5 sm:p-4 transition-all duration-300 hover:border-[#6D7257]/75 hover:shadow-[0_20px_42px_rgba(22, 24, 27,0.12)]">
         <div>
           {/* Top Bar: Minimal Category Eyebrow + Stock Status */}
           <div className="flex items-center justify-between gap-2 pb-2.5">
@@ -64,7 +64,7 @@ export function ProductCard({ product }: ProductCardProps) {
           {/* Centered Studio Product Stage */}
           <Link
             href={`/product/${product.id}`}
-            className="relative aspect-[16/11] sm:aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#F8FAFC] border border-neutral-100 block"
+            className="relative aspect-[16/11] sm:aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#F3F3F5] border border-neutral-100 block"
           >
             <Image
               src={product.images[0]}
@@ -92,14 +92,14 @@ export function ProductCard({ product }: ProductCardProps) {
 
           {/* Product Title */}
           <Link href={`/product/${product.id}`} className="block mt-2">
-            <h3 className="text-sm sm:text-[15px] font-extrabold text-[#1E293B] leading-snug line-clamp-2 group-hover:text-[#3B6486] transition-colors">
+            <h3 className="text-sm sm:text-[15px] font-extrabold text-[#16181B] leading-snug line-clamp-2 group-hover:text-[#6D7257] transition-colors">
               {product.name}
             </h3>
           </Link>
 
           {/* Concise Hardware Specs */}
-          <div className="mt-2.5 flex items-start gap-1.5 rounded-lg bg-[#F8FAFC] px-2.5 py-2 text-[11px] font-medium text-neutral-600 border border-neutral-100">
-            <Cpu className="h-3.5 w-3.5 text-[#3B6486] shrink-0 mt-0.5" />
+          <div className="mt-2.5 flex items-start gap-1.5 rounded-lg bg-[#F3F3F5] px-2.5 py-2 text-[11px] font-medium text-neutral-600 border border-neutral-100">
+            <Cpu className="h-3.5 w-3.5 text-[#6D7257] shrink-0 mt-0.5" />
             <span className="line-clamp-2 leading-snug">
               {product.processor} • {product.ram} • {product.storage}
             </span>
@@ -110,7 +110,7 @@ export function ProductCard({ product }: ProductCardProps) {
         <div className="mt-3.5 pt-3 border-t border-neutral-100 flex items-center justify-between gap-2">
           <Link
             href={`/product/${product.id}`}
-            className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg border border-neutral-200 bg-[#F8FAFC] px-2.5 py-2 text-xs font-bold text-[#1E293B] hover:border-[#1E293B] hover:bg-white active:scale-95 transition-all"
+            className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg border border-neutral-200 bg-[#F3F3F5] px-2.5 py-2 text-xs font-bold text-[#16181B] hover:border-[#16181B] hover:bg-white active:scale-95 transition-all"
           >
             <span>Details</span>
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -126,7 +126,7 @@ export function ProductCard({ product }: ProductCardProps) {
             }
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#3B6486] px-2.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#2D4F6C] active:scale-95 transition-all"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#6D7257] px-2.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#565A44] active:scale-95 transition-all"
           >
             <MessageCircle className="h-3.5 w-3.5 shrink-0" />
             <span>WhatsApp</span>

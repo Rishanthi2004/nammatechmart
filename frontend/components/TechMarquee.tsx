@@ -34,9 +34,9 @@ export function TechMarquee() {
             <Link
               key={`${item.label}-${index}`}
               href={item.href}
-              className="group inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-[#F8FAFC] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#1E293B] hover:border-[#3B6486] hover:bg-[#3B6486] hover:text-white transition-all duration-300 shrink-0"
+              className="group inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-[#F3F3F5] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#16181B] hover:border-[#6D7257] hover:bg-[#6D7257] hover:text-white transition-all duration-300 shrink-0"
             >
-              <Icon className="h-3.5 w-3.5 text-[#3B6486] group-hover:text-white transition-colors" />
+              <Icon className="h-3.5 w-3.5 text-[#6D7257] group-hover:text-white transition-colors" />
               <span>{item.label}</span>
             </Link>
           );

@@ -16,15 +16,15 @@ export function BestValueProducts() {
   }, [products]);
 
   return (
-    <section className="py-8 sm:py-14 bg-[#F8FAFC] border-y border-neutral-200/70">
+    <section className="py-8 sm:py-14 bg-[#F3F3F5] border-y border-neutral-200/70">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between gap-3 mb-5 sm:mb-9">
           <RevealOnScroll direction="left">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#3B6486]">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#6D7257]">
                 Smart Picks
               </span>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E293B]">
+              <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#16181B]">
                 Best Value Products
               </h2>
             </div>
@@ -32,7 +32,7 @@ export function BestValueProducts() {
           <RevealOnScroll direction="right" delayMs={80}>
             <Link
               href="/products"
-              className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#1E293B] hover:text-[#3B6486] transition-colors self-start sm:self-auto"
+              className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#16181B] hover:text-[#6D7257] transition-colors self-start sm:self-auto"
             >
               <span>Compare All</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

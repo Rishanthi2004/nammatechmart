@@ -47,21 +47,21 @@ export default function AdminPricesPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <span className="text-xs font-extrabold uppercase tracking-widest text-[#3478C8]">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#6D7257]">
             Internal Only
           </span>
-          <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#24364B]">
+          <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#16181B]">
             Price Management
           </h1>
         </div>
         <div className="inline-flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-900">
-          <ShieldCheck className="h-4 w-4 text-[#3478C8]" />
+          <ShieldCheck className="h-4 w-4 text-[#6D7257]" />
           <span>Strictly Internal — Never Displayed on Public Website</span>
         </div>
       </div>
 
       {/* Search */}
-      <div className="rounded-2xl border border-[#D9E1EA] bg-white p-4 shadow-xs">
+      <div className="rounded-2xl border border-[#E4E4E7] bg-white p-4 shadow-xs">
         <div className="relative max-w-md">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
           <input
@@ -69,17 +69,17 @@ export default function AdminPricesPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search products by name or SKU..."
-            className="w-full h-10 rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] pl-10 pr-3 text-sm text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
+            className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F3F3F5] pl-10 pr-3 text-sm text-[#16181B] focus:border-[#6D7257] focus:bg-white focus:outline-none"
           />
         </div>
       </div>
 
       {/* Internal Pricing Table */}
-      <div className="rounded-2xl border border-[#D9E1EA] bg-white shadow-xs overflow-hidden">
+      <div className="rounded-2xl border border-[#E4E4E7] bg-white shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#D9E1EA] bg-[#F5F7FA] text-[11px] font-extrabold uppercase tracking-wider text-neutral-500">
+              <tr className="border-b border-[#E4E4E7] bg-[#F3F3F5] text-[11px] font-extrabold uppercase tracking-wider text-neutral-500">
                 <th className="py-3.5 px-4">Product Name</th>
                 <th className="py-3.5 px-4">Purchase Price</th>
                 <th className="py-3.5 px-4">Selling Price</th>
@@ -98,10 +98,10 @@ export default function AdminPricesPage() {
                 return (
                   <tr
                     key={p.id}
-                    className="hover:bg-[#F5F7FA]/70 transition-colors"
+                    className="hover:bg-[#F3F3F5]/70 transition-colors"
                   >
                     <td className="py-3.5 px-4">
-                      <p className="font-bold text-[#24364B]">{p.name}</p>
+                      <p className="font-bold text-[#16181B]">{p.name}</p>
                       <p className="font-mono text-[11px] text-neutral-400">
                         {p.sku}
                       </p>
@@ -109,10 +109,10 @@ export default function AdminPricesPage() {
                     <td className="py-3.5 px-4 font-semibold text-neutral-600 whitespace-nowrap">
                       ₹{p.purchasePrice.toLocaleString("en-IN")}
                     </td>
-                    <td className="py-3.5 px-4 font-bold text-[#24364B] whitespace-nowrap">
+                    <td className="py-3.5 px-4 font-bold text-[#16181B] whitespace-nowrap">
                       ₹{p.sellingPrice.toLocaleString("en-IN")}
                     </td>
-                    <td className="py-3.5 px-4 font-extrabold text-[#3478C8] whitespace-nowrap">
+                    <td className="py-3.5 px-4 font-extrabold text-[#6D7257] whitespace-nowrap">
                       ₹{p.offerPrice.toLocaleString("en-IN")}
                     </td>
                     <td className="py-3.5 px-4 whitespace-nowrap">
@@ -131,7 +131,7 @@ export default function AdminPricesPage() {
                         type="button"
                         onClick={() => openEdit(p)}
                         aria-label={`Edit prices for ${p.name}`}
-                        className="inline-flex items-center gap-1 rounded-lg border border-[#D9E1EA] bg-white px-3 py-1.5 text-xs font-bold text-[#24364B] hover:border-[#3478C8] hover:text-[#3478C8] cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#E4E4E7] bg-white px-3 py-1.5 text-xs font-bold text-[#16181B] hover:border-[#6D7257] hover:text-[#6D7257] cursor-pointer"
                       >
                         <Edit3 className="h-3.5 w-3.5" />
                         <span>Update</span>
@@ -158,11 +158,11 @@ export default function AdminPricesPage() {
           />
           <form
             onSubmit={handleSave}
-            className="relative z-10 w-full max-w-md rounded-2xl border border-[#D9E1EA] bg-white p-6 shadow-2xl space-y-4 animate-card-pop"
+            className="relative z-10 w-full max-w-md rounded-2xl border border-[#E4E4E7] bg-white p-6 shadow-2xl space-y-4 animate-card-pop"
           >
             <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
               <div>
-                <h2 className="text-base font-extrabold text-[#24364B]">
+                <h2 className="text-base font-extrabold text-[#16181B]">
                   Update Internal Pricing
                 </h2>
                 <p className="text-xs text-neutral-500 mt-0.5">
@@ -172,7 +172,7 @@ export default function AdminPricesPage() {
               <button
                 type="button"
                 onClick={() => setEditing(null)}
-                className="rounded-lg p-1 text-neutral-400 hover:text-[#24364B] cursor-pointer"
+                className="rounded-lg p-1 text-neutral-400 hover:text-[#16181B] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -188,7 +188,7 @@ export default function AdminPricesPage() {
                 required
                 value={purchasePrice}
                 onChange={(e) => setPurchasePrice(e.target.value)}
-                className="w-full h-10 rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] px-3.5 text-sm font-bold text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F3F3F5] px-3.5 text-sm font-bold text-[#16181B] focus:border-[#6D7257] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -202,7 +202,7 @@ export default function AdminPricesPage() {
                 required
                 value={sellingPrice}
                 onChange={(e) => setSellingPrice(e.target.value)}
-                className="w-full h-10 rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] px-3.5 text-sm font-bold text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F3F3F5] px-3.5 text-sm font-bold text-[#16181B] focus:border-[#6D7257] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -216,7 +216,7 @@ export default function AdminPricesPage() {
                 required
                 value={offerPrice}
                 onChange={(e) => setOfferPrice(e.target.value)}
-                className="w-full h-10 rounded-xl border border-[#D9E1EA] bg-[#F5F7FA] px-3.5 text-sm font-bold text-[#24364B] focus:border-[#3478C8] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F3F3F5] px-3.5 text-sm font-bold text-[#16181B] focus:border-[#6D7257] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -224,13 +224,13 @@ export default function AdminPricesPage() {
               <button
                 type="button"
                 onClick={() => setEditing(null)}
-                className="rounded-xl border border-[#D9E1EA] px-4 py-2 text-xs font-bold text-[#24364B] cursor-pointer"
+                className="rounded-xl border border-[#E4E4E7] px-4 py-2 text-xs font-bold text-[#16181B] cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-xl bg-[#3478C8] px-5 py-2 text-xs font-bold text-white hover:bg-[#2862A8] cursor-pointer"
+                className="rounded-xl bg-[#6D7257] px-5 py-2 text-xs font-bold text-white hover:bg-[#565A44] cursor-pointer"
               >
                 Save Pricing
               </button>

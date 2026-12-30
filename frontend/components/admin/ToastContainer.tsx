@@ -22,22 +22,22 @@ export function ToastContainer() {
             : Info;
         const accentClass =
           toast.type === "success"
-            ? "border-emerald-500 bg-white text-[#24364B]"
+            ? "border-emerald-500 bg-white text-[#16181B]"
             : toast.type === "error"
-            ? "border-red-500 bg-white text-[#24364B]"
-            : "border-[#3478C8] bg-white text-[#24364B]";
+            ? "border-red-500 bg-white text-[#16181B]"
+            : "border-[#6D7257] bg-white text-[#16181B]";
         const iconColor =
           toast.type === "success"
             ? "text-emerald-600"
             : toast.type === "error"
             ? "text-red-600"
-            : "text-[#3478C8]";
+            : "text-[#6D7257]";
 
         return (
           <div
             key={toast.id}
             role="status"
-            className={`pointer-events-auto flex items-start gap-3 rounded-xl border-l-4 p-3.5 shadow-xl border border-[#D9E1EA] animate-card-pop ${accentClass}`}
+            className={`pointer-events-auto flex items-start gap-3 rounded-xl border-l-4 p-3.5 shadow-xl border border-[#E4E4E7] animate-card-pop ${accentClass}`}
           >
             <Icon className={`h-5 w-5 shrink-0 mt-0.5 ${iconColor}`} />
             <p className="flex-1 text-xs sm:text-sm font-semibold">
@@ -47,7 +47,7 @@ export function ToastContainer() {
               type="button"
               onClick={() => dismissToast(toast.id)}
               aria-label="Dismiss notification"
-              className="rounded p-0.5 text-neutral-400 hover:text-[#24364B] transition-colors cursor-pointer"
+              className="rounded p-0.5 text-neutral-400 hover:text-[#16181B] transition-colors cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>

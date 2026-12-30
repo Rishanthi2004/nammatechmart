@@ -75,7 +75,7 @@ export function Footer() {
   } = useStorefront();
 
   return (
-    <footer className="bg-[#1E293B] text-neutral-300 border-t border-white/10">
+    <footer className="bg-[#16181B] text-neutral-300 border-t border-white/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-9 sm:py-14">
         <div className="grid grid-cols-2 gap-7 sm:gap-10 lg:grid-cols-4">
           {/* Brand Column */}
@@ -103,7 +103,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 text-neutral-300 hover:bg-[#3B6486] hover:text-white transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 text-neutral-300 hover:bg-[#6D7257] hover:text-white transition-colors"
               >
                 <SocialIcon name="instagram" />
               </a>
@@ -112,7 +112,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 text-neutral-300 hover:bg-[#3B6486] hover:text-white transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 text-neutral-300 hover:bg-[#6D7257] hover:text-white transition-colors"
               >
                 <SocialIcon name="facebook" />
               </a>
@@ -121,7 +121,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="YouTube"
-                className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 text-neutral-300 hover:bg-[#3B6486] hover:text-white transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 text-neutral-300 hover:bg-[#6D7257] hover:text-white transition-colors"
               >
                 <SocialIcon name="youtube" />
               </a>
@@ -130,7 +130,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 text-neutral-300 hover:bg-[#3B6486] hover:text-white transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 text-neutral-300 hover:bg-[#6D7257] hover:text-white transition-colors"
               >
                 <SocialIcon name="linkedin" />
               </a>
@@ -147,7 +147,7 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-neutral-400 hover:text-[#3B6486] transition-colors"
+                    className="text-neutral-400 hover:text-[#6D7257] transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -166,7 +166,7 @@ export function Footer() {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="text-neutral-400 hover:text-[#3B6486] transition-colors"
+                    className="text-neutral-400 hover:text-[#6D7257] transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -192,9 +192,9 @@ export function Footer() {
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-2.5 hover:text-[#3B6486] transition-colors"
+                  className="flex items-start gap-2.5 hover:text-[#6D7257] transition-colors"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#3B6486] shrink-0 mt-0.5" />
+                  <MessageCircle className="h-4 w-4 text-[#6D7257] shrink-0 mt-0.5" />
                   <span>
                     <strong className="block text-white font-medium">
                       WhatsApp Enquiry
@@ -206,18 +206,18 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${contactSettings.email}`}
-                  className="flex items-start gap-2.5 hover:text-[#3B6486] transition-colors"
+                  className="flex items-start gap-2.5 hover:text-[#6D7257] transition-colors"
                 >
-                  <Mail className="h-4 w-4 text-[#3B6486] shrink-0 mt-0.5" />
+                  <Mail className="h-4 w-4 text-[#6D7257] shrink-0 mt-0.5" />
                   <span>{contactSettings.email}</span>
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 text-[#3B6486] shrink-0 mt-0.5" />
+                <MapPin className="h-4 w-4 text-[#6D7257] shrink-0 mt-0.5" />
                 <span>{contactSettings.address}</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Clock className="h-4 w-4 text-[#3B6486] shrink-0 mt-0.5" />
+                <Clock className="h-4 w-4 text-[#6D7257] shrink-0 mt-0.5" />
                 <span>{contactSettings.workingHours}</span>
               </li>
             </ul>
@@ -232,19 +232,19 @@ export function Footer() {
           <div className="flex flex-wrap items-center justify-center gap-5">
             <Link
               href="/privacy-policy"
-              className="hover:text-[#3B6486] transition-colors"
+              className="hover:text-[#6D7257] transition-colors"
             >
               Privacy Policy
             </Link>
             <Link
               href="/terms-and-conditions"
-              className="hover:text-[#3B6486] transition-colors"
+              className="hover:text-[#6D7257] transition-colors"
             >
               Terms &amp; Conditions
             </Link>
             <Link
               href="/warranty-policy"
-              className="hover:text-[#3B6486] transition-colors"
+              className="hover:text-[#6D7257] transition-colors"
             >
               Return / Warranty Policy
             </Link>

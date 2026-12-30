@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function OffersPage() {
   return (
-    <div className="bg-[#F8FAFC] min-h-screen">
+    <div className="bg-[#F3F3F5] min-h-screen">
       {/* Page Title & Breadcrumb */}
       <div className="bg-white border-b border-neutral-200/80">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
@@ -21,20 +21,20 @@ export default function OffersPage() {
             aria-label="Breadcrumb"
             className="flex items-center gap-1.5 text-xs font-medium text-neutral-500 mb-3"
           >
-            <Link href="/" className="hover:text-[#3B6486] transition-colors">
+            <Link href="/" className="hover:text-[#6D7257] transition-colors">
               Home
             </Link>
             <ChevronRight className="h-3.5 w-3.5 text-neutral-400" />
-            <span className="text-[#1E293B] font-semibold">Offers</span>
+            <span className="text-[#16181B] font-semibold">Offers</span>
           </nav>
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#3B6486] mb-1.5">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#6D7257] mb-1.5">
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>NAMMA TECH MART Exclusives</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#1E293B]">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#16181B]">
                 Current Offers &amp; Tech Campaigns
               </h1>
               <p className="mt-2 max-w-2xl text-sm sm:text-base text-neutral-600">
@@ -45,7 +45,7 @@ export default function OffersPage() {
             </div>
             <Link
               href="/products"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1E293B] hover:text-[#3B6486] transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#16181B] hover:text-[#6D7257] transition-colors shrink-0"
             >
               <span>Browse Full Catalogue</span>
               <ArrowRight className="h-4 w-4" />

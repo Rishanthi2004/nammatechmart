@@ -61,10 +61,10 @@ export function CategorySection() {
         <div className="flex items-end justify-between gap-4 mb-5 sm:mb-7">
           <RevealOnScroll direction="left">
             <div>
-              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#3B6486]">
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#6D7257]">
                 Hardware Categories
               </span>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-black tracking-tight text-[#1E293B]">
+              <h2 className="mt-1 text-2xl sm:text-3xl font-black tracking-tight text-[#16181B]">
                 Find Your Setup
               </h2>
             </div>
@@ -73,7 +73,7 @@ export function CategorySection() {
           <RevealOnScroll direction="right" delayMs={70}>
             <Link
               href="/products"
-              className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1E293B] hover:text-[#3B6486] transition-colors"
+              className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#16181B] hover:text-[#6D7257] transition-colors"
             >
               <span>All Products</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -91,20 +91,20 @@ export function CategorySection() {
             <InteractiveCard className="h-full rounded-3xl" maxTilt={4}>
               <Link
                 href={primaryTile.href}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-[#3B6486] via-[#2D4F6C] to-[#1E3A8A] p-5 sm:p-6 text-white min-h-[260px] sm:min-h-[360px] lg:min-h-[400px] shadow-[0_18px_40px_rgba(45,79,108,0.22)] transition-all duration-300 hover:shadow-[0_24px_48px_rgba(45,79,108,0.3)]"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-[#1F2227] via-[#16181B] to-[#0D0E10] p-5 sm:p-6 text-white min-h-[260px] sm:min-h-[360px] lg:min-h-[400px] shadow-[0_18px_40px_rgba(16,18,20,0.22)] transition-all duration-300 hover:shadow-[0_24px_48px_rgba(16,18,20,0.3)]"
               >
                 <span aria-hidden="true" className="shine-sweep" />
 
                 <div className="relative z-10 flex items-center justify-between gap-2">
                   <div>
-                    <span className="block text-[10px] font-bold uppercase tracking-widest text-sky-200">
+                    <span className="block text-[10px] font-bold uppercase tracking-widest text-[#E4E6DA]">
                       Featured
                     </span>
                     <h3 className="text-lg sm:text-xl font-extrabold tracking-tight text-white">
                       {primaryTile.name}
                     </h3>
                   </div>
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#1E293B] shadow-md transition-transform duration-300 group-hover:scale-110">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#16181B] shadow-md transition-transform duration-300 group-hover:scale-110">
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </div>
@@ -127,20 +127,20 @@ export function CategorySection() {
             <InteractiveCard className="h-full rounded-3xl" maxTilt={4}>
               <Link
                 href={secondaryTile.href}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-neutral-200/80 bg-[#F4F6F9] p-5 sm:p-6 text-[#1E293B] min-h-[260px] sm:min-h-[360px] lg:min-h-[400px] transition-all duration-300 hover:bg-white hover:border-[#3B6486]/60 hover:shadow-[0_18px_40px_rgba(30,41,59,0.1)]"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-neutral-200/80 bg-[#F3F3F5] p-5 sm:p-6 text-[#16181B] min-h-[260px] sm:min-h-[360px] lg:min-h-[400px] transition-all duration-300 hover:bg-white hover:border-[#6D7257]/60 hover:shadow-[0_18px_40px_rgba(22, 24, 27,0.1)]"
               >
                 <span aria-hidden="true" className="shine-sweep" />
 
                 <div className="relative z-10 flex items-center justify-between gap-2">
                   <div>
-                    <span className="block text-[10px] font-bold uppercase tracking-widest text-[#3B6486]">
+                    <span className="block text-[10px] font-bold uppercase tracking-widest text-[#6D7257]">
                       Custom Rigs
                     </span>
-                    <h3 className="text-lg sm:text-xl font-extrabold tracking-tight text-[#1E293B] group-hover:text-[#3B6486] transition-colors">
+                    <h3 className="text-lg sm:text-xl font-extrabold tracking-tight text-[#16181B] group-hover:text-[#6D7257] transition-colors">
                       {secondaryTile.name}
                     </h3>
                   </div>
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#1E293B] border border-neutral-200 shadow-xs transition-all duration-300 group-hover:bg-[#3B6486] group-hover:text-white group-hover:border-[#3B6486]">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#16181B] border border-neutral-200 shadow-xs transition-all duration-300 group-hover:bg-[#6D7257] group-hover:text-white group-hover:border-[#6D7257]">
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </div>
@@ -169,15 +169,15 @@ export function CategorySection() {
                 <InteractiveCard className="h-full rounded-3xl" maxTilt={4}>
                   <Link
                     href={tile.href}
-                    className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-neutral-200/80 bg-[#F4F6F9] p-4 sm:p-5 text-[#1E293B] h-full min-h-[170px] sm:min-h-[188px] transition-all duration-300 hover:bg-white hover:border-[#3B6486]/60 hover:shadow-[0_16px_34px_rgba(30,41,59,0.09)]"
+                    className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-neutral-200/80 bg-[#F3F3F5] p-4 sm:p-5 text-[#16181B] h-full min-h-[170px] sm:min-h-[188px] transition-all duration-300 hover:bg-white hover:border-[#6D7257]/60 hover:shadow-[0_16px_34px_rgba(22, 24, 27,0.09)]"
                   >
                     <span aria-hidden="true" className="shine-sweep" />
 
                     <div className="relative z-10 flex items-center justify-between gap-2">
-                      <h3 className="text-sm sm:text-base font-extrabold tracking-tight text-[#1E293B] group-hover:text-[#3B6486] transition-colors truncate">
+                      <h3 className="text-sm sm:text-base font-extrabold tracking-tight text-[#16181B] group-hover:text-[#6D7257] transition-colors truncate">
                         {tile.name}
                       </h3>
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#1E293B] border border-neutral-200 shadow-xs transition-all duration-300 group-hover:bg-[#3B6486] group-hover:text-white group-hover:border-[#3B6486]">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#16181B] border border-neutral-200 shadow-xs transition-all duration-300 group-hover:bg-[#6D7257] group-hover:text-white group-hover:border-[#6D7257]">
                         <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                       </span>
                     </div>
@@ -206,7 +206,7 @@ export function CategorySection() {
                 <Link
                   key={cat.id}
                   href={cat.href}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-[#F8FAFC] px-3.5 py-1.5 text-xs font-bold text-[#1E293B] hover:border-[#3B6486] hover:bg-[#3B6486] hover:text-white transition-all"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-[#F3F3F5] px-3.5 py-1.5 text-xs font-bold text-[#16181B] hover:border-[#6D7257] hover:bg-[#6D7257] hover:text-white transition-all"
                 >
                   <span>{cat.name}</span>
                   <ArrowRight className="h-3 w-3 opacity-70" />

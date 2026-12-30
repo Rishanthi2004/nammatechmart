@@ -17,30 +17,30 @@ function getThemeOverlay(theme: StripOffer["colorTheme"]) {
     case "blue":
       return {
         gradient:
-          "from-[#0f2b6b]/95 via-[#2D4F6C]/88 to-[#0d9488]/90",
-        accentText: "text-sky-300",
-        badgeBg: "bg-white text-[#2D4F6C]",
+          "from-[#1F2227]/95 via-[#565A44]/88 to-[#6D7257]/90",
+        accentText: "text-[#D4D7C5]",
+        badgeBg: "bg-white text-[#565A44]",
         ctaBtn:
-          "bg-sky-300 text-[#0F172A] hover:bg-white hover:text-[#2D4F6C]",
+          "bg-[#D4D7C5] text-[#101214] hover:bg-white hover:text-[#565A44]",
       };
     case "purple":
       return {
         gradient:
-          "from-[#4c1d95]/95 via-[#7e22ce]/88 to-[#c2410c]/90",
+          "from-[#1F2227]/95 via-[#353941]/88 to-[#565A44]/90",
         accentText: "text-amber-300",
-        badgeBg: "bg-white text-[#6b21a8]",
+        badgeBg: "bg-white text-[#272A2E]",
         ctaBtn:
-          "bg-amber-300 text-[#1E293B] hover:bg-white hover:text-[#6b21a8]",
+          "bg-amber-300 text-[#16181B] hover:bg-white hover:text-[#272A2E]",
       };
     case "amber":
     default:
       return {
         gradient:
-          "from-[#243B53]/95 via-[#3B6486]/90 to-[#1E293B]/95",
-        accentText: "text-[#BFDBFE]",
-        badgeBg: "bg-white text-[#2D4F6C]",
+          "from-[#272A2E]/95 via-[#6D7257]/90 to-[#16181B]/95",
+        accentText: "text-[#D4D7C5]",
+        badgeBg: "bg-white text-[#565A44]",
         ctaBtn:
-          "bg-white text-[#1E293B] hover:bg-[#1E293B] hover:text-white",
+          "bg-white text-[#16181B] hover:bg-[#16181B] hover:text-white",
       };
   }
 }
@@ -90,7 +90,7 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
       onFocusCapture={() => setIsPaused(true)}
       onBlurCapture={() => setIsPaused(false)}
     >
-      <div className="relative overflow-hidden rounded-2xl border-2 border-[#3B6486]/70 shadow-[0_14px_32px_rgba(59,100,134,0.2)]">
+      <div className="relative overflow-hidden rounded-2xl border-2 border-[#6D7257]/70 shadow-[0_14px_32px_rgba(109, 114, 87,0.2)]">
         {/* Full-Bleed Background Image */}
         <Image
           src={current.bgImage}
@@ -117,7 +117,7 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
             type="button"
             onClick={handlePrev}
             aria-label="Previous partner offer"
-            className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white hover:text-[#1E293B] active:scale-95 transition-all shrink-0 cursor-pointer"
+            className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white hover:text-[#16181B] active:scale-95 transition-all shrink-0 cursor-pointer"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -200,7 +200,7 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
             type="button"
             onClick={handleNext}
             aria-label="Next partner offer"
-            className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white hover:text-[#1E293B] active:scale-95 transition-all shrink-0 cursor-pointer"
+            className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white hover:text-[#16181B] active:scale-95 transition-all shrink-0 cursor-pointer"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
@@ -219,7 +219,7 @@ export function OfferStripCarousel({ offers }: OfferStripCarouselProps) {
               aria-label={`View offer ${idx + 1}: ${offer.tag}`}
               className={`h-2.5 rounded-full transition-all cursor-pointer ${
                 isCurrent
-                  ? "w-7 bg-[#3B6486]"
+                  ? "w-7 bg-[#6D7257]"
                   : "w-2.5 bg-neutral-300 hover:bg-neutral-400"
               }`}
             />

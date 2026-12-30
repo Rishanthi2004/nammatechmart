@@ -58,18 +58,14 @@ export function HeroSection() {
   const currentTheme = HERO_THEMES[themeIndex];
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-white via-[#F8FAFC] to-[#EFF6FF] border-b border-neutral-200/80">
+    <section className="relative overflow-hidden bg-gradient-to-br from-[#FFFFFF] via-[#F8F8F9] to-[#F3F3F5] border-b border-[#E4E4E7]">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[#F5820D]/12 blur-3xl"
+        className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[#6D7257]/12 blur-3xl animate-aurora"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 left-12 h-64 w-64 rounded-full bg-[#FFF0DB] blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 left-12 h-72 w-72 rounded-full bg-[#C87955]/10 blur-3xl"
+        className="pointer-events-none absolute -bottom-24 left-12 h-64 w-64 rounded-full bg-[#E4E4E7]/60 blur-3xl animate-float-gentle"
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-12 lg:py-14">
@@ -88,13 +84,13 @@ export function HeroSection() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.3, ease: SMOOTH_EASE }}
-                className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.2em] text-[#3B6486]"
+                className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.2em] text-[#6D7257]"
               >
                 {currentTheme.eyebrow}
               </motion.p>
             </AnimatePresence>
 
-            <h1 className="text-[28px] sm:text-4xl lg:text-[50px] font-extrabold leading-[1.12] tracking-tight text-[#1E242B]">
+            <h1 className="text-[28px] sm:text-4xl lg:text-[50px] font-extrabold leading-[1.12] tracking-tight text-[#16181B]">
               {STATIC_WORDS.map((word, idx) => (
                 <motion.span
                   key={word}
@@ -122,7 +118,7 @@ export function HeroSection() {
                   {currentTheme.word}
                   <span
                     aria-hidden="true"
-                    className="absolute left-0 right-0 -bottom-1 h-1 rounded-full bg-gradient-to-r from-[#3B6486] to-sky-400 opacity-60"
+                    className="absolute left-0 right-0 -bottom-1 h-1 rounded-full bg-gradient-to-r from-[#6D7257] to-[#8C9273] opacity-60"
                   />
                 </motion.span>
               </AnimatePresence>
@@ -151,8 +147,8 @@ export function HeroSection() {
                   onClick={() => setThemeIndex(idx)}
                   aria-label={`Highlight ${item.word}`}
                   className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${idx === themeIndex
-                    ? "w-7 bg-[#F5820D]"
-                    : "w-2 bg-neutral-300 hover:bg-[#F5820D]/60"
+                    ? "w-7 bg-[#6D7257]"
+                    : "w-2 bg-neutral-300 hover:bg-[#6D7257]/60"
                     }`}
                 />
               ))}
@@ -162,7 +158,7 @@ export function HeroSection() {
             <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-0.5">
               <Link
                 href="/products"
-                className="group inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl bg-[#F5820D] px-4 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-[#F5820D]/25 hover:bg-[#D96E05] hover:-translate-y-0.5 transition-all"
+                className="group inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl bg-[#6D7257] px-4 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-[#6D7257]/25 hover:bg-[#565A44] hover:-translate-y-0.5 transition-all"
               >
                 <span>View Products</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -177,9 +173,9 @@ export function HeroSection() {
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl border border-[#E5E7EB] bg-white px-3.5 sm:px-6 py-2.5 sm:py-3.5 text-xs sm:text-sm font-bold text-[#1E242B] shadow-xs hover:border-[#F5820D] hover:text-[#D96E05] hover:bg-[#FFF6EB] transition-all"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl border border-[#E4E4E7] bg-white px-3.5 sm:px-6 py-2.5 sm:py-3.5 text-xs sm:text-sm font-bold text-[#16181B] shadow-xs hover:border-[#6D7257] hover:text-[#565A44] hover:bg-[#FFF6EB] transition-all"
               >
-                <MessageCircle className="h-4 w-4 text-[#F5820D] shrink-0" />
+                <MessageCircle className="h-4 w-4 text-[#6D7257] shrink-0" />
                 <span>Contact Us</span>
               </a>
             </div>
@@ -188,30 +184,30 @@ export function HeroSection() {
             <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1 pt-0.5">
               <Link
                 href="/laptops"
-                className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-semibold text-[#1E242B] hover:border-[#F5820D] hover:text-[#D96E05] transition-all"
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-[#E4E4E7] bg-white px-3 py-1.5 text-xs font-semibold text-[#16181B] hover:border-[#6D7257] hover:text-[#565A44] transition-all"
               >
-                <Laptop className="h-3.5 w-3.5 text-[#F5820D]" />
+                <Laptop className="h-3.5 w-3.5 text-[#6D7257]" />
                 <span>Laptops</span>
               </Link>
               <Link
                 href="/desktops"
-                className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-semibold text-[#1E242B] hover:border-[#F5820D] hover:text-[#D96E05] transition-all"
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-[#E4E4E7] bg-white px-3 py-1.5 text-xs font-semibold text-[#16181B] hover:border-[#6D7257] hover:text-[#565A44] transition-all"
               >
-                <Cpu className="h-3.5 w-3.5 text-[#F5820D]" />
+                <Cpu className="h-3.5 w-3.5 text-[#6D7257]" />
                 <span>Desktops</span>
               </Link>
               <Link
                 href="/gaming-pcs"
-                className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-semibold text-[#1E242B] hover:border-[#F5820D] hover:text-[#D96E05] transition-all"
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-[#E4E4E7] bg-white px-3 py-1.5 text-xs font-semibold text-[#16181B] hover:border-[#6D7257] hover:text-[#565A44] transition-all"
               >
-                <Gamepad2 className="h-3.5 w-3.5 text-[#F5820D]" />
+                <Gamepad2 className="h-3.5 w-3.5 text-[#6D7257]" />
                 <span>Gaming PCs</span>
               </Link>
               <Link
                 href="/products?category=Monitors"
-                className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-semibold text-[#1E242B] hover:border-[#F5820D] hover:text-[#D96E05] transition-all"
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-[#E4E4E7] bg-white px-3 py-1.5 text-xs font-semibold text-[#16181B] hover:border-[#6D7257] hover:text-[#565A44] transition-all"
               >
-                <Monitor className="h-3.5 w-3.5 text-[#F5820D]" />
+                <Monitor className="h-3.5 w-3.5 text-[#6D7257]" />
                 <span>Monitors</span>
               </Link>
             </div>
@@ -229,9 +225,9 @@ export function HeroSection() {
               <InteractiveCard className="col-span-6 sm:col-span-7 rounded-2xl">
                 <Link
                   href="/laptops"
-                  className="group relative block h-full min-h-[150px] sm:min-h-[260px] overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-md hover:border-[#F5820D]/80 transition-all"
+                  className="group relative block h-full min-h-[150px] sm:min-h-[260px] overflow-hidden rounded-2xl border border-[#E4E4E7] bg-white shadow-md hover:border-[#6D7257]/80 transition-all"
                 >
-                  <div className="relative h-full min-h-[150px] sm:min-h-[260px] w-full bg-[#F9FAFB]">
+                  <div className="relative h-full min-h-[150px] sm:min-h-[260px] w-full bg-[#F3F3F5]">
                     <Image
                       src="/images/prod-asus-laptop.jpg"
                       alt="New and certified refurbished laptops"
@@ -241,13 +237,13 @@ export function HeroSection() {
                       className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
                     />
                     <span aria-hidden="true" className="shine-sweep" />
-                    <div className="absolute inset-x-0 bottom-0 bg-white/95 backdrop-blur-md border-t border-[#E5E7EB] p-2.5 sm:p-4 text-[#1E242B]">
-                      <span className="inline-block rounded bg-[#FFF4E6] px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#D96E05]">
+                    <div className="absolute inset-x-0 bottom-0 bg-white/95 backdrop-blur-md border-t border-[#E4E4E7] p-2.5 sm:p-4 text-[#16181B]">
+                      <span className="inline-block rounded bg-[#F2F3EE] px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#565A44]">
                         Laptops
                       </span>
                       <p className="mt-1 text-xs sm:text-sm font-bold flex items-center justify-between">
                         <span className="truncate">New &amp; Refurbished</span>
-                        <ArrowRight className="hidden sm:block h-4 w-4 text-[#F5820D] transition-transform group-hover:translate-x-1" />
+                        <ArrowRight className="hidden sm:block h-4 w-4 text-[#6D7257] transition-transform group-hover:translate-x-1" />
                       </p>
                     </div>
                   </div>
@@ -258,9 +254,9 @@ export function HeroSection() {
                 <InteractiveCard className="rounded-2xl">
                   <Link
                     href="/gaming-pcs"
-                    className="group relative block overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-md hover:border-[#F5820D]/80 transition-all"
+                    className="group relative block overflow-hidden rounded-2xl border border-[#E4E4E7] bg-white shadow-md hover:border-[#6D7257]/80 transition-all"
                   >
-                    <div className="relative aspect-[16/9] sm:aspect-[4/3] w-full bg-[#F9FAFB]">
+                    <div className="relative aspect-[16/9] sm:aspect-[4/3] w-full bg-[#F3F3F5]">
                       <Image
                         src="/images/prod-gaming-pc.jpg"
                         alt="Custom RTX Gaming PCs"
@@ -269,8 +265,8 @@ export function HeroSection() {
                         className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
                       />
                       <span aria-hidden="true" className="shine-sweep" />
-                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1E293B]/95 via-[#1E293B]/55 to-transparent p-2 sm:p-3 text-white">
-                        <span className="hidden sm:inline text-[10px] font-bold uppercase tracking-wider text-sky-300">
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#16181B]/95 via-[#16181B]/55 to-transparent p-2 sm:p-3 text-white">
+                        <span className="hidden sm:inline text-[10px] font-bold uppercase tracking-wider text-[#D4D7C5]">
                           Custom Rigs
                         </span>
                         <p className="text-xs sm:text-sm font-bold">
@@ -284,9 +280,9 @@ export function HeroSection() {
                 <InteractiveCard className="rounded-2xl">
                   <Link
                     href="/products?category=Monitors"
-                    className="group relative block overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-md hover:border-[#F5820D]/80 transition-all"
+                    className="group relative block overflow-hidden rounded-2xl border border-[#E4E4E7] bg-white shadow-md hover:border-[#6D7257]/80 transition-all"
                   >
-                    <div className="relative aspect-[16/9] sm:aspect-[4/3] w-full bg-[#F9FAFB]">
+                    <div className="relative aspect-[16/9] sm:aspect-[4/3] w-full bg-[#F3F3F5]">
                       <Image
                         src="/images/prod-monitor.jpg"
                         alt="QHD Monitors and Accessories"
@@ -295,8 +291,8 @@ export function HeroSection() {
                         className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
                       />
                       <span aria-hidden="true" className="shine-sweep" />
-                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1E293B]/95 via-[#1E293B]/55 to-transparent p-2 sm:p-3 text-white">
-                        <span className="hidden sm:inline text-[10px] font-bold uppercase tracking-wider text-sky-300">
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#16181B]/95 via-[#16181B]/55 to-transparent p-2 sm:p-3 text-white">
+                        <span className="hidden sm:inline text-[10px] font-bold uppercase tracking-wider text-[#D4D7C5]">
                           Displays
                         </span>
                         <p className="text-xs sm:text-sm font-bold">
