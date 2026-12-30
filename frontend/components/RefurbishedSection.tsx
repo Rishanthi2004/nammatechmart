@@ -83,15 +83,19 @@ export function RefurbishedSection() {
   return (
     <section className="py-8 sm:py-14 bg-[#F4F5F7] overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Two Separate Panels (White Left + Black Right) Coming From Opposite Sides & Attaching Seamlessly */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch gap-0 rounded-3xl overflow-hidden border border-neutral-200/90 shadow-[0_24px_60px_rgba(20,22,25,0.12)]">
-          {/* LEFT PANEL: White Space Sliding In From Left */}
+        {/* Two Interlocking Diagonal Panels (White Left + Black Right) Coming From Opposite Sides */}
+        <div className="relative flex flex-col lg:flex-row items-stretch rounded-3xl overflow-hidden border border-neutral-200/90 bg-gradient-to-b from-[#F29935] via-[#F29935]/75 to-[#DF8520] shadow-[0_24px_60px_rgba(20,22,25,0.12)]">
+          {/* LEFT PANEL: White Card With Slanted Right Edge Sliding In From Left */}
           <motion.div
-            initial={{ opacity: 0, x: -72 }}
+            initial={{ opacity: 0, x: -76 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false, amount: "some", margin: "-20px 0px -20px 0px" }}
+            viewport={{
+              once: false,
+              amount: "some",
+              margin: "-20px 0px -20px 0px",
+            }}
             transition={{ duration: 0.65, ease: SMOOTH_EASE }}
-            className="lg:col-span-5 bg-white p-6 sm:p-10 lg:p-12 flex flex-col justify-center space-y-5 relative z-10 border-b lg:border-b-0 lg:border-r-2 border-[#F29935]/45"
+            className="w-full lg:w-[54%] lg:[clip-path:polygon(0_0,100%_0,calc(100%-84px)_100%,0_100%)] bg-white p-6 sm:p-10 lg:py-12 lg:pl-12 lg:pr-24 flex flex-col justify-center space-y-5 relative z-10"
           >
             <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-[#F29935]/30 bg-[#F4F5F7] px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-[#F29935]">
@@ -102,7 +106,7 @@ export function RefurbishedSection() {
 
             <AnimatePresence mode="wait">
               <div key={active.id} className="space-y-3">
-                {/* Eyebrow fade-slide */}
+                {/* Eyebrow */}
                 <motion.p
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -205,13 +209,17 @@ export function RefurbishedSection() {
             </div>
           </motion.div>
 
-          {/* RIGHT PANEL: Dark Obsidian Studio Card Sliding In From Right to Attach */}
+          {/* RIGHT PANEL: Black Card With Matching Slanted Left Edge Sliding In From Right */}
           <motion.div
-            initial={{ opacity: 0, x: 72 }}
+            initial={{ opacity: 0, x: 76 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false, amount: "some", margin: "-20px 0px -20px 0px" }}
+            viewport={{
+              once: false,
+              amount: "some",
+              margin: "-20px 0px -20px 0px",
+            }}
             transition={{ duration: 0.65, ease: SMOOTH_EASE }}
-            className="lg:col-span-7 relative bg-gradient-to-br from-[#141619] via-[#101214] to-[#0B0C0E] p-6 sm:p-10 lg:p-12 text-white flex flex-col justify-between gap-6 overflow-hidden"
+            className="w-full lg:w-[calc(46%+84px)] lg:-ml-[82px] lg:[clip-path:polygon(84px_0,100%_0,100%_100%,0_100%)] relative bg-gradient-to-br from-[#141619] via-[#101214] to-[#0B0C0E] p-6 sm:p-10 lg:py-12 lg:pl-28 lg:pr-12 text-white flex flex-col justify-between gap-6 overflow-hidden"
           >
             {/* Warm Logo Orange Studio Glow */}
             <div
@@ -252,8 +260,8 @@ export function RefurbishedSection() {
                 </div>
               </InteractiveCard>
 
-              {/* Bottom Callouts cleanly inside dark panel (no edge bleed) */}
-              <div className="w-full flex flex-wrap items-center justify-between gap-2 mt-4 text-[11px] font-medium text-neutral-300">
+              {/* Bottom Callouts padded safely inside dark panel away from diagonal cut */}
+              <div className="w-full flex flex-wrap items-center justify-between gap-2 mt-4 lg:pl-4 text-[11px] font-medium text-neutral-300">
                 <span className="inline-flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#F29935]" />
                   <span>{active.badgeLeft}</span>
