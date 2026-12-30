@@ -107,11 +107,10 @@ export function Header() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className={`relative inline-flex items-center gap-1.5 py-2.5 text-sm font-semibold transition-colors ${
-                      isActive
-                        ? "text-[#3478C8]"
-                        : "text-[#24364B] hover:text-[#3478C8]"
-                    }`}
+                    className={`relative inline-flex items-center gap-1.5 py-2.5 text-sm font-semibold transition-colors ${isActive
+                      ? "text-[#3478C8]"
+                      : "text-[#24364B] hover:text-[#3478C8]"
+                      }`}
                   >
                     <span>{link.label}</span>
                     {link.badge && (
@@ -169,11 +168,10 @@ export function Header() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-semibold transition-colors ${
-                    isActive
-                      ? "bg-[#3478C8]/10 text-[#3478C8]"
-                      : "text-[#24364B] hover:bg-[#F5F7FA]"
-                  }`}
+                  className={`flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-semibold transition-colors ${isActive
+                    ? "bg-[#3478C8]/10 text-[#3478C8]"
+                    : "text-[#24364B] hover:bg-[#F5F7FA]"
+                    }`}
                 >
                   <span>{link.label}</span>
                   {link.badge && (

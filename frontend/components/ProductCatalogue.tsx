@@ -145,45 +145,79 @@ export function ProductCatalogue({
   }
 
   return (
-    <div className="bg-[#F8FAFC] min-h-screen pb-16">
-      {/* Page Header & Breadcrumb */}
-      <div className="bg-white border-b border-neutral-200/80">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-xs font-medium text-neutral-500 mb-3"
-          >
-            <Link href="/" className="hover:text-[#3B6486] transition-colors">
-              Home
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-neutral-400" />
-            <span className="text-[#1E293B] font-semibold">
-              {breadcrumbLabel}
-            </span>
-          </nav>
+    <div className="bg-[#F8FAFC] pb-12">
+      {!lockedCategory ? null : (
+        <div className="bg-white border-b border-neutral-200/80">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex items-center gap-1.5 text-xs font-medium text-neutral-500 mb-3"
+            >
+              <Link href="/" className="hover:text-[#3B6486] transition-colors">
+                Home
+              </Link>
+              <ChevronRight className="h-3.5 w-3.5 text-neutral-400" />
+              <span className="text-[#1E293B] font-semibold">
+                {breadcrumbLabel}
+              </span>
+            </nav>
 
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#1E293B]">
-                {title}
-              </h1>
-              <p className="mt-2 max-w-2xl text-sm sm:text-base text-neutral-600">
-                {description}
-              </p>
-            </div>
-            <div className="text-xs sm:text-sm font-semibold text-neutral-500 shrink-0">
-              Showing{" "}
-              <span className="text-[#1E293B] font-bold">
-                {filteredProducts.length}
-              </span>{" "}
-              {filteredProducts.length === 1 ? "product" : "products"}
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div>
+                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#1E293B]">
+                  {title}
+                </h1>
+                <p className="mt-2 max-w-2xl text-sm sm:text-base text-neutral-600">
+                  {description}
+                </p>
+              </div>
+              <div className="text-xs sm:text-sm font-semibold text-neutral-500 shrink-0">
+                Showing{" "}
+                <span className="text-[#1E293B] font-bold">
+                  {filteredProducts.length}
+                </span>{" "}
+                {filteredProducts.length === 1 ? "product" : "products"}
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Main Catalogue Layout */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+        {/* Trending / Quick Condition Tabs Bar (matching reference layout) */}
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#3B6486]">
+              Hardware Inventory
+            </span>
+            <h2 className="text-xl sm:text-2xl font-black tracking-tight text-[#1E293B]">
+              {lockedCategory ? `${title} Catalogue` : "Trending & Full Catalogue"}
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5 rounded-xl bg-white p-1 border border-neutral-200 shadow-xs">
+            {(["All", "New", "Refurbished", "Second-hand"] as const).map(
+              (cond) => {
+                const isSelected = filters.condition === cond;
+                return (
+                  <button
+                    key={cond}
+                    type="button"
+                    onClick={() => handleFilterChange("condition", cond)}
+                    className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
+                      isSelected
+                        ? "bg-[#3B6486] text-white shadow-xs"
+                        : "text-neutral-600 hover:text-[#1E293B] hover:bg-[#F8FAFC]"
+                    }`}
+                  >
+                    {cond === "All" ? "Show All" : cond}
+                  </button>
+                );
+              }
+            )}
+          </div>
+        </div>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Sidebar Column */}
           <div className="lg:col-span-3">
