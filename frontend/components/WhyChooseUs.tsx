@@ -1,91 +1,289 @@
 "use client";
 
-import { ShieldCheck, Layers, FileCheck2, MessageCircle } from "lucide-react";
+import { useState } from "react";
+import Image from "next/image";
+import { motion } from "framer-motion";
 import {
-  InteractiveCard,
-  RevealOnScroll,
-  StaggerGroup,
-  StaggerItem,
-} from "./MotionPrimitives";
+  ShieldCheck,
+  Layers,
+  FileCheck2,
+  MessageCircle,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
+import { RevealOnScroll, SMOOTH_EASE } from "./MotionPrimitives";
 
 const FEATURES = [
   {
-    number: "#01",
+    id: "quality",
+    number: "01",
     icon: ShieldCheck,
-    title: "Quality Checked Products",
-    description: "Every device is tested by technicians before listing.",
+    title: "Quality Checked",
+    fullTitle: "Quality Checked Products",
+    description:
+      "Every laptop, desktop, and component undergoes 40-point technician inspection before listing.",
+    bgImage: "/images/prod-dell-latitude.jpg",
+    cardTheme: "from-[#E2E8F0] to-[#CBD5E1] text-[#1E293B]",
+    labelClass: "text-[#1E293B]",
   },
   {
-    number: "#02",
+    id: "options",
+    number: "02",
     icon: Layers,
-    title: "New & Refurbished Options",
-    description: "Factory-new, certified refurbished & pre-owned hardware.",
+    title: "New & Used",
+    fullTitle: "New & Refurbished Options",
+    description:
+      "Factory-new, certified Grade-A refurbished & inspected second-hand hardware for every budget.",
+    bgImage: "/images/refurbished-laptops.jpg",
+    cardTheme: "from-[#F8FAFC] to-[#E2E8F0] text-[#1E293B]",
+    labelClass: "text-[#1E293B]",
   },
   {
-    number: "#03",
+    id: "transparent",
+    number: "03",
     icon: FileCheck2,
-    title: "Transparent Product Info",
-    description: "Exact specs, condition grade & warranty listed clearly.",
+    title: "Clear Specs",
+    fullTitle: "Transparent Product Info",
+    description:
+      "Exact processor generation, RAM, SSD health, condition grade & store warranty listed upfront.",
+    bgImage: "/images/prod-monitor.jpg",
+    cardTheme: "from-[#2D4F6C] via-[#3B6486] to-[#1E3A8A] text-white",
+    labelClass: "text-white",
   },
   {
-    number: "#04",
+    id: "whatsapp",
+    number: "04",
     icon: MessageCircle,
-    title: "Direct WhatsApp Support",
-    description: "Fast answers & live stock photos from our team.",
+    title: "Direct Support",
+    fullTitle: "Direct WhatsApp Support",
+    description:
+      "Fast answers, live unit photos, and custom upgrade guidance straight from our store specialists.",
+    bgImage: "/images/prod-keyboard-mouse.jpg",
+    cardTheme: "from-[#1E293B] to-[#0F172A] text-white",
+    labelClass: "text-white",
   },
 ];
 
 export function WhyChooseUs() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const active = FEATURES[activeIndex];
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev <= 0 ? FEATURES.length - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev >= FEATURES.length - 1 ? 0 : prev + 1));
+  };
+
+  // Three visible fanned cards matching the uploaded reference stack (-7deg, -1deg, +7deg)
+  const visibleIndices = [
+    activeIndex,
+    (activeIndex + 1) % FEATURES.length,
+    (activeIndex + 2) % FEATURES.length,
+  ];
+
+  const fanLayouts = [
+    { rotate: -7, x: 0, y: 14, z: 30, scale: 1 },
+    { rotate: -1, x: 86, y: 4, z: 20, scale: 0.96 },
+    { rotate: 7, x: 172, y: 12, z: 10, scale: 0.94 },
+  ];
+
   return (
-    <section className="py-10 sm:py-16 bg-white border-y border-neutral-200/80">
+    <section className="py-10 sm:py-16 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealOnScroll direction="up">
-          <div className="text-center max-w-xl mx-auto mb-7 sm:mb-11 space-y-2">
-            <span className="inline-block text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#3B6486]">
-              Our Promise
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#1E293B]">
-              Why Choose Us?
-            </h2>
+          <div className="relative overflow-hidden rounded-3xl border border-neutral-200/80 bg-[#F4F6F9] px-6 py-8 sm:px-12 sm:py-12 shadow-[0_20px_50px_rgba(30,41,59,0.06)]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-6">
+              {/* Left Editorial Typography + Prev/Next Controls (matching "Для дела. Для жизни.") */}
+              <RevealOnScroll
+                direction="left"
+                className="lg:col-span-5 space-y-5 z-10"
+              >
+                <span className="inline-block text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#3B6486]">
+                  Why Choose Us
+                </span>
+
+                <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-black leading-[1.08] tracking-tight">
+                  <span className="block text-[#1E293B]">Built for Work.</span>
+                  <span className="block text-neutral-400">
+                    Tested for Life.
+                  </span>
+                </h2>
+
+                <div className="min-h-[68px] space-y-1">
+                  <p className="text-sm sm:text-base font-extrabold text-[#1E293B] flex items-center gap-2">
+                    <span className="font-mono text-xs text-[#3B6486]">
+                      #{active.number}
+                    </span>
+                    <span>{active.fullTitle}</span>
+                  </p>
+                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-md">
+                    {active.description}
+                  </p>
+                </div>
+
+                {/* Circular Prev/Next Buttons matching reference bottom-left */}
+                <div className="flex items-center gap-2.5 pt-1">
+                  <button
+                    type="button"
+                    onClick={handlePrev}
+                    aria-label="Previous advantage"
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#1E293B] border border-neutral-200 shadow-xs hover:border-[#3B6486] hover:text-[#3B6486] active:scale-95 transition-all cursor-pointer"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    aria-label="Next advantage"
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1E293B] text-white shadow-md hover:bg-[#3B6486] active:scale-95 transition-all cursor-pointer"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </div>
+              </RevealOnScroll>
+
+              {/* Right Fanned Overlapping Tilted Card Stack */}
+              <RevealOnScroll
+                direction="right"
+                delayMs={80}
+                className="lg:col-span-7 flex justify-center lg:justify-end"
+              >
+                {/* Desktop / Tablet Fanned Stack */}
+                <div className="hidden sm:block relative h-[280px] md:h-[310px] w-[420px] md:w-[460px] select-none">
+                  {visibleIndices.map((featureIdx, stackPos) => {
+                    const card = FEATURES[featureIdx];
+                    const Icon = card.icon;
+                    const pos = fanLayouts[stackPos];
+
+                    return (
+                      <motion.button
+                        key={card.id}
+                        type="button"
+                        onClick={() => setActiveIndex(featureIdx)}
+                        initial={false}
+                        animate={{
+                          rotate: pos.rotate,
+                          x: pos.x,
+                          y: pos.y,
+                          scale: pos.scale,
+                          zIndex: pos.z,
+                        }}
+                        whileHover={{
+                          y: pos.y - 10,
+                          scale: pos.scale + 0.03,
+                          transition: { duration: 0.25, ease: SMOOTH_EASE },
+                        }}
+                        transition={{ duration: 0.45, ease: SMOOTH_EASE }}
+                        style={{ zIndex: pos.z }}
+                        className={`group absolute left-0 top-2 w-[210px] md:w-[228px] h-[255px] md:h-[278px] overflow-hidden rounded-3xl bg-gradient-to-br ${card.cardTheme} border border-white/60 shadow-[0_20px_42px_rgba(15,23,42,0.18)] text-left cursor-pointer`}
+                      >
+                        <Image
+                          src={card.bgImage}
+                          alt={card.fullTitle}
+                          fill
+                          sizes="240px"
+                          className="object-cover opacity-85 transition-transform duration-700 group-hover:scale-108"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className={`absolute inset-0 bg-gradient-to-t ${
+                            card.labelClass === "text-white"
+                              ? "from-[#0F172A]/90 via-[#1E293B]/25 to-transparent"
+                              : "from-white/95 via-white/25 to-transparent"
+                          }`}
+                        />
+                        <span aria-hidden="true" className="shine-sweep" />
+
+                        <div className="relative z-10 h-full flex flex-col justify-between p-4">
+                          <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-white/90 text-[#3B6486] shadow-xs">
+                            <Icon className="h-4 w-4" />
+                          </span>
+                          <div>
+                            <p
+                              className={`text-[10px] font-bold uppercase tracking-widest opacity-75 ${card.labelClass}`}
+                            >
+                              #{card.number}
+                            </p>
+                            <p
+                              className={`text-sm md:text-base font-extrabold leading-tight ${card.labelClass}`}
+                            >
+                              {card.title}
+                            </p>
+                          </div>
+                        </div>
+                      </motion.button>
+                    );
+                  })}
+                </div>
+
+                {/* Mobile Clean Compact Fanned Grid */}
+                <div className="grid grid-cols-2 gap-3 w-full sm:hidden">
+                  {FEATURES.map((card, idx) => {
+                    const Icon = card.icon;
+                    const isCurrent = idx === activeIndex;
+                    return (
+                      <button
+                        key={card.id}
+                        type="button"
+                        onClick={() => setActiveIndex(idx)}
+                        className={`relative overflow-hidden rounded-2xl p-3.5 text-left border transition-all cursor-pointer ${
+                          isCurrent
+                            ? "border-[#3B6486] bg-white shadow-md ring-2 ring-[#3B6486]/20"
+                            : "border-neutral-200 bg-white/80"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2 mb-2">
+                          <span className="font-mono text-[10px] font-black text-[#3B6486]">
+                            #{card.number}
+                          </span>
+                          <Icon className="h-4 w-4 text-[#3B6486]" />
+                        </div>
+                        <p className="text-xs font-extrabold text-[#1E293B] leading-snug">
+                          {card.title}
+                        </p>
+                      </button>
+                    );
+                  })}
+                </div>
+              </RevealOnScroll>
+            </div>
+
+            {/* Bottom 4-Pillar Quick Selector Strip so all 4 benefits are always readable */}
+            <div className="mt-7 pt-5 border-t border-neutral-200/80 hidden sm:grid grid-cols-4 gap-3">
+              {FEATURES.map((item, idx) => {
+                const Icon = item.icon;
+                const isSelected = idx === activeIndex;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    className={`flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-left transition-all cursor-pointer ${
+                      isSelected
+                        ? "bg-white border border-[#3B6486]/50 shadow-sm text-[#1E293B]"
+                        : "hover:bg-white/60 text-neutral-600"
+                    }`}
+                  >
+                    <span
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                        isSelected
+                          ? "bg-[#3B6486] text-white"
+                          : "bg-white text-[#3B6486] border border-neutral-200"
+                      }`}
+                    >
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    <span className="text-xs font-bold leading-tight">
+                      {item.fullTitle}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </RevealOnScroll>
-
-        <StaggerGroup
-          staggerSec={0.08}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5"
-        >
-          {FEATURES.map((feature, index) => {
-            const Icon = feature.icon;
-            return (
-              <StaggerItem
-                key={feature.title}
-                direction={index % 2 === 0 ? "left" : "right"}
-                className="h-full"
-              >
-                <InteractiveCard className="h-full rounded-2xl" maxTilt={4}>
-                  <div className="group h-full rounded-2xl border border-neutral-200/90 bg-[#F8FAFC] p-4 sm:p-6 flex flex-col justify-between transition-all duration-300 hover:bg-white hover:border-[#3B6486]/70 hover:shadow-[0_18px_36px_rgba(30,41,59,0.09)]">
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-xs sm:text-sm font-black text-[#3B6486]">
-                          {feature.number}
-                        </span>
-                        <div className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-white border border-neutral-200 text-[#3B6486] group-hover:bg-[#3B6486] group-hover:text-white group-hover:border-[#3B6486] transition-colors">
-                          <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
-                        </div>
-                      </div>
-                      <h3 className="text-xs sm:text-base font-extrabold text-[#1E293B] leading-snug">
-                        {feature.title}
-                      </h3>
-                      <p className="text-[11px] sm:text-xs font-medium leading-relaxed text-neutral-500">
-                        {feature.description}
-                      </p>
-                    </div>
-                  </div>
-                </InteractiveCard>
-              </StaggerItem>
-            );
-          })}
-        </StaggerGroup>
       </div>
     </section>
   );
