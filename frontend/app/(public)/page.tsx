@@ -1,7 +1,7 @@
 import { HeroSection } from "@/components/HeroSection";
 import { TechMarquee } from "@/components/TechMarquee";
-import { LiveHomeOffersBand } from "@/components/LiveHomeOffers";
 import { CategorySection } from "@/components/CategorySection";
+import { LiveHomeOffersBand } from "@/components/LiveHomeOffers";
 import { RefurbishedSection } from "@/components/RefurbishedSection";
 import { WhyChooseUs } from "@/components/WhyChooseUs";
 import { WhatsAppBanner } from "@/components/WhatsAppBanner";
@@ -11,8 +11,8 @@ export default function HomePage() {
     <>
       <HeroSection />
       <TechMarquee />
-      <LiveHomeOffersBand />
       <CategorySection />
+      <LiveHomeOffersBand />
       <RefurbishedSection />
       <WhyChooseUs />
       <WhatsAppBanner />
