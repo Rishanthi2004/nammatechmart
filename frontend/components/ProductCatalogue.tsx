@@ -145,7 +145,7 @@ export function ProductCatalogue({
   }
 
   return (
-    <div className="bg-[#F3F3F5] pb-12">
+    <div className="bg-[#F4F5F7] pb-12">
       {!lockedCategory ? null : (
         <div className="bg-white border-b border-neutral-200/80">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
@@ -153,18 +153,18 @@ export function ProductCatalogue({
               aria-label="Breadcrumb"
               className="flex items-center gap-1.5 text-xs font-medium text-neutral-500 mb-3"
             >
-              <Link href="/" className="hover:text-[#6D7257] transition-colors">
+              <Link href="/" className="hover:text-[#D99B38] transition-colors">
                 Home
               </Link>
               <ChevronRight className="h-3.5 w-3.5 text-neutral-400" />
-              <span className="text-[#16181B] font-semibold">
+              <span className="text-[#141619] font-semibold">
                 {breadcrumbLabel}
               </span>
             </nav>
 
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
-                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#16181B]">
+                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#141619]">
                   {title}
                 </h1>
                 <p className="mt-2 max-w-2xl text-sm sm:text-base text-neutral-600">
@@ -173,7 +173,7 @@ export function ProductCatalogue({
               </div>
               <div className="text-xs sm:text-sm font-semibold text-neutral-500 shrink-0">
                 Showing{" "}
-                <span className="text-[#16181B] font-bold">
+                <span className="text-[#141619] font-bold">
                   {filteredProducts.length}
                 </span>{" "}
                 {filteredProducts.length === 1 ? "product" : "products"}
@@ -188,10 +188,10 @@ export function ProductCatalogue({
         {/* Trending / Quick Condition Tabs Bar (matching reference layout) */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <div>
-            <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#6D7257]">
+            <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#D99B38]">
               Hardware Inventory
             </span>
-            <h2 className="text-xl sm:text-2xl font-black tracking-tight text-[#16181B]">
+            <h2 className="text-xl sm:text-2xl font-black tracking-tight text-[#141619]">
               {lockedCategory ? `${title} Catalogue` : "Trending & Full Catalogue"}
             </h2>
           </div>
@@ -207,8 +207,8 @@ export function ProductCatalogue({
                     onClick={() => handleFilterChange("condition", cond)}
                     className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                       isSelected
-                        ? "bg-[#6D7257] text-white shadow-xs"
-                        : "text-neutral-600 hover:text-[#16181B] hover:bg-[#F3F3F5]"
+                        ? "bg-[#D99B38] text-white shadow-xs"
+                        : "text-neutral-600 hover:text-[#141619] hover:bg-[#F4F5F7]"
                     }`}
                   >
                     {cond === "All" ? "Show All" : cond}
@@ -250,9 +250,9 @@ export function ProductCatalogue({
                 <button
                   type="button"
                   onClick={() => setMobileFiltersOpen(true)}
-                  className="lg:hidden inline-flex items-center gap-2 h-10 rounded-lg border border-neutral-200 bg-[#F3F3F5] px-3.5 text-xs font-bold text-[#16181B] hover:border-[#6D7257]"
+                  className="lg:hidden inline-flex items-center gap-2 h-10 rounded-lg border border-neutral-200 bg-[#F4F5F7] px-3.5 text-xs font-bold text-[#141619] hover:border-[#D99B38]"
                 >
-                  <SlidersHorizontal className="h-4 w-4 text-[#6D7257]" />
+                  <SlidersHorizontal className="h-4 w-4 text-[#D99B38]" />
                   <span>Filters</span>
                 </button>
 
@@ -269,7 +269,7 @@ export function ProductCatalogue({
                     onChange={(e) =>
                       handleFilterChange("sort", e.target.value as SortOption)
                     }
-                    className="w-full sm:w-auto h-10 rounded-lg border border-neutral-200 bg-[#F3F3F5] px-3 text-xs sm:text-sm font-semibold text-[#16181B] focus:border-[#6D7257] focus:bg-white focus:outline-none cursor-pointer"
+                    className="w-full sm:w-auto h-10 rounded-lg border border-neutral-200 bg-[#F4F5F7] px-3 text-xs sm:text-sm font-semibold text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none cursor-pointer"
                   >
                     <option value="latest">Latest Products</option>
                     <option value="name-asc">Name A–Z</option>
@@ -292,7 +292,7 @@ export function ProductCatalogue({
                         chip.key === "search" ? "" : "All"
                       )
                     }
-                    className="inline-flex items-center gap-1.5 rounded-full bg-white border border-neutral-200 px-3 py-1 text-xs font-semibold text-[#16181B] hover:border-[#6D7257] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white border border-neutral-200 px-3 py-1 text-xs font-semibold text-[#141619] hover:border-[#D99B38] transition-colors cursor-pointer"
                   >
                     <span className="text-neutral-400">{chip.label}:</span>
                     <span>{chip.value}</span>
@@ -302,7 +302,7 @@ export function ProductCatalogue({
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="text-xs font-bold text-[#6D7257] hover:underline px-2 py-1 cursor-pointer"
+                  className="text-xs font-bold text-[#D99B38] hover:underline px-2 py-1 cursor-pointer"
                 >
                   Clear all
                 </button>

@@ -54,7 +54,7 @@ export function Header() {
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             <Link
               href="/products"
-              className="hidden sm:inline-flex items-center justify-center rounded-lg border border-[#E4E4E7] px-3.5 py-2 text-xs font-semibold text-[#16181B] hover:border-[#16181B] hover:bg-[#F3F3F5] transition-colors"
+              className="hidden sm:inline-flex items-center justify-center rounded-lg border border-[#E4E4E7] px-3.5 py-2 text-xs font-semibold text-[#141619] hover:border-[#141619] hover:bg-[#F4F5F7] transition-colors"
             >
               All Products
             </Link>
@@ -68,7 +68,7 @@ export function Header() {
               }
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#6D7257] px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-[#565A44] transition-all"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#D99B38] px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-[#BD8122] transition-all"
               aria-label="Enquire on WhatsApp"
             >
               <MessageCircle className="h-4 w-4 shrink-0" />
@@ -79,7 +79,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="lg:hidden inline-flex items-center justify-center rounded-lg border border-[#E4E4E7] p-2 text-[#16181B] hover:bg-[#F3F3F5] transition-colors"
+              className="lg:hidden inline-flex items-center justify-center rounded-lg border border-[#E4E4E7] p-2 text-[#141619] hover:bg-[#F4F5F7] transition-colors"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
             >
@@ -108,18 +108,18 @@ export function Header() {
                   <Link
                     href={link.href}
                     className={`relative inline-flex items-center gap-1.5 py-2.5 text-sm font-semibold transition-colors ${isActive
-                      ? "text-[#6D7257]"
-                      : "text-[#16181B] hover:text-[#6D7257]"
+                      ? "text-[#D99B38]"
+                      : "text-[#141619] hover:text-[#D99B38]"
                       }`}
                   >
                     <span>{link.label}</span>
                     {link.badge && (
-                      <span className="rounded bg-[#6D7257] px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none text-white">
+                      <span className="rounded bg-[#D99B38] px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none text-white">
                         {link.badge}
                       </span>
                     )}
                     {isActive && (
-                      <span className="absolute inset-x-0 -bottom-[1px] h-0.5 bg-[#6D7257] rounded-full" />
+                      <span className="absolute inset-x-0 -bottom-[1px] h-0.5 bg-[#D99B38] rounded-full" />
                     )}
                   </Link>
                 </li>
@@ -129,21 +129,21 @@ export function Header() {
           <div className="flex items-center gap-4 text-xs text-neutral-500">
             <Link
               href="/laptops?condition=Refurbished"
-              className="hover:text-[#6D7257] font-medium transition-colors"
+              className="hover:text-[#D99B38] font-medium transition-colors"
             >
               Certified Refurbished
             </Link>
             <span className="text-neutral-300">•</span>
             <Link
               href="/products?category=Monitors"
-              className="hover:text-[#6D7257] font-medium transition-colors"
+              className="hover:text-[#D99B38] font-medium transition-colors"
             >
               Monitors
             </Link>
             <span className="text-neutral-300">•</span>
             <Link
               href="/products?category=Computer+Components"
-              className="hover:text-[#6D7257] font-medium transition-colors"
+              className="hover:text-[#D99B38] font-medium transition-colors"
             >
               SSD &amp; RAM Upgrades
             </Link>
@@ -169,13 +169,13 @@ export function Header() {
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
                   className={`flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-semibold transition-colors ${isActive
-                    ? "bg-[#6D7257]/10 text-[#6D7257]"
-                    : "text-[#16181B] hover:bg-[#F3F3F5]"
+                    ? "bg-[#D99B38]/10 text-[#D99B38]"
+                    : "text-[#141619] hover:bg-[#F4F5F7]"
                     }`}
                 >
                   <span>{link.label}</span>
                   {link.badge && (
-                    <span className="rounded bg-[#6D7257] px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">
+                    <span className="rounded bg-[#D99B38] px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">
                       {link.badge}
                     </span>
                   )}
@@ -185,7 +185,7 @@ export function Header() {
             <Link
               href="/products"
               onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-semibold text-[#16181B] hover:bg-[#F3F3F5] transition-colors"
+              className="flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-semibold text-[#141619] hover:bg-[#F4F5F7] transition-colors"
             >
               All Products Catalogue
             </Link>

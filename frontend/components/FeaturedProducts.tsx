@@ -23,12 +23,12 @@ export function FeaturedProducts() {
   }, [activeCondition, products]);
 
   return (
-    <section className="py-8 sm:py-14 bg-[#F2F3EE] border-y border-[#E4E4E7]">
+    <section className="py-8 sm:py-14 bg-[#F4F5F7] border-y border-[#E4E4E7]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-4 mb-5 sm:mb-9">
           <RevealOnScroll direction="left">
             <div>
-              <span className="inline-block rounded-full bg-white border border-[#6D7257]/60 px-3 py-0.5 text-xs font-bold uppercase tracking-widest text-[#272A2E]">
+              <span className="inline-block rounded-full bg-white border border-[#D99B38]/60 px-3 py-0.5 text-xs font-bold uppercase tracking-widest text-[#272A2E]">
                 Popular Choices
               </span>
               <h2 className="mt-1.5 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#272A2E]">
@@ -55,8 +55,8 @@ export function FeaturedProducts() {
                       aria-selected={isActive}
                       onClick={() => setActiveCondition(tab)}
                       className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${isActive
-                        ? "bg-[#6D7257] text-white shadow-sm"
-                        : "text-[#272A2E]/75 hover:text-[#272A2E] hover:bg-[#F2F3EE]"
+                        ? "bg-[#D99B38] text-white shadow-sm"
+                        : "text-[#272A2E]/75 hover:text-[#272A2E] hover:bg-[#F4F5F7]"
                         }`}
                     >
                       {tab}
@@ -67,7 +67,7 @@ export function FeaturedProducts() {
 
               <Link
                 href="/products"
-                className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#272A2E] hover:text-[#6D7257] transition-colors"
+                className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#272A2E] hover:text-[#D99B38] transition-colors"
               >
                 <span>View Products</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

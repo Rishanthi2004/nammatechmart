@@ -9,23 +9,23 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="bg-[#F3F3F5] min-h-screen py-10 sm:py-14">
+    <div className="bg-[#F4F5F7] min-h-screen py-10 sm:py-14">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <nav
           aria-label="Breadcrumb"
           className="flex items-center gap-1.5 text-xs font-medium text-neutral-500 mb-4"
         >
-          <Link href="/" className="hover:text-[#6D7257]">
+          <Link href="/" className="hover:text-[#D99B38]">
             Home
           </Link>
           <ChevronRight className="h-3.5 w-3.5 text-neutral-400" />
-          <span className="text-[#16181B] font-semibold">
+          <span className="text-[#141619] font-semibold">
             Terms &amp; Conditions
           </span>
         </nav>
 
         <article className="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-10 space-y-6 shadow-xs">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#16181B]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#141619]">
             Terms &amp; Conditions
           </h1>
           <p className="text-sm leading-relaxed text-neutral-600">
@@ -34,7 +34,7 @@ export default function TermsPage() {
             enquiries.
           </p>
           <section className="space-y-2">
-            <h2 className="text-lg font-bold text-[#16181B]">
+            <h2 className="text-lg font-bold text-[#141619]">
               1. Product Specifications &amp; Availability
             </h2>
             <p className="text-sm leading-relaxed text-neutral-600">
@@ -45,7 +45,7 @@ export default function TermsPage() {
             </p>
           </section>
           <section className="space-y-2">
-            <h2 className="text-lg font-bold text-[#16181B]">
+            <h2 className="text-lg font-bold text-[#141619]">
               2. Enquiries &amp; Quotations
             </h2>
             <p className="text-sm leading-relaxed text-neutral-600">

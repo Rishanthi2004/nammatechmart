@@ -46,12 +46,12 @@ export function LatestArrivals({
   };
 
   return (
-    <section className="py-8 sm:py-14 bg-[#F2F3EE] border-y border-[#E4E4E7]">
+    <section className="py-8 sm:py-14 bg-[#F4F5F7] border-y border-[#E4E4E7]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between gap-4 mb-5 sm:mb-7">
           <RevealOnScroll direction="left">
             <div>
-              <span className="inline-block rounded-full bg-white border border-[#6D7257]/60 px-3 py-0.5 text-xs font-bold uppercase tracking-widest text-[#272A2E]">
+              <span className="inline-block rounded-full bg-white border border-[#D99B38]/60 px-3 py-0.5 text-xs font-bold uppercase tracking-widest text-[#272A2E]">
                 New Stock
               </span>
               <h2 className="mt-1.5 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#272A2E]">
@@ -66,7 +66,7 @@ export function LatestArrivals({
                 type="button"
                 onClick={() => scrollByAmount("prev")}
                 aria-label="Scroll latest arrivals left"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#6D7257] bg-white text-[#272A2E] hover:bg-[#6D7257] hover:text-white transition-all cursor-pointer shadow-xs"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D99B38] bg-white text-[#272A2E] hover:bg-[#D99B38] hover:text-white transition-all cursor-pointer shadow-xs"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -74,7 +74,7 @@ export function LatestArrivals({
                 type="button"
                 onClick={() => scrollByAmount("next")}
                 aria-label="Scroll latest arrivals right"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#6D7257] bg-white text-[#272A2E] hover:bg-[#6D7257] hover:text-white transition-all cursor-pointer shadow-xs"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D99B38] bg-white text-[#272A2E] hover:bg-[#D99B38] hover:text-white transition-all cursor-pointer shadow-xs"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -95,10 +95,10 @@ export function LatestArrivals({
                 className="snap-start shrink-0 w-[235px] sm:w-[290px]"
               >
                 <InteractiveCard className="h-full rounded-2xl" maxTilt={4}>
-                  <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white transition-all duration-300 hover:border-[#6D7257]/70 hover:shadow-[0_18px_36px_rgba(22, 24, 27,0.12)]">
+                  <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white transition-all duration-300 hover:border-[#D99B38]/70 hover:shadow-[0_18px_36px_rgba(22, 24, 27,0.12)]">
                     <Link
                       href={`/product/${product.id}`}
-                      className="relative aspect-[4/3] w-full overflow-hidden bg-[#F3F3F5] block"
+                      className="relative aspect-[4/3] w-full overflow-hidden bg-[#F4F5F7] block"
                     >
                       <Image
                         src={product.images[0]}
@@ -111,9 +111,9 @@ export function LatestArrivals({
                       <span
                         className={`absolute top-3 left-3 rounded-md px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-sm ${
                           product.condition === "New"
-                            ? "bg-[#16181B]"
+                            ? "bg-[#141619]"
                             : product.condition === "Refurbished"
-                            ? "bg-[#6D7257]"
+                            ? "bg-[#D99B38]"
                             : "bg-neutral-700"
                         }`}
                       >
@@ -124,19 +124,19 @@ export function LatestArrivals({
                     <div className="flex flex-1 flex-col justify-between p-4">
                       <div>
                         <Link href={`/product/${product.id}`} className="block">
-                          <h3 className="text-sm font-bold text-[#16181B] line-clamp-2 group-hover:text-[#6D7257] transition-colors">
+                          <h3 className="text-sm font-bold text-[#141619] line-clamp-2 group-hover:text-[#D99B38] transition-colors">
                             {product.name}
                           </h3>
                         </Link>
                         <div className="mt-2.5 space-y-1 text-xs text-neutral-600">
                           <p className="flex items-center gap-1.5 truncate">
-                            <Cpu className="h-3.5 w-3.5 text-[#6D7257] shrink-0" />
+                            <Cpu className="h-3.5 w-3.5 text-[#D99B38] shrink-0" />
                             <span className="truncate">
                               {product.processor}
                             </span>
                           </p>
                           <p className="flex items-center gap-1.5 truncate">
-                            <HardDrive className="h-3.5 w-3.5 text-[#6D7257] shrink-0" />
+                            <HardDrive className="h-3.5 w-3.5 text-[#D99B38] shrink-0" />
                             <span className="truncate">
                               {product.ram} • {product.storage}
                             </span>
@@ -146,7 +146,7 @@ export function LatestArrivals({
 
                       <Link
                         href={`/product/${product.id}`}
-                        className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-neutral-200 bg-[#F3F3F5] px-3 py-2 text-xs font-bold text-[#16181B] group-hover:border-[#6D7257] group-hover:bg-[#6D7257] group-hover:text-white active:scale-95 transition-all"
+                        className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-neutral-200 bg-[#F4F5F7] px-3 py-2 text-xs font-bold text-[#141619] group-hover:border-[#D99B38] group-hover:bg-[#D99B38] group-hover:text-white active:scale-95 transition-all"
                       >
                         <span>View Details</span>
                         <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

@@ -2,20 +2,20 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #16181B;
-  --brand-orange: #6D7257;
-  --brand-orange-hover: #565A44;
-  --brand-charcoal: #16181B;
-  --brand-surface: #F3F3F5;
+  --foreground: #141619;
+  --brand-orange: #D99B38;
+  --brand-orange-hover: #BD8122;
+  --brand-charcoal: #141619;
+  --brand-surface: #F4F5F7;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-brand-orange: #6D7257;
-  --color-brand-orange-dark: #565A44;
-  --color-brand-charcoal: #16181B;
-  --color-brand-surface: #F3F3F5;
+  --color-brand-orange: #D99B38;
+  --color-brand-orange-dark: #BD8122;
+  --color-brand-charcoal: #141619;
+  --color-brand-surface: #F4F5F7;
   --font-sans: "Inter", "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
@@ -93,7 +93,7 @@ body {
 }
 
 .text-gradient-flow {
-  background: linear-gradient(120deg, #16181B 0%, #6D7257 50%, #3F4349 100%);
+  background: linear-gradient(120deg, #D99B38 0%, #E5AE52 50%, #BD8122 100%);
   background-size: 200% 200%;
   -webkit-background-clip: text;
   background-clip: text;

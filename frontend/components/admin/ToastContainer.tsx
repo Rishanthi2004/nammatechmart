@@ -22,16 +22,16 @@ export function ToastContainer() {
             : Info;
         const accentClass =
           toast.type === "success"
-            ? "border-emerald-500 bg-white text-[#16181B]"
+            ? "border-emerald-500 bg-white text-[#141619]"
             : toast.type === "error"
-            ? "border-red-500 bg-white text-[#16181B]"
-            : "border-[#6D7257] bg-white text-[#16181B]";
+            ? "border-red-500 bg-white text-[#141619]"
+            : "border-[#D99B38] bg-white text-[#141619]";
         const iconColor =
           toast.type === "success"
             ? "text-emerald-600"
             : toast.type === "error"
             ? "text-red-600"
-            : "text-[#6D7257]";
+            : "text-[#D99B38]";
 
         return (
           <div
@@ -47,7 +47,7 @@ export function ToastContainer() {
               type="button"
               onClick={() => dismissToast(toast.id)}
               aria-label="Dismiss notification"
-              className="rounded p-0.5 text-neutral-400 hover:text-[#16181B] transition-colors cursor-pointer"
+              className="rounded p-0.5 text-neutral-400 hover:text-[#141619] transition-colors cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>

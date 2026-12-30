@@ -7,42 +7,55 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   MessageCircle,
-  Cpu,
-  Laptop,
-  Monitor,
-  Gamepad2,
+  ShieldCheck,
+  Layers,
+  Headphones,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
-import {
-  InteractiveCard,
-  RevealOnScroll,
-  SMOOTH_EASE,
-} from "./MotionPrimitives";
+import { RevealOnScroll, SMOOTH_EASE } from "./MotionPrimitives";
 import { useStorefront } from "./StorefrontProvider";
 
 const HERO_THEMES = [
   {
     eyebrow: "BUY SMART. SAVE MORE.",
-    word: "Computer",
-    subtitle: "New, refurbished, and used laptops, desktops & accessories.",
+    word: "Technology",
+    subtitle:
+      "Explore quality-checked new, refurbished & second-hand laptops, desktops and accessories.",
+    href: "/products",
+    ctaLabel: "Explore Products",
   },
   {
-    eyebrow: "TESTED BY EXPERTS.",
+    eyebrow: "40-POINT QUALITY CHECKED.",
     word: "Laptop",
-    subtitle: "Dell, HP, Lenovo & ASUS laptops ready for work or study.",
+    subtitle:
+      "Dell Latitude, HP EliteBook, Lenovo ThinkPad & ASUS ultrabooks backed by warranty.",
+    href: "/laptops",
+    ctaLabel: "Browse Laptops",
   },
   {
-    eyebrow: "BUILT FOR YOU.",
+    eyebrow: "BUILT FOR PERFORMANCE.",
     word: "Gaming PC",
-    subtitle: "Custom PCs for smooth gaming and video editing.",
+    subtitle:
+      "Custom RTX gaming towers and commercial workstation desktops ready for heavy workloads.",
+    href: "/gaming-pcs",
+    ctaLabel: "Explore Gaming PCs",
   },
   {
-    eyebrow: "EASY UPGRADES.",
-    word: "Accessory",
-    subtitle: "Monitors, keyboards, SSD storage & RAM.",
+    eyebrow: "COMPLETE WORKSTATIONS.",
+    word: "Accessories",
+    subtitle:
+      "QHD IPS monitors, NVMe SSD upgrades, DDR5 RAM, mechanical keyboards and more.",
+    href: "/accessories",
+    ctaLabel: "Shop Accessories",
   },
 ] as const;
 
-const STATIC_WORDS = ["Find", "the", "Right"];
+const HERO_TRUST_BADGES = [
+  { icon: ShieldCheck, label: "Quality Checked" },
+  { icon: Layers, label: "New & Refurbished" },
+  { icon: Headphones, label: "WhatsApp Support" },
+];
 
 export function HeroSection() {
   const [themeIndex, setThemeIndex] = useState(0);
@@ -51,81 +64,84 @@ export function HeroSection() {
   useEffect(() => {
     const timer = setInterval(() => {
       setThemeIndex((prev) => (prev === HERO_THEMES.length - 1 ? 0 : prev + 1));
-    }, 2600);
+    }, 3400);
     return () => clearInterval(timer);
   }, []);
 
   const currentTheme = HERO_THEMES[themeIndex];
 
+  const handlePrev = () => {
+    setThemeIndex((prev) => (prev <= 0 ? HERO_THEMES.length - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setThemeIndex((prev) => (prev >= HERO_THEMES.length - 1 ? 0 : prev + 1));
+  };
+
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#FFFFFF] via-[#F8F8F9] to-[#F3F3F5] border-b border-[#E4E4E7]">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[#6D7257]/12 blur-3xl animate-aurora"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 left-12 h-64 w-64 rounded-full bg-[#E4E4E7]/60 blur-3xl animate-float-gentle"
+    <section className="relative overflow-hidden bg-[#121417] text-white border-b border-white/10">
+      {/* Full-Bleed Dark Studio Hardware Background Image */}
+      <Image
+        src="/images/hero-studio-bg.jpg"
+        alt="NAMMA TECH MART studio workstation laptops, desktop monitor, gaming tower and accessories"
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-right md:object-center"
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-12 lg:py-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-          {/* Left Copy Column */}
-          <RevealOnScroll
-            direction="left"
-            distance={42}
-            once
-            className="lg:col-span-6 space-y-3.5 sm:space-y-5"
-          >
+      {/* Atmospheric Directional Scrim for razor-sharp text contrast */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-r from-[#121417]/95 via-[#141619]/82 sm:via-[#141619]/65 to-[#141619]/25"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-t from-[#121417]/90 via-transparent to-[#121417]/30"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-20 left-1/4 h-72 w-72 rounded-full bg-[#D99B38]/25 blur-3xl animate-aurora"
+      />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 pb-6 sm:pt-16 sm:pb-10 lg:pt-20 lg:pb-12">
+        <div className="max-w-xl space-y-4 sm:space-y-6">
+          {/* Spaced Eyebrow */}
+          <RevealOnScroll direction="left" distance={36} once>
             <AnimatePresence mode="wait">
               <motion.p
                 key={`eyebrow-${currentTheme.eyebrow}`}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3, ease: SMOOTH_EASE }}
-                className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.2em] text-[#6D7257]"
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.28, ease: SMOOTH_EASE }}
+                className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.26em] text-[#F3C46D]"
               >
                 {currentTheme.eyebrow}
               </motion.p>
             </AnimatePresence>
 
-            <h1 className="text-[28px] sm:text-4xl lg:text-[50px] font-extrabold leading-[1.12] tracking-tight text-[#16181B]">
-              {STATIC_WORDS.map((word, idx) => (
-                <motion.span
-                  key={word}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.45,
-                    delay: idx * 0.08,
-                    ease: SMOOTH_EASE,
-                  }}
-                  className="inline-block mr-2 sm:mr-2.5"
-                >
-                  {word}
-                </motion.span>
-              ))}
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={`word-${currentTheme.word}`}
-                  initial={{ opacity: 0, y: 12, scale: 0.96 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -12, scale: 0.96 }}
-                  transition={{ duration: 0.32, ease: SMOOTH_EASE }}
-                  className="relative inline-block mr-2 sm:mr-2.5 text-gradient-flow"
-                >
-                  {currentTheme.word}
-                  <span
-                    aria-hidden="true"
-                    className="absolute left-0 right-0 -bottom-1 h-1 rounded-full bg-gradient-to-r from-[#6D7257] to-[#8C9273] opacity-60"
-                  />
-                </motion.span>
-              </AnimatePresence>
-              <span className="inline-block mr-2 sm:mr-2.5">for</span>
-              <span className="inline-block">You.</span>
+            {/* Bold Multi-Line Hero Headline */}
+            <h1 className="mt-2.5 text-3xl sm:text-5xl lg:text-[54px] font-black leading-[1.06] tracking-tight text-white">
+              <span className="block">Find the Right</span>
+              <span className="block">
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={`word-${currentTheme.word}`}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.3, ease: SMOOTH_EASE }}
+                    className="inline-block bg-gradient-to-r from-[#F3C46D] via-[#D99B38] to-[#E5AE52] bg-clip-text text-transparent"
+                  >
+                    {currentTheme.word}
+                  </motion.span>
+                </AnimatePresence>{" "}
+                <span className="text-white">for You.</span>
+              </span>
             </h1>
 
+            {/* Subtitle */}
             <AnimatePresence mode="wait">
               <motion.p
                 key={`sub-${currentTheme.word}`}
@@ -133,36 +149,22 @@ export function HeroSection() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.28, ease: SMOOTH_EASE }}
-                className="max-w-lg text-sm sm:text-lg leading-relaxed text-neutral-600"
+                className="mt-3 max-w-md text-xs sm:text-base leading-relaxed text-neutral-300"
               >
                 {currentTheme.subtitle}
               </motion.p>
             </AnimatePresence>
 
-            <div className="flex items-center gap-1.5">
-              {HERO_THEMES.map((item, idx) => (
-                <button
-                  key={item.word}
-                  type="button"
-                  onClick={() => setThemeIndex(idx)}
-                  aria-label={`Highlight ${item.word}`}
-                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${idx === themeIndex
-                    ? "w-7 bg-[#6D7257]"
-                    : "w-2 bg-neutral-300 hover:bg-[#6D7257]/60"
-                    }`}
-                />
-              ))}
-            </div>
-
-            {/* Primary & Secondary CTAs: Terracotta primary, Sage secondary */}
-            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-0.5">
+            {/* Sleek Pill Primary + Secondary Glass CTAs */}
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link
-                href="/products"
-                className="group inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl bg-[#6D7257] px-4 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-[#6D7257]/25 hover:bg-[#565A44] hover:-translate-y-0.5 transition-all"
+                href={currentTheme.href}
+                className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#D99B38] to-[#BD8122] px-6 py-3 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-extrabold text-white shadow-[0_12px_28px_rgba(217,155,56,0.35)] hover:brightness-110 active:scale-95 transition-all"
               >
-                <span>View Products</span>
+                <span>{currentTheme.ctaLabel}</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
+
               <a
                 href={getGeneralWhatsAppHref()}
                 onClick={() =>
@@ -173,138 +175,70 @@ export function HeroSection() {
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl border border-[#E4E4E7] bg-white px-3.5 sm:px-6 py-2.5 sm:py-3.5 text-xs sm:text-sm font-bold text-[#16181B] shadow-xs hover:border-[#6D7257] hover:text-[#565A44] hover:bg-[#FFF6EB] transition-all"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold text-white backdrop-blur-md hover:bg-white/20 active:scale-95 transition-all"
               >
-                <MessageCircle className="h-4 w-4 text-[#6D7257] shrink-0" />
-                <span>Contact Us</span>
+                <MessageCircle className="h-4 w-4 text-[#F3C46D] shrink-0" />
+                <span>Enquire on WhatsApp</span>
               </a>
             </div>
-
-            {/* Quick Category Chips */}
-            <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1 pt-0.5">
-              <Link
-                href="/laptops"
-                className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-[#E4E4E7] bg-white px-3 py-1.5 text-xs font-semibold text-[#16181B] hover:border-[#6D7257] hover:text-[#565A44] transition-all"
-              >
-                <Laptop className="h-3.5 w-3.5 text-[#6D7257]" />
-                <span>Laptops</span>
-              </Link>
-              <Link
-                href="/desktops"
-                className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-[#E4E4E7] bg-white px-3 py-1.5 text-xs font-semibold text-[#16181B] hover:border-[#6D7257] hover:text-[#565A44] transition-all"
-              >
-                <Cpu className="h-3.5 w-3.5 text-[#6D7257]" />
-                <span>Desktops</span>
-              </Link>
-              <Link
-                href="/gaming-pcs"
-                className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-[#E4E4E7] bg-white px-3 py-1.5 text-xs font-semibold text-[#16181B] hover:border-[#6D7257] hover:text-[#565A44] transition-all"
-              >
-                <Gamepad2 className="h-3.5 w-3.5 text-[#6D7257]" />
-                <span>Gaming PCs</span>
-              </Link>
-              <Link
-                href="/products?category=Monitors"
-                className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-[#E4E4E7] bg-white px-3 py-1.5 text-xs font-semibold text-[#16181B] hover:border-[#6D7257] hover:text-[#565A44] transition-all"
-              >
-                <Monitor className="h-3.5 w-3.5 text-[#6D7257]" />
-                <span>Monitors</span>
-              </Link>
-            </div>
           </RevealOnScroll>
+        </div>
 
-          {/* Right Interactive 3-Tile Studio Showcase: Smooth Slide In From Right */}
-          <RevealOnScroll
-            direction="right"
-            distance={42}
-            delayMs={100}
-            once
-            className="lg:col-span-6"
-          >
-            <div className="grid grid-cols-12 gap-2.5 sm:gap-4">
-              <InteractiveCard className="col-span-6 sm:col-span-7 rounded-2xl">
-                <Link
-                  href="/laptops"
-                  className="group relative block h-full min-h-[150px] sm:min-h-[260px] overflow-hidden rounded-2xl border border-[#E4E4E7] bg-white shadow-md hover:border-[#6D7257]/80 transition-all"
-                >
-                  <div className="relative h-full min-h-[150px] sm:min-h-[260px] w-full bg-[#F3F3F5]">
-                    <Image
-                      src="/images/prod-asus-laptop.jpg"
-                      alt="New and certified refurbished laptops"
-                      fill
-                      priority
-                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 30vw"
-                      className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
-                    />
-                    <span aria-hidden="true" className="shine-sweep" />
-                    <div className="absolute inset-x-0 bottom-0 bg-white/95 backdrop-blur-md border-t border-[#E4E4E7] p-2.5 sm:p-4 text-[#16181B]">
-                      <span className="inline-block rounded bg-[#F2F3EE] px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#565A44]">
-                        Laptops
-                      </span>
-                      <p className="mt-1 text-xs sm:text-sm font-bold flex items-center justify-between">
-                        <span className="truncate">New &amp; Refurbished</span>
-                        <ArrowRight className="hidden sm:block h-4 w-4 text-[#6D7257] transition-transform group-hover:translate-x-1" />
-                      </p>
-                    </div>
-                  </div>
-                </Link>
-              </InteractiveCard>
+        {/* Bottom Hero Bar: 3 Trust Pills Left + Dark Pill Slider Control Right */}
+        <div className="mt-10 sm:mt-16 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-7 text-[11px] sm:text-xs font-semibold text-neutral-300">
+            {HERO_TRUST_BADGES.map((badge) => {
+              const Icon = badge.icon;
+              return (
+                <div key={badge.label} className="inline-flex items-center gap-2">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[#F3C46D]">
+                    <Icon className="h-3.5 w-3.5" />
+                  </span>
+                  <span>{badge.label}</span>
+                </div>
+              );
+            })}
+          </div>
 
-              <div className="col-span-6 sm:col-span-5 grid grid-cols-1 gap-2.5 sm:gap-4">
-                <InteractiveCard className="rounded-2xl">
-                  <Link
-                    href="/gaming-pcs"
-                    className="group relative block overflow-hidden rounded-2xl border border-[#E4E4E7] bg-white shadow-md hover:border-[#6D7257]/80 transition-all"
-                  >
-                    <div className="relative aspect-[16/9] sm:aspect-[4/3] w-full bg-[#F3F3F5]">
-                      <Image
-                        src="/images/prod-gaming-pc.jpg"
-                        alt="Custom RTX Gaming PCs"
-                        fill
-                        sizes="(max-width: 1024px) 50vw, 20vw"
-                        className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
-                      />
-                      <span aria-hidden="true" className="shine-sweep" />
-                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#16181B]/95 via-[#16181B]/55 to-transparent p-2 sm:p-3 text-white">
-                        <span className="hidden sm:inline text-[10px] font-bold uppercase tracking-wider text-[#D4D7C5]">
-                          Custom Rigs
-                        </span>
-                        <p className="text-xs sm:text-sm font-bold">
-                          Gaming PCs
-                        </p>
-                      </div>
-                    </div>
-                  </Link>
-                </InteractiveCard>
+          {/* Dark Glass Carousel Switcher Pill */}
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#121417]/75 px-2.5 py-1.5 backdrop-blur-md">
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous hero slide"
+              className="flex h-6 w-6 items-center justify-center rounded-full text-neutral-300 hover:bg-white/15 hover:text-white transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="h-3.5 w-3.5" />
+            </button>
 
-                <InteractiveCard className="rounded-2xl">
-                  <Link
-                    href="/products?category=Monitors"
-                    className="group relative block overflow-hidden rounded-2xl border border-[#E4E4E7] bg-white shadow-md hover:border-[#6D7257]/80 transition-all"
-                  >
-                    <div className="relative aspect-[16/9] sm:aspect-[4/3] w-full bg-[#F3F3F5]">
-                      <Image
-                        src="/images/prod-monitor.jpg"
-                        alt="QHD Monitors and Accessories"
-                        fill
-                        sizes="(max-width: 1024px) 50vw, 20vw"
-                        className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
-                      />
-                      <span aria-hidden="true" className="shine-sweep" />
-                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#16181B]/95 via-[#16181B]/55 to-transparent p-2 sm:p-3 text-white">
-                        <span className="hidden sm:inline text-[10px] font-bold uppercase tracking-wider text-[#D4D7C5]">
-                          Displays
-                        </span>
-                        <p className="text-xs sm:text-sm font-bold">
-                          Monitors &amp; Gear
-                        </p>
-                      </div>
-                    </div>
-                  </Link>
-                </InteractiveCard>
-              </div>
+            <div className="flex items-center gap-1.5 px-1">
+              {HERO_THEMES.map((item, idx) => {
+                const isActive = idx === themeIndex;
+                return (
+                  <button
+                    key={item.word}
+                    type="button"
+                    onClick={() => setThemeIndex(idx)}
+                    aria-label={`Highlight ${item.word}`}
+                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                      isActive
+                        ? "w-4 bg-[#D99B38]"
+                        : "w-1.5 bg-white/35 hover:bg-white/60"
+                    }`}
+                  />
+                );
+              })}
             </div>
-          </RevealOnScroll>
+
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next hero slide"
+              className="flex h-6 w-6 items-center justify-center rounded-full text-neutral-300 hover:bg-white/15 hover:text-white transition-colors cursor-pointer"
+            >
+              <ChevronRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
         </div>
       </div>
     </section>

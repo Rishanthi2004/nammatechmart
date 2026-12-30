@@ -13,17 +13,17 @@ export function AnnouncementBar() {
   } = useStorefront();
 
   return (
-    <div className="bg-[#16181B] text-white text-xs sm:text-[13px] border-b border-white/10">
+    <div className="bg-[#141619] text-white text-xs sm:text-[13px] border-b border-white/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 truncate">
           <Link
             href="/offers"
-            className="inline-flex items-center gap-1 rounded-full bg-[#6D7257] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white shrink-0 hover:bg-[#565A44] transition-colors"
+            className="inline-flex items-center gap-1 rounded-full bg-[#D99B38] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white shrink-0 hover:bg-[#BD8122] transition-colors"
           >
             <Flame className="h-3 w-3" />
             <span>Offers Live</span>
           </Link>
-          <ShieldCheck className="hidden sm:block h-3.5 w-3.5 text-[#6D7257] shrink-0" />
+          <ShieldCheck className="hidden sm:block h-3.5 w-3.5 text-[#D99B38] shrink-0" />
           <p className="truncate text-white/95 font-semibold">
             {contactSettings.announcementText}
           </p>
@@ -46,7 +46,7 @@ export function AnnouncementBar() {
             }
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-[#6D7257] hover:text-[#93B8D4] font-bold transition-colors"
+            className="inline-flex items-center gap-1.5 text-[#D99B38] hover:text-[#93B8D4] font-bold transition-colors"
           >
             <MessageCircle className="h-3.5 w-3.5" />
             <span>WhatsApp: {whatsappDisplay}</span>

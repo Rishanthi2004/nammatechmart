@@ -11,14 +11,14 @@ export function WhatsAppBanner() {
     <section className="py-7 sm:py-12 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealOnScroll direction="up">
-          <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl bg-[#16181B] px-5 py-7 sm:px-12 sm:py-12 text-white shadow-xl">
+          <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl bg-[#141619] px-5 py-7 sm:px-12 sm:py-12 text-white shadow-xl">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#6D7257]/25 blur-2xl transition-transform duration-700 group-hover:scale-125"
+              className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#D99B38]/25 blur-2xl transition-transform duration-700 group-hover:scale-125"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-0 top-0 bottom-0 w-2 bg-[#6D7257]"
+              className="pointer-events-none absolute left-0 top-0 bottom-0 w-2 bg-[#D99B38]"
             />
 
             <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -45,7 +45,7 @@ export function WhatsAppBanner() {
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#6D7257] px-7 py-4 text-sm sm:text-base font-bold text-white shadow-lg shadow-[#6D7257]/25 hover:bg-[#565A44] hover:-translate-y-0.5 active:scale-95 transition-all"
+                  className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#D99B38] px-7 py-4 text-sm sm:text-base font-bold text-white shadow-lg shadow-[#D99B38]/25 hover:bg-[#BD8122] hover:-translate-y-0.5 active:scale-95 transition-all"
                 >
                   <MessageCircle className="h-5 w-5" />
                   <span>Chat With Us</span>

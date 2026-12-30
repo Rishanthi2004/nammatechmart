@@ -58,7 +58,7 @@ export function ProductGrid({
 
   if (products.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-neutral-300 bg-[#F3F3F5] px-6 py-12 sm:py-16 text-center">
+      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-neutral-300 bg-[#F4F5F7] px-6 py-12 sm:py-16 text-center">
         <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#3F4349]/15 text-[#3F4349] mb-4">
           <SearchX className="h-7 w-7" />
         </div>

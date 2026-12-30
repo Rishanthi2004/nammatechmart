@@ -71,17 +71,17 @@ export default function AdminUsersPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <span className="text-xs font-extrabold uppercase tracking-widest text-[#6D7257]">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#D99B38]">
             Access Control
           </span>
-          <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#16181B]">
+          <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#141619]">
             Admin User Management
           </h1>
         </div>
         <button
           type="button"
           onClick={openAdd}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#6D7257] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#565A44] transition-colors self-start sm:self-auto cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#D99B38] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#BD8122] transition-colors self-start sm:self-auto cursor-pointer"
         >
           <Plus className="h-4 w-4" />
           <span>Create Admin Account</span>
@@ -90,7 +90,7 @@ export default function AdminUsersPage() {
 
       {/* Super Admin Notice */}
       <div className="rounded-2xl border border-[#E4E4E7] bg-white p-4 flex items-center gap-3 text-xs sm:text-sm text-neutral-600 shadow-xs">
-        <ShieldCheck className="h-5 w-5 text-[#6D7257] shrink-0" />
+        <ShieldCheck className="h-5 w-5 text-[#D99B38] shrink-0" />
         <span>
           Super Admin view (Demo State): Role permissions and password resets
           are simulated locally until connected to backend authentication.
@@ -101,7 +101,7 @@ export default function AdminUsersPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="border-b border-[#E4E4E7] bg-[#F3F3F5] text-[11px] font-extrabold uppercase tracking-wider text-neutral-500">
+              <tr className="border-b border-[#E4E4E7] bg-[#F4F5F7] text-[11px] font-extrabold uppercase tracking-wider text-neutral-500">
                 <th className="py-3.5 px-4">Staff Member</th>
                 <th className="py-3.5 px-4">Assigned Role</th>
                 <th className="py-3.5 px-4">Status</th>
@@ -111,14 +111,14 @@ export default function AdminUsersPage() {
             </thead>
             <tbody className="divide-y divide-neutral-100">
               {adminUsers.map((user) => (
-                <tr key={user.id} className="hover:bg-[#F3F3F5]/70">
+                <tr key={user.id} className="hover:bg-[#F4F5F7]/70">
                   <td className="py-3.5 px-4">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#16181B] text-xs font-extrabold text-[#6D7257] shrink-0">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#141619] text-xs font-extrabold text-[#D99B38] shrink-0">
                         {user.name.slice(0, 2).toUpperCase()}
                       </div>
                       <div>
-                        <p className="font-bold text-[#16181B]">{user.name}</p>
+                        <p className="font-bold text-[#141619]">{user.name}</p>
                         <p className="text-xs text-neutral-500">{user.email}</p>
                       </div>
                     </div>
@@ -132,7 +132,7 @@ export default function AdminUsersPage() {
                         })
                       }
                       aria-label={`Role for ${user.name}`}
-                      className="h-9 rounded-lg border border-[#E4E4E7] bg-[#F3F3F5] px-2.5 text-xs font-bold text-[#16181B] focus:border-[#6D7257] focus:bg-white focus:outline-none"
+                      className="h-9 rounded-lg border border-[#E4E4E7] bg-[#F4F5F7] px-2.5 text-xs font-bold text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
                     >
                       {ROLES.map((r) => (
                         <option key={r} value={r}>
@@ -163,7 +163,7 @@ export default function AdminUsersPage() {
                         type="button"
                         onClick={() => openEdit(user)}
                         aria-label={`Edit ${user.name}`}
-                        className="rounded-lg border border-[#E4E4E7] bg-white p-2 text-neutral-700 hover:border-[#6D7257] hover:text-[#6D7257] cursor-pointer"
+                        className="rounded-lg border border-[#E4E4E7] bg-white p-2 text-neutral-700 hover:border-[#D99B38] hover:text-[#D99B38] cursor-pointer"
                       >
                         <Edit3 className="h-3.5 w-3.5" />
                       </button>
@@ -172,7 +172,7 @@ export default function AdminUsersPage() {
                         onClick={() => setResetTarget(user)}
                         aria-label={`Reset password for ${user.name}`}
                         title="Reset password"
-                        className="inline-flex items-center gap-1 rounded-lg border border-[#E4E4E7] bg-white px-2.5 py-1.5 text-xs font-bold text-[#16181B] hover:border-[#6D7257] hover:text-[#6D7257] cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#E4E4E7] bg-white px-2.5 py-1.5 text-xs font-bold text-[#141619] hover:border-[#D99B38] hover:text-[#D99B38] cursor-pointer"
                       >
                         <KeyRound className="h-3.5 w-3.5" />
                         <span>Reset</span>
@@ -202,13 +202,13 @@ export default function AdminUsersPage() {
             className="relative z-10 w-full max-w-md rounded-2xl border border-[#E4E4E7] bg-white p-6 shadow-2xl space-y-4 animate-card-pop"
           >
             <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
-              <h2 className="text-lg font-extrabold text-[#16181B]">
+              <h2 className="text-lg font-extrabold text-[#141619]">
                 {editing ? "Edit Staff Details" : "Create Admin Account"}
               </h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1 text-neutral-400 hover:text-[#16181B] cursor-pointer"
+                className="rounded-lg p-1 text-neutral-400 hover:text-[#141619] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -224,7 +224,7 @@ export default function AdminUsersPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g., Rohan Verma"
-                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F3F3F5] px-3.5 text-sm text-[#16181B] focus:border-[#6D7257] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -238,7 +238,7 @@ export default function AdminUsersPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="staff@nammatechmart.com"
-                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F3F3F5] px-3.5 text-sm text-[#16181B] focus:border-[#6D7257] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -249,7 +249,7 @@ export default function AdminUsersPage() {
               <select
                 value={role}
                 onChange={(e) => setRole(e.target.value as AdminRole)}
-                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F3F3F5] px-3.5 text-sm font-semibold text-[#16181B] focus:border-[#6D7257] focus:bg-white focus:outline-none"
+                className="w-full h-10 rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 text-sm font-semibold text-[#141619] focus:border-[#D99B38] focus:bg-white focus:outline-none"
               >
                 {ROLES.map((r) => (
                   <option key={r} value={r}>
@@ -259,15 +259,15 @@ export default function AdminUsersPage() {
               </select>
             </div>
 
-            <label className="flex items-center justify-between rounded-xl border border-[#E4E4E7] bg-[#F3F3F5] px-3.5 py-2.5 cursor-pointer">
-              <span className="text-sm font-bold text-[#16181B]">
+            <label className="flex items-center justify-between rounded-xl border border-[#E4E4E7] bg-[#F4F5F7] px-3.5 py-2.5 cursor-pointer">
+              <span className="text-sm font-bold text-[#141619]">
                 Account Active
               </span>
               <input
                 type="checkbox"
                 checked={active}
                 onChange={(e) => setActive(e.target.checked)}
-                className="h-4 w-4 accent-[#6D7257]"
+                className="h-4 w-4 accent-[#D99B38]"
               />
             </label>
 
@@ -275,13 +275,13 @@ export default function AdminUsersPage() {
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-xl border border-[#E4E4E7] px-4 py-2 text-xs font-bold text-[#16181B] cursor-pointer"
+                className="rounded-xl border border-[#E4E4E7] px-4 py-2 text-xs font-bold text-[#141619] cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-xl bg-[#6D7257] px-5 py-2 text-xs font-bold text-white hover:bg-[#565A44] cursor-pointer"
+                className="rounded-xl bg-[#D99B38] px-5 py-2 text-xs font-bold text-white hover:bg-[#BD8122] cursor-pointer"
               >
                 {editing ? "Save Changes" : "Create Account"}
               </button>
